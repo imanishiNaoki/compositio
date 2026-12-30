@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "度数で読む音楽理論",
+  "short_name": "度数理論",
+  "description": "五度圏・ギター指板・鍵盤・音が連動する、ギター弾きのための音楽理論と練習の道具",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffd84a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "今日の練習", "url": "./#today" },
+    { "name": "上級（スパルタ）", "url": "./#pro" },
+    { "name": "曲リスト", "url": "./#songs" }
+  ]
+}

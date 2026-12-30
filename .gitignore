@@ -1,0 +1,3 @@
+# 個人の曲リストと控えは公開しない
+songs*.csv
+music-theory-backup*.json
