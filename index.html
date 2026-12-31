@@ -174,10 +174,18 @@ body.lesson #dock{position:fixed;left:0;right:0;bottom:0;z-index:7}
 body[data-p=route] aside{display:none}
 @media(min-width:861px){body[data-p=route] .wrap{grid-template-columns:250px minmax(0,1fr)}}
 .seg2{display:flex}.seg2 button{border-radius:0;min-width:88px;font-weight:900}.seg2 button:first-child{border-radius:8px 0 0 8px}.seg2 button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}.seg2 button[aria-pressed=true]{background:var(--hi);color:var(--ink)}.lp[hidden]{display:none}
-.mk ol{padding-left:1.5em;margin:8px 0}.mk li{margin:8px 0;line-height:1.75}.mk h3{font-size:18px;font-weight:900;margin:22px 0 4px}.mk .bad{border-left:5px solid var(--r1);padding:4px 0 4px 14px;margin:20px 0}.mk table{border-collapse:collapse;width:100%;margin:8px 0}.mk th,.mk td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}.mk th{white-space:nowrap}
+.mk ol{padding-left:1.5em;margin:8px 0}.mk li{margin:8px 0;line-height:1.75}.mk h3{font-size:18px;font-weight:900;margin:22px 0 4px}.mk .bad{border-left:5px solid var(--r1);padding:4px 0 4px 14px;margin:20px 0}.tb{border-collapse:collapse;width:100%;margin:8px 0}.tb th,.tb td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}.tb th{white-space:nowrap}.tb thead th{white-space:normal}@media(max-width:700px){.tb th{white-space:normal}}
 .fig{margin:18px 0 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px}.fig svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}.fig svg text{font-weight:700;fill:var(--ink)}.fig svg .q{fill:var(--sub);font-weight:500}.fig figcaption{font-size:15px;line-height:1.7;margin-top:8px}.fig .lp{margin:0 0 10px}
-.mitate{background:#fff6d2;border-radius:12px;padding:16px 20px;margin:24px 0}.mitate h3{margin:0 0 6px;font-size:20px}.mitate small{display:block;font-size:14px;color:var(--sub);font-weight:700}.mitate p{line-height:1.8}.mitate .ex{border-top:1px solid #d9c46a;margin-top:12px;padding-top:12px}
+.stp{padding-left:1.5em}.stp li{margin:8px 0;line-height:1.75}.ans{border-top:1px solid var(--line)}.ans summary{padding:10px 4px;font-weight:900;font-size:18px;cursor:pointer}.ans p{padding:0 4px 12px 22px;line-height:1.75}
+.tech{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:14px 0 4px;max-width:860px}.tech li{margin:6px 0}.tech .tag{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:5px;padding:2px 8px;margin-right:10px;vertical-align:2px}
+.hintbox{background:#fff6d2;border-radius:12px;padding:16px 20px;margin:24px 0}.hintbox h3{margin:0 0 6px;font-size:20px}.hintbox small{display:block;font-size:14px;color:var(--sub);font-weight:700}.hintbox p{line-height:1.8}.hintbox .ex{border-top:1px solid #d9c46a;margin-top:12px;padding-top:12px}
 @media(min-width:1100px){.mk2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 32px;align-items:start}}
+.qst{display:flex;gap:10px;flex-wrap:wrap}.qst button{font-size:18px;padding:14px 22px}.qch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:10px}.qch button{text-align:left;padding:14px 16px}.qch b{display:block;font-size:17px}.qch small{color:var(--sub);font-size:14px}
+.qhd{display:flex;gap:20px;align-items:center;font-weight:900;font-size:17px}.qhd button{margin-left:auto}.qbar{height:8px;background:var(--soft);border-radius:4px;margin:10px 0 24px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--hi)}.qq{font-size:clamp(22px,2.4vw,32px);font-weight:900;line-height:1.5;margin-bottom:18px;max-width:900px}
+.qop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;max-width:900px}.qop button{display:flex;align-items:center;gap:14px;text-align:left;font-size:20px;font-weight:700;padding:16px 18px;min-height:64px}.qop small{color:var(--sub)}.qop em{margin-left:auto;font-style:normal;font-size:14px}.qop button:disabled{opacity:1;color:var(--ink)}.qop .ok{border:3px solid var(--r5);background:#e3f3e8}.qop .ng{border:3px solid var(--r1);background:#fdeaec}
+.qex{margin-top:20px;border-left:5px solid var(--ink);padding:4px 0 4px 18px;max-width:900px;font-size:17px}.qex p{line-height:1.75;margin:6px 0 12px}.qres{font-size:72px;font-weight:900;line-height:1.1}.qres small{font-size:24px}.qms{border-top:1px solid var(--line);padding:12px 0}.qms p{line-height:1.7}
+body[data-p=quiz] #dock,body[data-p=quiz] aside{display:none}@media(min-width:861px){body[data-p=quiz] .wrap{grid-template-columns:250px minmax(0,1fr)}}
+.sub{border-top:3px solid var(--ink);margin-top:44px;padding-top:22px}.sub>h2{font-size:clamp(24px,2.4vw,32px);font-weight:900;line-height:1.3}
 .rtg{display:grid;gap:14px 30px}.rtg>*{min-width:0}
 @media(min-width:1100px){.rtg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;grid-template-rows:auto auto 1fr}#rtm{grid-column:1;grid-row:1/4}#rth,#rti,.rts{grid-column:2}}
 .rtk{font-size:14px;color:var(--sub);line-height:1.6;margin-top:6px}
@@ -215,9 +223,6 @@ body.sparta #dock .opt,body.sparta #play,body.sparta #fold,body.sparta #leg{disp
 .bars button{display:grid;grid-template-columns:8.5em 1fr;gap:12px;align-items:center;text-align:left;border-color:var(--line);padding:4px 10px}
 .bars span:last-child{display:flex;gap:3px}
 .bars i{height:22px;background:var(--r3);border-radius:4px}
-.beats{display:flex;gap:6px;margin:14px 0}
-.beats div{flex:1;height:64px;background:var(--soft);border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:20px}
-.beats .ac{background:#cfd4dc}.beats .now{background:var(--hi)}
 .big{font-size:40px;font-weight:900;line-height:1.2}
 input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 .staff{width:100%;max-width:620px;display:block}
@@ -466,7 +471,7 @@ const chips=a=>`<div class="chips">${a.map(([l,x,s])=>`<button data-a="${x}">${t
 function strip(name,degs,r,cmp){const m=new Map(S(degs).map(d=>[semi(d),d]));if(m.has(0))m.set(12,'1');const c=cmp&&new Set(S(cmp).map(semi));
   return`<p class="sl">${name}</p><div class="strip">${Array.from({length:13},(_,i)=>{const d=m.get(i);return d?`<div class="on R${role(d)} ${c&&!c.has(i)&&i<12?'chg':''}">${d}<small>${nm(up(r,d))}</small></div>`:'<div></div>'}).join('')}</div>`}
 function dia(sev,f){const D=DIA[bmode()],q=sev?D.s:D.t;return`<div class="cards">${D.d.map((d,i)=>{const r=up(base(),d);return`<button data-a="chord|${d}|${q[i]}"><b>${chordName(r,q[i])}</b><i>${roman(d,q[i])}</i><small>${degsOf(q[i]).map(x=>nm(up(r,x))).join(' ')}</small>${f?`<em class="${D.f[i]}">${D.f[i]}</em>`:''}</button>`}).join('')}</div>`}
-const prog=(t,p,x='',load)=>`<div class="pg"><div><h3>${t}</h3><div class="seq">${p.split(' ').map(c=>{const{d,q,b}=tok(c);return`<span>${chordName(up(base(),d),q)}${b?'/'+nm(up(base(),b)):''}<small>${roman(d,q)}${bRom(b)}</small></span>`}).join('')}</div>${x?`<p>${tx(x)}</p>`:''}</div><button data-pr="${p}">鳴らす</button>${load?`<button data-load="${p}">28で編集</button>`:''}</div>`;
+const prog=(t,p,x='',load)=>`<div class="pg"><div><h3>${t}</h3><div class="seq">${p.split(' ').map(c=>{const{d,q,b}=tok(c);return`<span>${chordName(up(base(),d),q)}${b?'/'+nm(up(base(),b)):''}<small>${roman(d,q)}${bRom(b)}</small></span>`}).join('')}</div>${x?`<p>${tx(x)}</p>`:''}</div><button data-pr="${p}">鳴らす</button>${load?`<button data-load="${p}">組み替える</button>`:''}</div>`;
 function staff(list,clef,sig=0){ // list:{l,a,o,t}
   const y0=70,sp=6,bot=clef==='G'?30:18,Y=s=>y0+48-(s-bot)*sp,W=620;let o=`<svg class="staff" viewBox="0 0 ${W} 170" role="img" aria-label="${clef==='G'?'ト':'ヘ'}音記号の五線譜">`;
   for(let i=0;i<5;i++)o+=`<line x1="6" x2="${W-6}" y1="${y0+i*12}" y2="${y0+i*12}" stroke="#1a1d23"/>`;
@@ -479,14 +484,12 @@ function staff(list,clef,sig=0){ // list:{l,a,o,t}
     for(let k=bot+10;k<=s;k+=2)o+=`<line x1="${x-14}" x2="${x+14}" y1="${Y(k)}" y2="${Y(k)}" stroke="#1a1d23"/>`;
     o+=`<g data-m="${12*(n.o+1)+LP[n.l]+n.a}" style="cursor:pointer"><ellipse cx="${x}" cy="${y}" rx="8" ry="5.6" fill="${n.c||'#1a1d23'}"/><text x="${x}" y="${Math.max(150,y+24)}" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d23">${n.t}</text></g>`});
   return o+'</svg>'}
-const seqNotes=(l,o,n)=>Array.from({length:n},(_,i)=>({l:(l+i)%7,o:o+Math.floor((l+i)/7),a:0,t:'ドレミファソラシ'.match(/ファ|./g)[(l+i)%7]}));
 const sigOf=r=>{const n=S('1 2 3 4 5 6 7').reduce((s,d)=>s+up(r,d).a,0);return n};
-let bpm=100,mt='4/4',ivl='3',dq='m7',ds='minor',md='dorian',sev=false;st.bld=st.bld||['1:M','5:M','6:m','4:M'];
-const MT={'4/4':[4,[0],'4分音符が4つで1小節。ポップスとロックの大半。「1」が最も強く、「3」が次に強い。'],'3/4':[3,[0],'4分音符が3つで1小節。ワルツの揺れ。'],'6/8':[6,[0,3],'8分音符が6つ。3つずつの大きな2拍に聞こえるのが3/4との違い。'],'2/4':[2,[0],'4分音符が2つ。行進曲のような歯切れ。']};
-const NV=[['全音符',4,1],['2分音符',2,2],['4分音符',1,4],['8分音符',.5,8],['16分音符',.25,16],['付点4分音符',1.5,2,'＋4分'],['3連8分音符',1/3,12]];
+let ivl='3',dq='m7',ds='minor',md='dorian',sev=false;st.bld=st.bld||['1:M','5:M','6:m','4:M'];
 const IV=[['1','完全1度'],['♭2','短2度'],['2','長2度'],['♭3','短3度'],['3','長3度'],['4','完全4度'],['♭5','減5度（トライトーン）'],['5','完全5度'],['♭6','短6度'],['6','長6度'],['♭7','短7度'],['7','長7度'],['8','完全8度（オクターブ）']];
 
 /* ========== 6. 項目データ（追加はここに足すだけ） ========== */
+const CH=['1章　音とスケール','2章　コードの種類','3章　進行の組み立て','4章　キーの外のコード','5章　テンション','6章　使いこなす'];
 const PAGES=[
 {g:'道具',id:'map',t:'キーの地図',con:'今のキーで使えるコード7つと、その役割の一覧。',i:()=>DIA[bmode()]&&`scale|${bmode()}`,
  w:()=>`<div class="chips"><button data-set="sev" aria-pressed="${sev}">7thを付ける</button><button data-a="scale|${bmode()}">スケールを表示</button></div>${dia(sev,1)}`,
@@ -502,24 +505,6 @@ const PAGES=[
  w:()=>`<p class="sl">1. {K}のコードを5つの形で見る</p>`.replace('{K}',nm(base()))+`<div class="chips">${[...'CAGED'].map(c=>`<button data-a="chord|1|M" data-pos="c${c}">${c}型</button>`).join('')}</div><p class="sl">2. 同じ場所にスケールを重ねる</p><div class="chips">${[...'CAGED'].map(c=>`<button data-a="scale|major" data-pos="c${c}">${c}型</button>`).join('')}</div><p class="sl">3. 3ノートで縦に走る（2弦だけ2音、1弦は6弦と同じ形）</p><div class="chips">${S(SC.major[1]).map((d,i)=>`<button data-a="scale|major" data-pos="n${i+1}">${d}度から</button>`).join('')}</div>`,
  why:[['理由','開放コードの C・A・G・E・D の形は、平行移動すればどのキーでも使える。ネックを上がると必ず C→A→G→E→D の順に並び、またCに戻る。'],['混乱しないコツ','まず赤いルートの場所だけを覚え、次に3度。スケールの形は、その周りに後から付いてくる。'],['3ノート側の利点','6弦から2弦までで14音（2オクターブ分）を使い切り、1弦の頭でちょうど2オクターブ上に戻る。だから1弦と6弦が同じ形になる。'],['使い分け','速く弾き切るときは3ノート、コードが変わる瞬間に狙った音へ降りるときはCAGED。']]},
 
-{n:1,t:'音価',con:'音価は音の「長さ」。基準は4分音符＝1拍で、半分、半分と割っていく。',i:()=>'notes|1',
- w:()=>`<div class="bars">${NV.map(([n,b,c],i)=>`<button data-nv="${i}"><span>${n}<br><small>${b===1/3?'1/3':b}拍</small></span><span>${Array.from({length:c},()=>`<i style="width:${b/4*100}%"></i>`).join('')}</span></button>`).join('')}</div><p style="font-size:14px;color:var(--sub);margin-top:8px">横幅は4拍（4/4の1小節）。押すと拍のクリックに重ねて鳴る。</p>`,
- why:[['理由','音の長さを拍の割り算で書けば、テンポが変わっても譜面は同じで済む。付点は「元の長さ＋その半分」。'],['聴感','細かいほど急ぎ、長いほど落ち着く。3連は丸く跳ねる。'],['曲作り','サビ前は細かく、サビ頭は長い音に。長さの落差だけで広がりが出る。']]},
-{n:2,t:'拍子と小節',con:'拍子は「何拍でひとまわりか」。そのひとまわりが小節。',i:()=>'notes|1',
- w:()=>`<div class="chips">${Object.keys(MT).map(k=>`<button data-mt="${k}" aria-pressed="${k===mt}">${k}</button>`).join('')}</div><div class="beats">${Array.from({length:MT[mt][0]},(_,i)=>`<div class="${MT[mt][1].includes(i)?'ac':''}">${i+1}</div>`).join('')}</div><p>${MT[mt][2]}</p><div class="chips"><button data-beat>2小節鳴らす</button></div>`,
- why:[['理由','上の数字が1小節の拍数、下の数字が1拍とみなす音符の種類。4/4なら「4分音符が4つ」。'],['聴感','強い拍が戻ってくる周期を、体が自然に数えている。'],['曲作り','コードは小節の頭で変えると安定する。半拍だけ前に出すと（食う）、前のめりな推進力が出る。']]},
-{n:3,t:'テンポとBPM',con:'BPMは1分間の拍の数。1拍の長さは 60 ÷ BPM 秒。',i:()=>'notes|1',
- w:()=>`<label class="sl" for="bpm">BPM</label><p class="big" id="bpmv">${bpm}</p><input id="bpm" type="range" min="50" max="220" value="${bpm}"><p id="bpmt"></p><div class="chips"><button data-beat>鳴らす</button></div>`,
- why:[['理由','拍の間隔を数字にすれば、誰が弾いても同じ速さになる。'],['聴感','同じBPMでも、ドラムの刻みが倍になれば速く、半分になれば遅く感じる。'],['曲作り','歌ものは、歌詞を口に出して詰まらない速さから決めると早い。練習は、間違えずに弾ける速さから少しずつ上げる。']]},
-{n:4,t:'音名',con:'音は12個。7つの幹音（白鍵）と、その間の5つ（黒鍵）でできている。',i:()=>'notes|1',v:'K',
- w:()=>`<div class="cards">${[['C','ド','ハ'],['D','レ','ニ'],['E','ミ','ホ'],['F','ファ','ヘ'],['G','ソ','ト'],['A','ラ','イ'],['B','シ','ロ']].map(([a,b,c])=>`<button data-abs="${a}"><b>${a}</b><i>${b}</i><small>${c}</small></button>`).join('')}</div><p class="sl" style="margin-top:14px">間の音（1つの音に名前が2つ）</p><div class="chips">${S('C♯ D♯ F♯ G♯ A♯').map((s,i)=>`<button data-abs="${s}">${s} ＝ ${S('D♭ E♭ G♭ A♭ B♭')[i]}</button>`).join('')}</div>`,
- why:[['理由','E と F、B と C の間だけは黒鍵がない。元々半音しか離れていないからだ。'],['ギターでは','1フレット＝半音。6弦は開放から E F G A B C D E の場所を先に覚えると、バレーコードの位置がすぐ分かる。'],['名前が2つある理由','調ごとに7文字を1回ずつ使うため。Dメジャーの3度は「3番目の文字」F を使うので、G♭ではなく F♯ と書く。']]},
-{n:5,t:'音部記号',con:'音部記号は、五線のどの線がどの音かを決める目印。',i:()=>'notes|1',v:'K',
- w:()=>`<p class="sl">ト音記号：巻き始めの線がソ（G）</p>${staff(seqNotes(0,4,9),'G')}<p class="sl">ヘ音記号：2つの点に挟まれた線がファ（F）</p>${staff(seqNotes(0,3,9).map((n,i)=>({...n,o:n.o-0})),'F')}<p style="font-size:14px;color:var(--sub)">音符を押すと鳴る。</p>`,
- why:[['理由','五線だけでは音の高さが決まらない。高い楽器と低い楽器で目印を変え、加線だらけになるのを防ぐ。'],['ギターでは','ギター譜はト音記号だが、実際の音は書かれた音より1オクターブ低い。ベース譜もヘ音記号で同じく1オクターブ低い。'],['使いどころ','五線を速く読めなくても作曲はできる。上がったか下がったか、何度動いたかが読めれば十分役に立つ。']]},
-{n:6,t:'調号と臨時記号',con:'調号は曲全体への指示、臨時記号はその小節だけの指示。',i:()=>`scale|major`,maj:1,
- w:()=>{const r=base(),s=sigOf(r),o=r.l>4||(r.l===4&&0)?3:4,ls=S(SC.major[1]).map(d=>up(r,d));return`<p class="sl">${nm(r)}メジャー（${nm(up(r,'6'))}m）の調号：${s?(s>0?'♯':'♭')+'が'+Math.abs(s)+'つ':'なし'}</p>${staff([...ls,ls[0]].map((n,i)=>({...n,o:o+Math.floor((r.l+i)/7)-(n.l+n.a>99),t:nm(n),c:n.a?'var(--r1)':''})),'G',s)}<p>五度圏でキーを変えると調号も変わる。右へ1つ進むと♯が1つ増え、左へ1つ進むと♭が1つ増える。</p>`},
- why:[['理由','どのキーも「全全半全全全半」の並びを守るため、必要な音だけを♯や♭で直す。その直しを左端にまとめたのが調号。'],['増える順番','♯は F C G D A E B、♭は逆の B E A D G C F。どちらも五度圏の並びそのもの。'],['臨時記号','♯・♭・♮ を音符の直前に付ける。キーの外の音なので、譜面で見つけたら「ここに仕掛けがある」という合図になる。']]},
 {n:7,t:'音程',con:'音程は2音の距離。ルートを1として数えた番号が「度数」。',i:()=>`notes|1,${ivl}`,v:'K',
  w:()=>`<div class="cards">${IV.map(([d,n],i)=>`<button data-a="notes|${d==='1'?'1':'1,'+d}"><b>${d}</b><small>${n}<br>半音${i}個</small></button>`).join('')}</div>`,
  why:[['理由','メジャースケールの7音を 1〜7 とし、半音ずれた音は♭や♯で書く。長・完全がメジャースケールの音、短は半音低い音。'],['聴感','5度は溶け合い、3度は甘く、半音は鋭くぶつかり、♭5は落ち着かない。'],['ギターでは','隣の弦の同じフレットは4度上（3弦から2弦の間だけ長3度）。だから2弦をまたぐ形は1フレットずれる。'],['曲作り','ハモリの基本は3度か6度。メロディからキーのスケール内で3番目の音を重ねる。']]},
@@ -577,7 +562,7 @@ PAGES.splice(PAGES.length,0,
  why:[['理由','2つの力が重なる。ルートが完全5度下（4度上と同じ）へ動くことと、トライトーンが半音で解けること。'],['言葉の範囲','広い意味ではⅤの三和音からの進行も含めるが、力の中心は Ⅴ7 のトライトーンにある。'],['聴感','句点が打たれる。'],['曲作り','強すぎると感じたら、Ⅴ7 を三和音のⅤにするか、分数コードにして力を弱める。すべてを全力で解決させると単調になる。']]},
 {n:24,t:'マイナーキーの機能',con:'マイナーキーにもT・SD・Dがある。ただし、そのままではDの力が弱い。',i:()=>'chord|1|m',min:1,
  w:()=>dia(0,1)+prog('そのままのⅤmで','1:m 4:m 5:m 1:m','哀しく漂い、強くは帰らない。')+prog('♭Ⅵと♭Ⅶで上る','1:m ♭6:M ♭7:M 1:m','ロックの定番。Dを使わずに帰る。'),
- why:[['理由','ナチュラルマイナーの7度は♭7で、1まで全音離れている。半音の引力がないので、Ⅴmの帰る力は弱い。'],['♭Ⅶの見方','ここではSDの仲間に入れたが、1へ全音で上るためDに近い働きをすることも多い。分類は本によって分かれる。'],['聴感','マイナーのTは「安心」よりも「沈む」に近い。'],['曲作り','漂わせたいならⅤm、言い切りたいなら次の項目の Ⅴ7 を使う。']]},
+ why:[['理由','ナチュラルマイナーの7度は♭7で、1まで全音離れている。半音の引力がないので、Ⅴmの帰る力は弱い。'],['♭Ⅶの見方','ここではSDの仲間に入れたが、1へ全音で上るためDに近い働きをすることも多い。分類は本によって分かれる。'],['聴感','マイナーのTは「安心」よりも「沈む」に近い。'],['曲作り','漂わせたいならⅤm、言い切りたいなら、この後の Ⅴ7 を使う。']]},
 {n:25,t:'マイナーキーのドミナントモーション',con:'♭7を半音上げてⅤをⅤ7にすると、マイナーでも強く帰れる。',i:()=>'chord|5|7',min:1,
  w:()=>strip(chordName(up(base(),'5'),'m7'),'1 ♭3 5 ♭7',up(base(),'5'))+strip(chordName(up(base(),'5'),'7'),'1 3 5 ♭7',up(base(),'5'),'1 ♭3 5 ♭7')+prog('Ⅴm7から','5:m7 1:m')+prog('Ⅴ7から','5:7 1:m','♭3が3に上がり、1度へ半音でつながる。'),
  why:[['理由','上げた音はキーの7度（導音）。同じ主音のメジャーキーと共通の Ⅴ7 になる。'],['どこの音か','この7度を最初から含むスケールがハーモニックマイナー。Ⅴ7の間だけ、そこから音を借りると考えればよい。'],['聴感','一瞬、鋭い光が差す。切なさが濃くなる。'],['ギターでは','Ⅴ7の上でナチュラルマイナーを弾くと、♭7が Ⅴ7 の3度と半音でぶつかる。その1音だけ半音上げる。']]},
@@ -607,7 +592,7 @@ PAGES.splice(PAGES.length,0,
  why:[['理由','上りの {c♯1:dim7} は、{c6:7} に♭9を足してルートを抜いた形と同じ。つまり Ⅱm へのセカンダリードミナントとして働く。'],['下りる形は別','♭Ⅲdim7 はドミナントの代わりというより、半音で滑り下りるための経過。'],['聴感','階段の間に小さな段が足され、足運びが滑らかになる。'],['曲作り','長さは1〜2拍で十分。Bメロの終わりからサビへ登る所で特に生きる。']]},
 {n:34,t:'五度圏',con:'5度ずつ並べた12のキーの円。隣ほど似ていて、向かいほど遠い。',i:()=>'chord|1|M',maj:1,
  w:()=>`<div class="note">この画面の五度圏を使う。右（時計回り）は5度上、左は4度上（5度下）。</div>`+prog('左へ1つずつ進む','3:7 6:7 2:7 5:7 1:M','ドミナントモーションの連鎖。円を左回りにたどっている。')+prog('ダイアトニックのまま一周','1:M7 4:M7 7:m7(♭5) 3:m7 6:m7 2:m7 5:7 1:M7','同じ動きをキーの音だけで行う。'),
- why:[['読み取れること','今のキーのすぐ左が Ⅳ、すぐ右が Ⅴ。その内側に Ⅱm、Ⅵm、Ⅲm が並ぶ。主要な6つが常に固まっている。'],['近さの意味','隣のキーとは7音中6音が同じ。真向かいとは2音しか共通しない。'],['転調に使う','隣への転調は自然に、離れたキーへの転調は劇的に響く。J-POPで多い半音上への転調は、円では5つ離れた遠い場所。'],['裏コードも見える','真向かいの7th同士は、次の項目の「裏コード」の関係になる。']]},
+ why:[['読み取れること','今のキーのすぐ左が Ⅳ、すぐ右が Ⅴ。その内側に Ⅱm、Ⅵm、Ⅲm が並ぶ。主要な6つが常に固まっている。'],['近さの意味','隣のキーとは7音中6音が同じ。真向かいとは2音しか共通しない。'],['転調に使う','隣への転調は自然に、離れたキーへの転調は劇的に響く。J-POPで多い半音上への転調は、円では5つ離れた遠い場所。'],['裏コードも見える','真向かいの7th同士は、「裏コード」の関係になる。']]},
 {n:35,t:'裏コード',con:'Ⅴ7を、トライトーンを共有する♭Ⅱ7に置き換える技。五度圏の真向かいにある。',i:()=>'chord|♭2|7',maj:1,
  w:()=>strip(tx('{c5:7} をキーの度数で'),'2 4 5 7',base())+strip(tx('{c♭2:7} をキーの度数で'),'♭2 4 ♭6 7',base(),'2 4 5 7')+prog('元の形','2:m7 5:7 1:M7')+prog('裏コードに','2:m7 ♭2:7 1:M7','ルートが {n2}→{n♭2}→{n1} と半音で下りる。'),
  why:[['理由','両方に4度と7度がある。力の源が同じなので、役割を交代できる。音の名前は変わるが、鳴る高さは同じ。'],['聴感','着地は同じなのに、入り方が都会的で妖しい。'],['ギターでは','Ⅱm7 のルートから1フレットずつ下がるだけ。バレーコードのまま滑れる。'],['曲作り','メロディがⅤ7の5度（キーの2度）に長く乗っているとぶつかる。その場合は元の Ⅴ7 のままにする。']]},
@@ -657,9 +642,9 @@ PAGES.splice(4,0,
 {g:'道具',id:'tens',t:'テンション早見表',con:'どのコードに、どのテンションが乗るか。答えはキーの中で決まっている。',i:()=>bmode()==='major'?'chord|2|m7(9)':'chord|1|m7(9)',
  w:()=>tTable()+`<p class="sl" style="margin-top:22px">ドミナント7thだけに許される変化</p>`+chips([['♭9','chord|5|7(♭9)','暗く下りる'],['♯9','chord|5|7(♯9)','荒々しい'],['♯11','chord|5|7(♯11)','浮く'],['♭13','chord|5|7(♭13)','切なく張る']]),
  why:[['判定の規則','コードトーンの半音上に来る音はアボイド。コードの芯とぶつかり、響きを壊す。それ以外は乗せてよい。'],['ドミナントの例外','Ⅴ7 は元から緊張のコードなので、半音のぶつかりも味になる。避けるのは、3度を打ち消す11度だけ。'],['Ⅱm7 の13度','♭3とトライトーンを作り、Ⅴ7 のように聞こえてしまうので注意の印を付けた。ドリアンの一発ものなら、むしろ主役の音。'],['アドリブで','「スケール音も」を入れると、指板の白丸が実線と点線に分かれる。実線は伸ばしてよく、点線は通り過ぎる。']]},
-{g:'道具',id:'progs',t:'コード進行例集',con:'学んだ技を、そのまま曲に使える形で並べた。気に入ったら28で組み替えられる。',i:()=>'chord|1|M',maj:1,
+{g:'道具',id:'progs',t:'コード進行例集',con:'学んだ技を、そのまま曲に使える形で並べた。気に入ったら「ディグリーネーム」のページで組み替えられる。',i:()=>'chord|1|M',maj:1,
  w:()=>`<label class="sl">使う技 <select id="pgsel">${PG.map((x,i)=>`<option value="${i}" ${i===pgc?'selected':''}>${x[0]}</option>`).join('')}</select></label><div style="margin-top:12px">${PG[pgc][1].map(([t,p,x])=>prog(t,p,x,1)).join('')}</div>`,
- why:[['使い方','まず鳴らして、好きか嫌いかだけを決める。理由は後から、その技の項目で確かめればよい。'],['自分の型にする','「28で編集」を押すと進行が移る。1か所だけ別のコードに替えて、印象の違いを聴く。'],['長さは自由','ここでは1コードを同じ長さで鳴らしている。1小節ずつでも、2拍ずつでもよい。長さを変えるだけで別の曲になる。']]});
+ why:[['使い方','まず鳴らして、好きか嫌いかだけを決める。理由は後から、その技の項目で確かめればよい。'],['自分の型にする','「組み替える」を押すと進行が移る。1か所だけ別のコードに替えて、印象の違いを聴く。'],['長さは自由','ここでは1コードを同じ長さで鳴らしている。1小節ずつでも、2拍ずつでもよい。長さを変えるだけで別の曲になる。']]});
 PAGES.push(
 {n:43,t:'テンションの基本',con:'7度の上に、さらに3度ずつ積んだ音。9・11・13度の3つ。',i:()=>'notes|1,9',v:'K',maj:1,
  w:()=>`<div class="cards">${[['1','ルート'],['3','3度'],['5','5度'],['7','7度'],['9','2度の1オクターブ上'],['11','4度の1オクターブ上'],['13','6度の1オクターブ上']].map(([d,t])=>`<button data-a="notes|${d==='1'?'1':'1,'+d}"><b>${d}</b><i>${nm(up(base(),d))}</i><small>${t}</small></button>`).join('')}</div>`+chips([['{c1:M7}','chord|1|M7','足す前'],['{c1:M7(9)}','chord|1|M7(9)','9度を足す'],['{c1:M7(9,13)}','chord|1|M7(9,13)','さらに13度']]),
@@ -672,7 +657,7 @@ PAGES.push(
  why:[['7(9)との違い','7度があると大人びた響きになり、add9 は三和音の素直さを保つ。名前の add は「それだけ足す」の意味。'],['聴感','ガラスのように澄んで、少し切ない。'],['ギターでは','歪みすぎない音でのアルペジオ向き。1度・5度・9度と5度ずつ積んだ形は広がりが出て、ロックのリフにもよく使われる。'],['曲作り','ⅠM と ⅣM は、迷わず add9 に替えてみてよい。メロディとほとんどぶつからない。']]},
 {n:46,t:'11th',con:'マイナーには美しく乗り、メジャーでは3度とぶつかる音。',i:()=>'chord|2|m7(11)',maj:1,
  w:()=>chips([['{c2:m7(11)}','chord|2|m7(11)','よく合う'],['{c6:m7(9,11)}','chord|6|m7(9,11)','さらに広く'],['{c1:M7(11)}','chord|1|M7(11)','濁る例'],['{c4:M7(♯11)}','chord|4|M7(♯11)','半音上げれば使える']])+strip('ぶつかる理由：3と4は隣同士','1 3 4 5 7',base())+strip('マイナーなら全音離れる','1 ♭3 4 5 ♭7',up(base(),'2'))+prog('使ってみる','2:m7(11) 5:7(9) 1:M7(9)'),
- why:[['理由','メジャーの3度と11度は半音差。3度の上に11度を乗せると、明るさの芯がつぶれる。マイナーは♭3なので全音の余裕がある。'],['聴感','m7(11) は霧の中に灯りが浮かぶような、開いた響き。'],['ギターでは','m7(11) は5弦ルートなら、5・4・3弦を同じフレット、2弦だけ1フレット上で押さえる（1・11・♭7・♭3）。4度を積んだ響きになる。'],['メジャーで使うなら','3度を抜いてsus4にするか、♯11に上げる。どちらも後の項目で扱う。']]},
+ why:[['理由','メジャーの3度と11度は半音差。3度の上に11度を乗せると、明るさの芯がつぶれる。マイナーは♭3なので全音の余裕がある。'],['聴感','m7(11) は霧の中に灯りが浮かぶような、開いた響き。'],['ギターでは','m7(11) は5弦ルートなら、5・4・3弦を同じフレット、2弦だけ1フレット上で押さえる（1・11・♭7・♭3）。4度を積んだ響きになる。'],['メジャーで使うなら','3度を抜いてsus4にするか、♯11に上げる。詳しくは、この下の「避け方」で扱う。']]},
 {n:47,t:'13th',con:'6度の1オクターブ上。7度と一緒に鳴れば13、7度がなければ6と呼ぶ。',i:()=>'chord|5|7(13)',maj:1,
  w:()=>chips([['{c1:6}','chord|1|6','7度なし'],['{c1:M7(13)}','chord|1|M7(13)','7度あり'],['{c5:7(13)}','chord|5|7(13)','最もよく使う'],['{c2:m7(13)}','chord|2|m7(13)','注意：Ⅴ7に似る']])+prog('使ってみる','2:m7(9) 5:7(13) 1:M7(9)','{c5:7} の13度 {n3} が、次の {c1:M7} の3度と同じ音。先回りして明るさを見せる。'),
  why:[['理由','Ⅴ7 の13度はキーの3度。行き先の一番明るい音を先に鳴らすので、期待が高まる。'],['Ⅱm7 では注意','13度と♭3がトライトーンになり、Ⅴ7 の気配が先に出てしまう。'],['聴感','華やかで、舞台の照明が上がる感じ。'],['ギターでは','6弦ルートの 7th の形で、2弦を小指で2フレット上げると13度になる。ファンクのカッティングの定番。']]},
@@ -710,7 +695,7 @@ PAGES.push(
  w:()=>strip(chordName(base(),'M'),'1 3 5',base())+strip(chordName(base(),'sus2'),'1 2 5',base(),'1 3 5')+chips([['{c1:sus2}','chord|1|sus2'],['{c1:add9}','chord|1|add9','3度を残した場合'],['{c5:sus4}','chord|5|sus4','同じ3音']])+prog('揺らす','1:sus2 1:M 1:sus4 1:M'),
  why:[['理由','3度が無いので明暗が決まらない。4度のように下へ落ちる力は弱く、そのまま伸ばしても落ち着いていられる。'],['add9との違い','sus2 は3度を抜く。add9 は3度を残して足す。'],['同じ音の別名','{K}sus2 と {n5}sus4 は同じ3音。どちらの名前かは、ベースの音で決まる。'],['ギターでは','Asus2 や Dsus2 は、開放のコードから指を1本離すだけ。歪ませても濁りにくく、パワーコードの代わりにもなる。']]},
 {n:59,t:'7sus4',con:'ドミナント7thの3度を4度に替え、帰る力を和らげたコード。',i:()=>'chord|5|7sus4',maj:1,
- w:()=>strip(tx('{c5:7}'),'1 3 5 ♭7',up(base(),'5'))+strip(tx('{c5:7sus4}'),'1 4 5 ♭7',up(base(),'5'),'1 3 5 ♭7')+prog('Ⅴ7 の手前に','2:m7 5:7sus4 5:7 1:M')+prog('解決させずに使う','1:7sus4 ♭7:7sus4 1:7sus4','ⅠとⅦを行き来する、漂うグルーヴ。'.replace('Ⅶ','♭Ⅶ'))+prog('9度も足す','4:M7 5:7sus4(9) 1:M7(9)','42の Ⅱm7/Ⅴ と同じ中身。'),
+ w:()=>strip(tx('{c5:7}'),'1 3 5 ♭7',up(base(),'5'))+strip(tx('{c5:7sus4}'),'1 4 5 ♭7',up(base(),'5'),'1 3 5 ♭7')+prog('Ⅴ7 の手前に','2:m7 5:7sus4 5:7 1:M')+prog('解決させずに使う','1:7sus4 ♭7:7sus4 1:7sus4','ⅠとⅦを行き来する、漂うグルーヴ。'.replace('Ⅶ','♭Ⅶ'))+prog('9度も足す','4:M7 5:7sus4(9) 1:M7(9)','Ⅱm7/Ⅴ と同じ中身。'),
  why:[['理由','3度（キーの7度）が消えるとトライトーンも消える。Ⅴ7 の「早く帰れ」という声が、「そろそろ帰ろうか」に変わる。'],['アボイドの解決策','Ⅴ7 で避けるべき11度を、逆に主役にしたコードとも言える。'],['聴感','開放的で、少し乾いている。'],['曲作り','1小節の Ⅴ7 を、前半 7sus4、後半 7 に割る。解決させないなら、そのまま Ⅰ へ進んでもよい。']]},
 {n:60,t:'aug',con:'メジャーコードの5度を半音上げたコード。上へ押し上げる力を持つ。',i:()=>'chord|5|aug',maj:1,
  w:()=>strip(tx('{c1:M}'),'1 3 5',base())+strip(tx('{c1:aug}'),'1 3 ♯5',base(),'1 3 5')+prog('Ⅰ から Ⅳ へ','1:M 1:aug 4:M','{n5} → {n♯5} → {n6} と上る。')+prog('Ⅴ から Ⅰ へ','4:M 5:aug 1:M','♯5が、行き先の3度へ半音で上る。')+prog('Ⅵm へ','3:aug 6:m'),
@@ -722,7 +707,7 @@ const LOAD=[
  {t:'標準',m:30,bpm:80,bpc:4,pn:3,d:'基本はこれ。3つの場所をつなぎ、コードと理論まで回る',s:['warm5','link5','neck3','chord6','arp4','read3','jam4']},
  {t:'しっかり',m:45,bpm:90,bpc:4,pn:5,d:'じっくり弾ける日。指板の端まで5つの場所を通す',s:['warm6','link7','neck4','chord7','arp6','rest1','weak4','read4','jam6']}];
 const STG=[
- {k:'G',t:'ルートと音程',p:'1:M 5:M 6:m 4:M',l:['l04','l08','l07'],w:'scale|mpen',n:'notes|1',nt:'キーのルート {n1} を、6弦から1弦まで順に探す。'},
+ {k:'G',t:'ルートと音程',p:'1:M 5:M 6:m 4:M',l:['l07'],w:'scale|mpen',n:'notes|1',nt:'キーのルート {n1} を、6弦から1弦まで順に探す。'},
  {k:'G',t:'メジャースケールと3度',p:'1:M 4:M 5:M 1:M',l:['l09'],w:'scale|mpen',n:'notes|1,3',nt:'ルート {n1} を見つけたら、一番近い3度 {n3} も探す。'},
  {k:'G',t:'メジャーとマイナー',p:'6:m 4:M 1:M 5:M',l:['l13','l10'],w:'scale|major',n:'chord|6|m',nt:'{c6:m} の♭3を探す。1フレット上げると、メジャーの3度になる。'},
  {k:'G',t:'ダイアトニックと役割',p:'1:M 6:m 2:m 5:M',l:['l12','l19'],w:'scale|major',n:'notes|1,4,5',nt:'Ⅰ・Ⅳ・Ⅴ のルート {n1}・{n4}・{n5} を探す。Ⅰ と同じフレットの1本細い弦が Ⅳ になる（3弦から2弦の間だけ1フレットずれる）。'},
@@ -968,7 +953,7 @@ const PD={
  cg:['CAGED','5つの形でスケールとコードを重ねる。どの場所でも同じルートに帰れるようにする。','まず枠の中の赤い丸（ルート）を全部弾く。次に3度と5度を足してコードの形を見つけ、最後に残りの音で間を埋める。'],
  ct:['コードトーン縛り','コードの中の音だけで弾く。進行に合うソロの骨組みになる。','光っている音だけを使う。コードが替わる瞬間は跳ばず、いま弾いている音に一番近い丸へ移る。'],
  ps:['進行×スケール','コードごとに使うスケールを切り替える。「キーから動く音」だけを意識する。','色の丸がコードトーン、白丸が残りのスケール音。橙で書いた「動く音」が出るコードでは、その音を必ず1回使う。'],
- me:['家来のおすすめ','迷ったらここから。カードを順番に並べた練習メニュー。','']};
+ me:['おすすめメニュー','迷ったらここから。カードを順番に並べた練習メニュー。','']};
 const MENU=[
 ['進行が聞こえるソロ','伴奏なしでもコードが分かるソロを目指す。最初の2週間はこれだけでよい。',[['ct',0,'1357',10],['ct',0,'37',10],['ct',2,'37',15],['ps',3,0,10],['ps',1,0,15]]],
 ['ルートと相方をつなぐ','スケールを弾きながら、1度と相方の位置関係だけに集中する30分。',[['cg','major',0,6,{fo:'3'}],['cg','major',0,6,{fo:'5'}],['cg','major',0,6,{fo:'6'}],['cg','major',0,6,{fo:'7'}],['cg','minor',0,6,{fo:'3'}]]],
@@ -1156,7 +1141,7 @@ const MOOD=[['ロック','rock','s8','c','r8',118,.5],['ハードロック','har
 const FL=[{s:'x.x.xxxx',t:'........',k:'x...x...'},{s:'x.xx....',t:'....x.xx',k:'x.....x.'},{s:'xx......',t:'..xxxxxx',k:'x...x...'}];
 const vec=v=>[...v].map(c=>c==='x'?2:c==='o'?1:0),toGrid=p=>Object.fromEntries(DR.map(([k])=>[k,vec(p[k]||'................')]));
 const B={src:'p0',mood:0,dr:'rock',gs:'s8',tone:'c',bs:'r8',bpm:118,sw:.5,len:16,fill:true,alt:true,on:{g:1,b:1,d:1},vol:{g:70,b:75,d:75},grid:toGrid(DP.rock[1]),mine:[],...(st.bk||{})};st.bk=B;
-const bkList=()=>[['進行×スケールの13進行',PP.map((x,i)=>['p'+i,x[0]])],...PG.map((g,i)=>['例集：'+g[0],g[1].map((x,j)=>[`e${i}-${j}`,x[0]])]),['自分の進行',[['own','28で組んだ進行']]]];
+const bkList=()=>[['進行×スケールの13進行',PP.map((x,i)=>['p'+i,x[0]])],...PG.map((g,i)=>['例集：'+g[0],g[1].map((x,j)=>[`e${i}-${j}`,x[0]])]),['自分の進行',[['own','自分で組んだ進行']]]];
 function bkSeq(){const v=B.src;if(v[0]==='p'&&PP[v.slice(1)])return PP[v.slice(1)][2].split(' ').map(x=>{const[d,q,sc]=x.split(':');return{d,q,sc}});
   const e=v.match(/^e(\d+)-(\d+)$/),p=e&&PG[e[1]]?.[1][e[2]]?.[1].split(' ')||st.bld;return(p.length?p:['1:M']).map(c=>{const t=tok(c);return{d:t.d,q:t.q,b:t.b||(+t.inv?S(Q[split(t.q)[0]][1])[+t.inv]&&degFrom(base(),up(up(base(),t.d),degsOf(t.q)[+t.inv])):null)}})}
 const bkMin=()=>B.src[0]==='p'&&PP[B.src.slice(1)]?.[1]==='minor';
@@ -1523,7 +1508,7 @@ function figPlay(k){const a=k[0],i=+k[1],T=tn0();
   else if(a==='e'){const B0=st.met.bpm,dl=[0,.75,.61][i],ev=[];['1','5','3','5','6','5','3','2'].forEach((d,n)=>{if(n%4===3)return;const m=T+semi(d);ev.push([n,'n',m,.75,0]);if(dl)for(let q=1;q<5;q++)ev.push([n+dl*q,'n',m,.75*.52**q,q%2?.5:-.5])});for(let n=0;n<8;n++)ev.push([n,'d','h',.4]);demo(ev,B0,10,null)}
   else{FG[a]=i;drawMainKeep()}
   document.querySelector(`[data-fig="${k}"]`)?.focus({preventScroll:true})}
-/* 家来の見立て：[言い切り, 理由, 5分の実験] */
+/* 考え方のヒント：[言い切り, 理由, 5分の実験] */
 const MIT=[
 ['曲がする約束は、1つだけでいい','最初の30秒で、聴き手は「こういう曲だ」と受け取る。その約束を1行で書けないうちは、音を足しても散らかる。「帰り道の寂しさが、サビで少しだけ晴れる」のように始まりと終わりの気分を書くと、明るいコードを置く場所まで決まってくる。','楽器を1つずつ消して聴く。消えても気づかない音があれば、その音は約束に関わっていない。消したまま進む。'],
 ['サビの印象は、高さと同じくらい「歌い出す位置」で変わる','Aメロもサビも小節の頭から歌い始めると、音を高くしても似て聞こえる。Aメロは頭を1拍空けて遅れて入り、サビは小節線より前から食い込む。それだけで、話している人が走り出したように聞こえる。','サビのメロディを変えずに、丸ごと半拍だけ前へずらして歌う。勢いが増すなら、そちらが本来の位置。'],
@@ -1535,7 +1520,7 @@ const MIT=[
 ['エフェクトは、音色ではなく「距離」を決める道具','乾いて明るい音は近く、響きが多く高い音の落ちた音は遠く聞こえる。全員に同じリバーブをかけると、全員が同じ距離に並び、平らな絵になる。歌を前に出したければ、歌をいじる前に、ほかを後ろへ下げる。','全トラックを「前・中・後ろ」の3つに分けて書き出す。前が3つ以上あれば、1つを後ろへ回す。'],
 ['ミックスで直らない時は、編曲を疑う','同じ高さで、同じリズムを弾く楽器が2つあれば、EQでは半分しか解決しない。片方の高さかリズムを変えれば、何も挿さなくても分かれる。良いミックスの大半は、録る前に終わっている。','ぶつかる2つの片方を、1オクターブ上へ動かす。それで済むなら、そのEQは要らなかった。'],
 ['完成は、直しても良くならなくなった時','直す所がなくなる日は来ない。変えた前と後で、どちらが良いか自分でも言えなくなったら、その曲で学べることは学び終えている。80点で3曲仕上げる方が、1曲を95点にするより速く上手くなる。','前の版と今の版を、どちらか分からないようにして3回聴く。3回とも今の版を選べなければ、そこで完成とする。']];
-const mkTb=(h,l)=>`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr>${x.map((y,i)=>i?`<td>${tx(y)}</td>`:`<th scope="row">${tx(y)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const mkTb=(h,l)=>`<table class="tb"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr>${x.map((y,i)=>i?`<td>${tx(y)}</td>`:`<th scope="row">${tx(y)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
 let mkS=1;
 const MKS=[
 ['イントロ','曲の顔。最初の数秒で、どんな曲かを伝える。','サビの進行を借りるのが早い。家の {c1:M} で始めず {c4:M} から入ると、もう物語が始まっている感じになる。',[['サビの進行を先に見せる','4:M7 5:7 3:m7 6:m7']]],
@@ -1559,7 +1544,7 @@ const MK=[
  s:['サビの進行を決める。','サビと違うコードから始まるAメロを作る。','Bメロの最後を {c5:M} で止め、サビの頭で解決させる。','全部つないで聴き、差が弱い場面だけ直す。'],
  u:[['差のつけ方は4つ','始まりのコード、コードが替わる速さ、ベースの動く向き、楽器の数。全部同時に変えず、1〜2つ動かせば十分に別の場面になる。'],['同じ進行でもよい','Aメロとサビが同じ4つのコードでも、メロディの高さと楽器の厚みで差がつけば曲は成り立つ。']],
  n:'難しいコードで差をつけようとする。まず楽器を抜くだけで、場面は変わる。',
- x:()=>{const m=MKS[mkS];return`<div class="chips" role="group" aria-label="場面を選ぶ" style="margin-top:18px">${MKS.map((y,i)=>`<button data-mks="${i}" aria-pressed="${i===mkS}">${y[0]}</button>`).join('')}</div><h3>${m[0]}：${tx(m[1])}</h3><p>${tx(m[2])}</p>${m[3].map(([t,p])=>prog(t,p,'',1)).join('')}`},to:[['route','路線図で並べる'],['progs','進行の例をもっと見る']]},
+ x:()=>{const m=MKS[mkS];return`<div class="chips" role="group" aria-label="場面を選ぶ" style="margin-top:18px">${MKS.map((y,i)=>`<button data-mks="${i}" aria-pressed="${i===mkS}">${y[0]}</button>`).join('')}</div><h3>${m[0]}：${tx(m[1])}</h3><p>${tx(m[2])}</p>${m[3].map(([t,p])=>prog(t,p,'',1)).join('')}`},to:[['route','路線図で並べる'],['jpop','J-POPでよく出る仕掛けを見る'],['progs','進行の例をもっと見る']]},
 {t:'ドラム',c:'場面の切り替わりを、体に伝える役。',
  s:['キックを1・3拍目、スネアを2・4拍目に置く。','ハイハットを8分で刻む。急がせたければ16分、広げたければ4分にする。','キックだけを、ベースやギターのリズムに合わせて足す。','場面の最後の1〜2拍にフィルを入れ、次の頭でシンバルを鳴らす。'],
  u:[['場面での差','Aメロは閉じたハイハット、Bメロはタムやキックで溜め、サビは開いたハイハットかライド。叩く数より、金物の広がりで開ける。'],['人らしくする','全部同じ強さにしない。ハイハットは表を強く、裏を弱く。スネアの2・4拍目はそろえて強くすると、芯が残る。'],['抜く勇気','サビ直前の1拍を無音にすると、次の頭が大きく聞こえる。音を足すより効く。']],
@@ -1598,7 +1583,7 @@ PAGES.splice(PAGES.findIndex(p=>p.id==='route')+1,0,{g:'作曲',id:'make',t:'曲
  w:()=>{const m=MK[mk]||MK[0];return`<div class="mk"><div class="chips" role="group" aria-label="工程を選ぶ">${MK.map((y,i)=>`<button data-mk="${i}" aria-pressed="${i===mk}">${y.t}</button>`).join('')}</div>
  <h2 class="ndh" id="mkh" tabindex="-1">${m.t}</h2><p style="font-size:18px;font-weight:700">${tx(m.c)}</p>
  <div class="mk2">${(([t,b,c])=>`<figure class="fig"><h3 style="margin:0 0 10px">${t}</h3>${b}<figcaption>${c}</figcaption></figure>`)(FIG[mk]())}<div><h3>やる順番</h3><ol>${m.s.map(x=>`<li>${tx(x)}</li>`).join('')}</ol></div></div>
- <div class="mitate"><small>家来の見立て（決まりではなく、1つの意見）</small><h3>${tx(MIT[mk][0])}</h3><p>${tx(MIT[mk][1])}</p><p class="ex"><b>5分の実験：</b>${tx(MIT[mk][2])}</p></div>${m.x?m.x():''}
+ <div class="hintbox"><small>考え方のヒント（決まりではなく、1つの意見）</small><h3>${tx(MIT[mk][0])}</h3><p>${tx(MIT[mk][1])}</p><p class="ex"><b>5分の実験：</b>${tx(MIT[mk][2])}</p></div>${m.x?m.x():''}
  <div class="use" style="margin-top:22px">${m.u.map(([h,t])=>`<div><h3 style="margin-top:0">${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>
  <div class="bad"><b>ありがちな失敗</b><p>${tx(m.n)}</p></div>
  <div class="lp">${(m.to||[]).map(([i,t])=>`<button data-mkgo="${i}">${t}</button>`).join('')}${mk<MK.length-1?`<button class="pbtn" data-mk="${mk+1}" data-top="1">次：${MK[mk+1].t}</button>`:''}</div></div>`},
@@ -1608,6 +1593,74 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mk],[data-
   if(d.mkgo){go(d.mkgo);return}
   if(d.mks!=null){mkS=+d.mks;drawMainKeep();document.querySelector(`[data-mks="${mkS}"]`).focus({preventScroll:true});return}
   mk=+d.mk;if(d.top){drawMain();scrollTo(0,0);$('mkh').focus({preventScroll:true})}else{drawMainKeep();document.querySelector(`[data-mk="${mk}"]`).focus({preventScroll:true})}});
+/* ========== 作曲：J-POPでよく出る仕掛け ========== */
+/* g=種類 t=名前 c=一言 a=素の進行 b=仕掛け入り ln=[コード,注目する音]の列 w=効く理由 f=聴こえ方 u=使い所 s=出てくる曲 */
+const JG=[['土台にする進行','明るいコードと暗いコードを行き来させる。'],['半音の一手','1つの音を半音だけ動かし、一瞬の表情を作る。'],['景色を変える','別のキーの色を借りる、または丸ごと移る。'],['焦らす・覚えさせる','すぐ帰らない。同じ形を繰り返す。']];
+const JP=[
+{g:0,t:'王道進行',c:'家に帰らず、明と暗の間を走り続ける。',b:'4:M7 5:7 3:m7 6:m7',w:'{c5:7} まで来ると {c1:M} へ帰りたくなるが、代わりに {c3:m7}、{c6:m7} と暗い方へ流れる。帰れないので、次の {c4:M7} へまた進む力が残る。',f:'明るく始まり、少し切なく終わる。それが4つごとに繰り返される。',u:'サビの土台。変化は進行ではなく、メロディと楽器の数で付けると走り続けられる。',s:'UVERworld「CHANCE!」はほぼ全編をこの進行で通す。B\'z「FOREVER MINE」のサビ'},
+{g:0,t:'Ⅵm から始めて光へ抜ける',c:'暗く始まり、明るい家に着く。',b:'6:m 4:M 5:M 1:M',w:'{c6:m} と {c1:M} は同じキーの中の暗い家と明るい家。使う音は同じなので、転調しなくても明暗が入れ替わる。',f:'影から日なたへ出る。4つで1つの物語になる。',u:'マイナー調の疾走する曲。最後の1回だけ {c1:M} の代わりに {c6:m} で閉じると、締めに影が残る。',s:'篠原涼子「恋しさと せつなさと 心強さと」のサビ'},
+{g:0,t:'下りていくベース',c:'上は普通のコード、足元だけが階段を下りる。',a:'1:M 5:M 6:m 5:M 4:M 3:m 2:m 5:M',b:'1:M 5:M@7 6:m 5:M 4:M 1:M@3 2:m 5:M',ln:[['1:M','1'],['5:M@7','7'],['6:m','6'],['5:M','5'],['4:M','4'],['1:M@3','3'],['2:m','2']],w:'ベースが {n1} から {n2} まで隣の音へ順に下りる。耳は低い所の一本線を追えるので、コードが多くてもばらけない。',f:'地に足が着いた安心感と、少しの寂しさ。',u:'浮いた感じのAメロの後のサビ。落ち着く場所ができる。',s:'DEEN「夢であるように」のサビ'},
+{g:1,t:'Ⅲ7 → Ⅵm',c:'暗いはずのコードを明るくして、切なさへ落とす。',a:'1:M 3:m 6:m 4:M',b:'1:M 3:7 6:m 4:M',ln:[['1:M','5'],['3:7','♯5'],['6:m','6']],w:'{c3:m} の3度 {n5} を半音上げると {c3:7} になる。これは {c6:m} の5度上のドミナント。{n♯5} が {n6} へ半音で上がりたがる。',f:'一瞬光が差し、すぐに胸が締まる。',u:'Aメロの折り返しや、サビの後半。',s:'MANISH「煌めく瞬間に捕われて」は、曲を通してこの形を何度も使う'},
+{g:1,t:'Ⅲ7 → ⅣM7',c:'暗く落ちると思わせて、持ち上げる。',a:'1:M 3:m7 4:M7 5:7',b:'1:M 3:7 4:M7 5:7',ln:[['1:M','5'],['3:7','♯5'],['4:M7','6']],w:'{c3:7} は本来 {c6:m} へ行くコード。{c4:M7} の上の3音 {n6}・{n1}・{n3} は {c6:m} と同じなので、約束を半分だけ守って別の場所へ着ける。',f:'落ちる直前に、ふわりと浮く。',u:'サビの2周目。1周目を Ⅵm、2周目を ⅣM7 で受けると、同じメロディでも先へ進む。',s:'米米CLUB「君がいるだけで」'},
+{g:1,t:'Ⅶm7(♭5) → Ⅲ7 → Ⅵm',c:'切なさの手前に、もう1段の助走を付ける。',a:'1:M 3:7 6:m 4:M',b:'1:M 7:m7(♭5) 3:7 6:m',ln:[['7:m7(♭5)','6'],['3:7','♯5'],['6:m','6']],w:'{c7:m7(♭5)} の中の {n6} が、{c3:7} で {n♯5} へ下がり、{c6:m} でまた {n6} へ戻る。半音だけ離れて帰ってくるので、着地が深く聞こえる。',f:'沈み込んでから、静かに落ちる。',u:'Aメロの出だし。明るく始めて、2小節目でもう影を見せられる。',s:'MANISH「煌めく瞬間に捕われて」の歌い出し'},
+{g:1,t:'ⅣM → Ⅳm',c:'帰り道の途中で、1音だけ翳らせる。',a:'1:M 4:M 5:7 1:M',b:'1:M 4:M 4:m 1:M',ln:[['4:M','6'],['4:m','♭6'],['1:M','5']],w:'{c4:m} は、{K}マイナーキーから借りたコード。{K}マイナーでは6度が {n6} ではなく {n♭6} なので、4度の上のコードがマイナーになる。主音が同じだから、借りても家は変わらない。',f:'笑顔のまま、一瞬だけ目を伏せる。',u:'サビの終わり、{c1:M} へ帰る直前。長く置かず、2拍か1小節で通り過ぎる。',s:'DEEN「夢であるように」のサビ後半、flumpool「two of us」'},
+{g:1,t:'Ⅱ7 → Ⅱm7',c:'上がると見せて、半音下げる。',a:'1:M 2:m7 5:7 1:M',b:'1:M 2:7 2:m7 5:7 1:M',ln:[['1:M','5'],['2:7','♯4'],['2:m7','4'],['5:7','4'],['1:M','3']],w:'{c2:7} は {c5:7} へ押し上げるドミナントで、{n♯4} は {n5} へ上がりたがる。それを裏切って {n4} へ下げると、{n5} から {n3} まで滑らかな下り線ができる。',f:'背伸びした後に、そっと力を抜く。',u:'サビの終わりで、もう一度静かに帰りたい時。',s:'Aqua Timez「Velonica」のサビ'},
+{g:1,t:'sus4 → M',c:'明暗を決めずに待たせ、最後に明かりを点ける。',a:'4:M 5:M 5:M 1:M',b:'4:M 5:sus4 5:M 1:M',ln:[['4:M','1'],['5:sus4','1'],['5:M','7'],['1:M','1']],w:'明るいか暗いかを決めるのは3度の音。sus4 はそれを4度に置き換えるので、どちらでもない。{n1} が {n7} へ半音下りた瞬間に、初めて明るさが決まる。',f:'扉の前で一度立ち止まり、開く。',u:'サビの直前、タイトルの言葉の上。暗い場面と明るい場面のつなぎ目にも使える。',s:'篠原涼子「恋しさと せつなさと 心強さと」は、暗い間奏から明るいAメロへの入口に置く'},
+{g:1,t:'♯Ⅴdim で押し上げる',c:'階段を1段増やして、切なさへ登る。',a:'4:M 5:M 6:m 1:M',b:'4:M 5:M ♯5:dim7 6:m',ln:[['4:M','4'],['5:M','5'],['♯5:dim7','♯5'],['6:m','6']],w:'{c5:M} と {c6:m} の根音は全音離れている。間に {n♯5} を入れると、ベースが半音ずつ上がる。dim7 は4つの音が同じ間隔で並び、落ち着く場所がないので、次へ押し出す。',f:'息を吸い込みながら登る。',u:'最後のサビだけに1回。ずっと使わずにおくと、同じ進行が違って聞こえる。',s:'UVERworld「CHANCE!」の最後のサビ'},
+{g:1,t:'♭Ⅵ7 → Ⅴ7',c:'ドミナントの半音上から、滑り降りる。',a:'6:m7 2:7 5:7 1:M',b:'6:m7 ♭6:7 5:7 1:M',ln:[['6:m7','6'],['♭6:7','♭6'],['5:7','5'],['1:M','5']],w:'ベースが {n6}→{n♭6}→{n5} と半音ずつ下りる。{c♭6:7} の中の強い緊張が、そのまま {c5:7} へ流れ込む。',f:'都会の夜の色が、一瞬だけ差す。',u:'サビの締めの直前。胸がきゅっとなる所を1か所だけ作りたい時。',s:'米米CLUB「君がいるだけで」のサビの締め'},
+{g:2,t:'♭ⅥM → ♭ⅦM → ⅠM',c:'暗い世界から駆け上がり、明るい家に着く。',a:'4:M 5:M 1:M',b:'♭6:M ♭7:M 1:M',ln:[['♭6:M','♭6'],['♭7:M','♭7'],['1:M','1']],w:'{K}マイナーは、{K}メジャーの3・6・7度を半音下げたもの。だから6度と7度の上に {c♭6:M}・{c♭7:M} ができる。どちらも借りたコードで、着く所だけが本来の {c1:M}。',f:'勝ち名乗り。明るいコードだけなのに、荒々しい。',u:'間奏の終わり、曲の最後の締め。',s:'久保田利伸「LA・LA・LA LOVE SONG」の間奏'},
+{g:2,t:'同主調へ引っ越す',c:'主音は同じまま、明と暗を丸ごと入れ替える。',b:'1:M 4:M 5:M 1:M 1:m ♭6:M ♭7:M 1:m 1:sus4 1:M',ln:[['1:M','3'],['1:m','♭3'],['1:sus4','4'],['1:M','3']],w:'{K}メジャーと {K}マイナーは、家の場所が同じで、3・6・7度の高さだけが違う。{n3} が {n♭3} に替わるだけで、同じ家の灯りが消える。戻る時は、3度のない {n1}sus4 を挟むと継ぎ目が目立たない。',f:'同じ部屋の、昼と夜。',u:'Aメロは明るく、サビは暗く。場面ごとに分けると、どちらの色も濃く見える。',s:'篠原涼子「恋しさと せつなさと 心強さと」は、サビがEマイナー、AメロがEメジャー'},
+{g:2,t:'短3度上への転調',c:'3フレット上の別の家へ、借りたコードを踏んで渡る。',b:'1:M 4:M 5:M 1:M ♭6:M ♭7:M ♭3:M',w:'短3度は半音3つ分。{n1} から数えると {n♭3} で、行き先は {n♭3}メジャー。実は {n♭3}メジャーと {K}マイナーは、使う音がまったく同じ。だから {K}マイナーから {c♭6:M}・{c♭7:M} を借りると、そのまま {n♭3}メジャーの中に入っている。',f:'同じコードなのに、着いた瞬間に意味が入れ替わる。視界が一段高くなる。',u:'Bメロの終わりからサビ。サビで歌の高さを無理なく上げたい時にも使える。',s:'My Little Lover「Hello, Again」（E→G）、DEEN「夢であるように」（A→C）、倉木麻衣「Secret of my heart」（B♭→D♭）',x:()=>mkTb(['コード',tx('{K}メジャーから見ると'),tx('{n♭3}メジャーから見ると')],[[dn('♭6'),'借りてきた ♭ⅥM','普通の ⅣM'],[dn('♭7'),'借りてきた ♭ⅦM','普通の ⅤM'],[dn('♭3'),'借りてきた ♭ⅢM','新しい家 ⅠM']])},
+{g:3,t:'主役のコードを取っておく',c:'Aメロでは家の前を通るだけ。サビで初めて入る。',a:'1:M 6:m7 4:M7 1:M 2:m7 5:M 1:M',b:'4:M7 6:m7 4:M7 1:M@3 2:m7 5:sus4 1:M',w:'{c1:M} をベース {n1} で鳴らすと、そこで落ち着いてしまう。ベースを {n3} にした形だけを使えば、家は見えているのに入れない。最後に {n1} が鳴った時、初めて足が着く。',f:'ずっと宙に浮き、サビで重さが戻る。',u:'浮遊感のあるAメロと、どっしりしたサビの組み合わせ。',s:'DEEN「夢であるように」のAメロ'},
+{g:3,t:'言い切らずに次で受ける',c:'フレーズの終わりを宙ぶらりんにし、次の頭で解決する。',a:'1:M 6:m 5:7 1:M 4:M 5:7 1:M 1:M',b:'1:M 6:m 2:m7 5:7 4:M7 5:7 3:m7 6:m7',w:'フレーズの最後が {c5:7} だと、耳は続きを待つ。解決が次のフレーズの頭に来るので、2つのフレーズがつながって1つの長い息になる。',f:'言いかけて、一拍おいて、続きが来る。',u:'歌の切れ目と、コードの切れ目をわざとずらしたい所。Bメロの最後なら、直後に一瞬の無音を置くとさらに効く。',s:'倉木麻衣「Secret of my heart」'},
+{g:3,t:'狭い音域で型を繰り返す',c:'メロディは動きすぎない。景色は、下のコードが変える。',b:'4:M7 5:7 3:m7 6:m7',ln:[['4:M7','3'],['5:7','2'],['3:m7','2'],['6:m7','1']],w:'短いリズムの型を2〜3回繰り返すと、聴き手は次を予想できる。予想できるから、最後に少し変えた所が際立つ。音域を絞れば、一番高い音の値打ちも上がる。',f:'一度で覚えられるのに、飽きない。',u:'サビの頭。言葉を替えても、リズムと音の並びはそろえる。',s:'篠原涼子「恋しさと せつなさと 心強さと」のサビ頭は、同じリズムの型を3回重ねる',to:1}];
+/* 仕掛けごとの、技の名前と解釈の手順。JP と同じ並び */
+const JT=[
+['ダイアトニックコード＋トニックの代理','全部キーの中のコード。借り物はない。',['{c5:7} の次は、普通は {c1:M7}。','{c3:m7} と {c6:m7} は、どちらも {c1:M7} と3つの音が同じ。つまり Ⅰ の代理と見られる。','だから {c5:7} の後の {c1:M7} を、この2つに置き換えて使える。'],['l21','代理コード']],
+['平行調の行き来','全部キーの中のコード。{c6:m} は、{K}メジャーの平行調の主役。',['{K}メジャーと {n6}マイナーは、使う7音がまったく同じ。','だから {c6:m} を「もう1つの家」と見てよい。','暗い家から始めて明るい家で終える並びは、転調の準備なしで使える。'],['l11','平行調']],
+['転回形（分数コード）','全部キーの中のコード。一番下の音だけを替えている。',['コードの中の音なら、どれを一番下にしてもコードの種類は変わらない。','{c5:M} の3度は {n7}、{c1:M} の3度は {n3}。どちらも隣のベース音の間にちょうど入る。','だからベースが跳ぶ所を探し、3度を下にすれば階段に変えられる。'],['l41','分数コード']],
+['セカンダリードミナント','{c6:m} に対するドミナント。{c6:m} が主役のキーから Ⅴ7 を呼んでいる。',['次に行きたい {c6:m} を、一瞬だけ「仮の主役」と見る。','仮の主役の5度上に置く7thコードは {c3:7}。','元の {c3:m} とルートが同じなので、そのまま差し替えて使える。ほかも同じで、{c2:m} へ行きたければ手前に {c6:7} を置く。'],['l27','セカンダリードミナント']],
+['セカンダリードミナント＋偽終止','{c6:m} へ向かうドミナントを、別の着地へそらしている。',['{c3:7} を「{c6:m} へのドミナント」と見る。','{c4:M7} の上3つの音は {c6:m} と同じ。だから {c4:M7} を {c6:m} の代理と見られる。','ドミナントの後は、本来の行き先を代理に替えてよい。{c5:7} の後に {c1:M} ではなく {c6:m} へ行く「偽終止」と同じ考え方。'],['l21','代理コード']],
+['リレイテッドⅡm7','{c6:m} が主役のキーのツーファイブを、丸ごと借りている。',['{c6:m} を仮の主役と見て、手前にセカンダリードミナントの {c3:7} を置く。','どのドミナント7thも、4度下のm7系コードを前に付けて「Ⅱ→Ⅴ」にできる。行き先がマイナーなら m7(♭5) を使う。','だから {c3:7} の前に {c7:m7(♭5)} を足せる。このコード自体はキーの中の音だけなので、なじみやすい。'],['l30','リレイテッドⅡm7']],
+['サブドミナントマイナー（同主調からの借用）','同主調の {K}マイナーから、4度の上のコードを借りている。',['{K}マイナーは、{K}メジャーの3・6・7度を半音下げたもの。','そこで4度の上にコードを作ると、6度が {n♭6} なので {c4:m} になる。','主音が同じキー同士は、同じ番号のコードを入れ替えてよい。だから {c4:M} を {c4:m} に差し替えて使える。'],['l37','サブドミナントマイナー']],
+['ダブルドミナント＋ツーファイブ','{c5:7} に対するセカンダリードミナント。ドミナントのドミナント。',['{c5:7} を仮の主役と見ると、その5度上のドミナントは {c2:7}。','{c2:m7} も、{c5:7} の手前に置く「ツーファイブ」の片割れ。ルートも行き先も {c2:7} と同じ。','だから、どちらか片方を選ぶのではなく、明るい {c2:7} から暗い {c2:m7} へ続けて置ける。'],['l27','セカンダリードミナント']],
+['サスペンション（掛留）','キーの中の音だけ。前のコードの音を、わざと残している。',['{c4:M} の {n1} が、次のコードまで居残ったと見る。','居残った {n1} が、本来の3度 {n7} へ遅れて下りる。これを「解決」と呼ぶ。','だから、4度から3度へ下ろせる所なら、どのメジャーコードの前にも sus4 を置ける。'],['l40','sus4']],
+['パッシングディミニッシュ','全音離れた2つのコードの、間を埋める経過のコード。',['ルートが全音で上がる2つのコードを探す。ここでは {c5:M} と {c6:m}。','間の半音 {n♯5} をルートにして dim7 を置く。','{c3:7} に♭9を足してルートを抜いた形とほぼ同じなので、{c6:m} へのセカンダリードミナントとも読める。同じ手は {c1:M}→{c2:m}、{c4:M}→{c5:M} の間でも使える。'],['l33','パッシングディミニッシュ']],
+['裏コード','{c5:7} へのセカンダリードミナント {c2:7} を、裏コードに替えたもの。{K}マイナーの♭6度をルートに持つ、借用の色もある。',['{c5:7} へ向かうドミナントは {c2:7}。','ドミナントの力の源は、3度と♭7度の2音。{c♭6:7} も、同じ高さの2音を持っている（役割は逆になる）。','だから {c2:7} と {c♭6:7} は入れ替えられる。ルートは、行き先の半音上になる。'],['l35','裏コード']],
+['同主調からの借用（モーダルインターチェンジ）','同主調の {K}マイナーから、6度と7度の上のコードを借りている。',['{K}マイナーでは、6度が {n♭6}、7度が {n♭7}。その上にできるのが {c♭6:M} と {c♭7:M}。','{K}マイナーの中なら、この2つは {c1:m} へ上がっていく普通の並び。','主音は同じなので、最後だけ {c1:M} に戻してよい。途中が借り物、着地が本物。'],['l37','サブドミナントマイナー']],
+['同主調への転調','コードを1つ借りるのではなく、キーごと {K}マイナーへ移っている。',['主音 {n1} はそのままで、3・6・7度だけを半音下げる。','1〜2個で戻れば「借用」、{c1:m} に落ち着いて何小節も続けば「転調」と見る。','帰りは、3度を持たない {n1}sus4 を挟む。どちらのキーのコードとしても聞こえるので、好きな方へ抜けられる。'],['l10','マイナースケール']],
+['ピボットコードを使った転調','行き先は、同主調 {K}マイナーの平行調。同主調と平行調を続けてたどっている。',['{K}メジャー →（同主調）→ {K}マイナー →（平行調）→ {n♭3}メジャー、とつなげて考える。','{c♭6:M} と {c♭7:M} は、{K}から見れば借用コード、{n♭3}メジャーから見れば普通の ⅣM と ⅤM。両方に属するこの橋を「ピボットコード」と呼ぶ。','だから借用コードの後に {c1:M} へ戻らず {c♭3:M} へ着けば、そこが新しい家になる。'],['l11','平行調']],
+['転回形でトニックを弱める','全部キーの中のコード。{c1:M} の足場だけを外している。',['落ち着く力は、「{c1:M} が鳴ること」と「ベースが {n1} であること」の2つで決まる。','ベースを {n3} にすると、片方だけが残る。','だから {n1} をベースにした {c1:M} をサビまで使わず、それまでは {n3} をベースにした形か {c4:M7}・{c6:m7} で代用する。'],['l18','転回形']],
+['半終止','全部キーの中のコード。文を読点で止めている。',['{c1:M} で終わるのは「。」、{c5:7} で終わるのは「、」と見る。','1つ目のフレーズを {c5:7} で止める。','次のフレーズの頭を {c1:M} か {c4:M7} で始めると、そこで初めて受け止められる。'],['l20','ケーデンス']],
+['モチーフの反復＋リハーモナイズ','全部キーの中のコード。メロディを固定し、下を動かしている。',['メロディの1音は、下のコードによって役割が変わる。','{n3} は {c1:M} では3度、{c4:M7} では7度、{c6:m7} では5度。','だからメロディを変えなくても、下のコードを替えるだけで新しい場面に聞こえる。'],['l12','三和音のダイアトニックコード']]];
+const techBox=(n,o,st1,l)=>`<div class="tech"><p style="margin:0"><span class="tag">技の名前</span><b style="font-size:19px">${n}</b></p><p style="margin:6px 0 0"><b>出どころ：</b>${tx(o)}</p>${st1?`<p style="margin:12px 0 0"><b>こう解釈すると使える</b></p><ol>${st1.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}${l?`<button data-mkgo="${l[0]}">「${lesson(l[0]).t}」のレッスンを見る</button>`:''}</div>`;
+/* 外のコードの見分け方。上から順に当てはめる */
+const techFind=()=>`<h2 class="ndh" style="font-size:26px;margin-top:40px">見慣れないコードの正体を調べる順番</h2><p>${tx('曲の中でキーの外の音を見つけたら、上から順に確かめる。右はキー{K}での例。')}</p>`+mkTb(['確かめること','当てはまれば','例'],[
+['7thコードで、次のコードの5度上か','セカンダリードミナント','{c3:7} → {c6:m}'],
+['そのドミナントの直前にある、m7 か m7(♭5) か','リレイテッドⅡm7','{c5:m7} → {c1:7} → {c4:M}'],
+['7thコードで、次のコードの半音上か','裏コード','{c♭2:7} → {c1:M}'],
+['dim7 で、前後のコードと半音でつながるか','パッシングディミニッシュ','{c1:M} → {c♯1:dim7} → {c2:m7}'],
+['同主調（{K}マイナー）のコードか','同主調からの借用','{c4:m}、{c♭6:M}、{c♭7:M}'],
+['そのまま新しいコードに落ち着き、戻らないか','転調','{c♭6:M} → {c♭7:M} → {c♭3:M}']])+'<p style="font-size:15px">2つに当てはまることもある。その時は、次のコードへのつながりを一番うまく説明できる方を選ぶ。</p>';
+let jp=3;
+/* 注目する1音の動き。キーの外の音は橙 */
+function jpLine(l){const n=l.length,W=360,st0=n>5?48:Math.min(86,300/(n-1)),x0=(W-st0*(n-1))/2,R=base(),ks=new Set(S(SC.major[1]).map(d=>pc(up(R,d)))),y=[0];for(let i=1;i<n;i++){let d=mod(semi(l[i][1])-semi(l[i-1][1]),12);if(d>6)d-=12;y.push(y[i-1]+d)}
+  const hi=Math.max(...y),lo=Math.min(...y),u=Math.min(15,62/Math.max(1,hi-lo)),Y=v=>62+(hi-v)*u,X=i=>x0+i*st0,h=Y(lo)+30;
+  return svg(h,'注目する1音の動き',`<polyline points="${y.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="var(--r1)" stroke-width="4" opacity=".45"/>`+l.map(([c,d],i)=>{const o=tok(c),out=!ks.has(pc(up(R,d))),k=i&&Math.abs(y[i]-y[i-1]);return tt(X(i),16,chordName(up(R,o.d),o.q)+(o.b?'/'+dn(o.b):''),n>5?11:13,'','middle')+(i&&n<6?tt((X(i)+X(i-1))/2,(Y(y[i])+Y(y[i-1]))/2-9,['そのまま','半音','全音'][k]||'',10.5,'q','middle'):'')+`<circle cx="${X(i)}" cy="${Y(y[i])}" r="15" fill="${out?'#ffe3c7':'#fff'}" stroke="${out?'var(--rt)':'var(--ink)'}" stroke-width="2.5"/>`+tt(X(i),Y(y[i])+4.5,dn(d),12.5,'','middle')}).join(''))}
+PAGES.splice(PAGES.findIndex(p=>p.id==='make')+1,0,{g:'作曲',id:'jpop',t:'J-POPでよく出る仕掛け',con:'技の名前と、使える理由を知り、素のままと聴き比べる。',i:()=>'chord|1|M',maj:1,
+ w:()=>{const m=JP[jp];return`<div class="mk">${JG.map(([g,d],i)=>`<p style="margin:14px 0 4px"><b>${g}</b>　<span style="font-size:15px">${d}</span></p><div class="chips" role="group" aria-label="${g}">${JP.map((x,j)=>x.g===i?`<button data-jp="${j}" aria-pressed="${j===jp}">${x.t}</button>`:'').join('')}</div>`).join('')}
+ <h2 class="ndh" id="jph" tabindex="-1" style="margin-top:28px">${m.t}</h2><p style="font-size:18px;font-weight:700">${tx(m.c)}</p>
+ ${techBox(...JT[jp])}${m.a?prog('素のまま',m.a):''}${prog(m.a?'仕掛け入り':'鳴らしてみる',m.b,'',1)}
+ ${m.ln?`<figure class="fig" style="max-width:640px"><h3 style="margin:0 0 6px">効いている1音の動き</h3>${jpLine(m.ln)}<figcaption>${m.ln.some(([,d])=>/[♯♭]/.test(d))?'橙の丸は、キーの外の音。':'全部キーの中の音。動き方だけで効いている。'}</figcaption></figure>`:''}${m.x?m.x():''}
+ <div class="use" style="margin-top:22px">${[['音の動きで見ると',m.w],['どう聞こえるか',m.f],['使い所',m.u]].map(([h,t])=>`<div><h3 style="margin-top:0">${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>
+ <p><b>出てくる曲：</b>${m.s}</p>
+ <div class="lp">${m.to!=null?`<button data-jpmk="${m.to}">メロディの作り方を見る</button>`:''}${/[♯♭]|3:7|2:7|4:m/.test(m.b)?'<button data-mkgo="nond">キーの外のコードを詳しく見る</button>':''}<button data-mkgo="route">路線図で並べる</button></div>
+ ${techFind()}<h2 class="ndh" style="font-size:26px;margin-top:40px">1曲に組み込む例</h2><p>全部を1曲に詰め込まず、場面ごとに1つずつ置く。下は、メジャーのAメロから短3度上のサビへ抜ける形。</p>
+ ${prog('Aメロ：切なさを1か所','1:M 3:7 6:m 5:sus4','{c3:7} で一瞬締め、最後は sus4 で明暗を決めずに止める。',1)}${prog('Bメロ：少しずつ暗い側へ','4:M 4:m ♭6:M ♭7:M','{K}マイナーから借りたコードを増やし、次のキーの準備をする。最後の {c♭7:M} は、{n♭3}メジャーの ⅤM でもある。',1)}${prog('サビ：短3度上の王道進行','♭6:M7 ♭7:7 5:m7 1:m7','{n♭3}メジャーへ移っている。{n♭3} から数え直すと ⅣM7→Ⅴ7→Ⅲm7→Ⅵm7 で、いつもの王道進行。',1)}${prog('Aメロへ戻る','♭6:M ♭7:M 5:sus4 5:7','{c5:7} は元のキーのドミナント。鳴らせば {c1:M} へ帰れる。',1)}
+ <p style="font-size:14px;color:var(--sub);margin-top:22px">90〜2000年代を中心に、J-POP 40曲ほどのコード譜（有志による採譜）を読み比べ、繰り返し出てきた手を集めたものです。統計を取ったものではなく、採譜や解釈によって読み方が変わることもあります。</p></div>`},
+ why:[['1つの場面に1つ','仕掛けは、周りが普通だから目立つ。続けて使うと、耳が慣れて効かなくなる。'],['まず土台を鳴らす','土台の進行だけでメロディを作り、物足りない1か所にだけ仕掛けを入れる。先に仕掛けから考えると、歌が置き去りになりやすい。']]});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jp],[data-jpmk]');if(!b)return;if(b.dataset.jpmk){mk=+b.dataset.jpmk;go('make');return}
+  jp=+b.dataset.jp;drawMainKeep();document.querySelector(`[data-jp="${jp}"]`).focus({preventScroll:true})});
 /* ---------- ノンダイアトニックコード ---------- */
 /* g=使える理由の種類 k=調 c=コード sc=その上のスケール（コードの根音から） p=進行 */
 const NG=[['a','行き先の5度上に置く','行きたいコードを仮の主役と見て、その「Ⅴ7」を手前に置く。だからキーの外の音が入っても、行き先が受け止めてくれる。'],
@@ -1635,6 +1688,10 @@ const ND=[
 {g:'d',c:'5:7',sc:'hmp5',p:'1:m 4:m 5:7 1:m',w:'マイナーキーのままだと5度の上は {c5:m7} で、帰る力が弱い。7度を {n♭7} から {n7} に上げると {c5:7} になり、{n1} へ半音で引っ張る。',u:'マイナーの曲で、きっぱり家へ帰りたい時。',s:'この間だけ {n♭7} を {n7} に上げる。{n1}ハーモニックマイナーと同じ音。'},
 {g:'d',c:'4:7',sc:'mixo',p:'1:m7 4:7 1:m7 4:7',w:'6度を {n♭6} から {n6} に上げると、4度の上が {c4:7} になる。{n1}ドリアンのコード。',u:'マイナーでも暗く沈めたくない時。ファンクやクールなロックの往復に。',s:'曲ごとドリアンで弾く。{n6} が鳴らしどころ。'},
 {g:'d',c:'1:M',sc:'major',p:'4:m 5:7 1:M',w:'マイナーの曲の最後だけ、同じ主音のメジャーコードで終える。主音は同じなので、家は変わらず明かりだけが点く。',u:'暗い曲の最後に光を差したい時。',s:'{n♭3} を {n3} に上げる。その1音を長く伸ばす。'}];
+const NT=[['セカンダリードミナント','{c6:m} に対するドミナント。','l27'],['セカンダリードミナント','{c2:m} に対するドミナント。','l27'],['ダブルドミナント（セカンダリードミナントの一種）','{c5:M} に対するドミナント。','l27'],['セカンダリードミナント','{c4:M} に対するドミナント。','l27'],['セカンダリードミナント','{c3:m} に対するドミナント。','l27'],['リレイテッドⅡm7','{c1:7} の前に付けて、{c4:M} へのツーファイブにしている。','l30'],
+['サブドミナントマイナー（同主調からの借用）','{K}マイナーの4度の上のコード。','l37'],['同主調からの借用（モーダルインターチェンジ）','{K}マイナーの7度の上のコード。','l37'],['サブドミナントマイナーの代理（同主調からの借用）','{K}マイナーの7度の上のコード。{c4:m} の仲間として働く。','l37'],['同主調からの借用（モーダルインターチェンジ）','{K}マイナーの6度の上のコード。','l37'],['同主調からの借用（モーダルインターチェンジ）','{K}マイナーの3度の上のコード。','l37'],['ナポリの和音（サブドミナントマイナーの代理）','{K}フリジアンの2度の上のコード。','l37'],
+['裏コード','{c5:7} の代わり。','l35'],['パッシングディミニッシュ','{c1:M} と {c2:m7} の間を埋める経過のコード。','l33'],['パッシングディミニッシュ','{c5:M} と {c6:m} の間を埋める経過のコード。','l33'],['♯Ⅳm7(♭5)（トニックの代理として使う）','{c6:m} の下に {n♯4} を足した形。','l14'],['クリシェ（5度を半音ずつ上げる）','{c1:M} の5度だけを動かした経過のコード。','l60'],
+['マイナーキーのドミナントモーション','ハーモニックマイナーの5度の上のコード。','l25'],['ドリアンの Ⅳ7','{n1}ドリアンの4度の上のコード。','l26'],['ピカルディ終止（同主調からの借用）','{n1}メジャーの主役のコード。','l20']];
 let nd=0;
 const ndO=()=>{const x=ND[nd],t=tok(x.c);return{d:t.d,q:t.q,sc:x.sc}};
 /* キーの外の音が、次のコードのどの音へ動くか */
@@ -1645,24 +1702,76 @@ PAGES.splice(PAGES.findIndex(p=>p.id==='progs'),0,{g:'道具',id:'nond',t:'ノ�
  get maj(){return ND[nd].g!=='d'},get min(){return ND[nd].g==='d'},
  w:()=>{const x=ND[nd],o=ndO(),R=up(base(),o.d),G=NG.find(g=>g[0]===x.g),out=ndOut();
   return NG.map(([k,t])=>`<p class="sl" style="margin-top:10px">${t}</p><div class="chips" style="margin:4px 0">${ND.map((y,i)=>{if(y.g!==k)return'';const q=tok(y.c),b=k==='d'?relMin():relMaj();return`<button data-nd="${i}" aria-pressed="${i===nd}">${chordName(up(b,q.d),q.q)}<small>${roman(q.d,q.q)}</small></button>`}).join('')}</div>`).join('')+`
-  <h3 class="ndh" id="ndh">${chordName(R,o.q)}<small>${roman(o.d,o.q)}</small></h3>
+  <h3 class="ndh" id="ndh">${chordName(R,o.q)}<small>${roman(o.d,o.q)}</small></h3>${(t=>techBox(t[0],t[1],null,[t[2],lesson(t[2]).t]))(NT[nd])}
   <div class="use"><div><h3>なぜ使えるのか</h3><p>${tx(x.w)}</p></div><div><h3>どういう時に使うか</h3><p>${tx(x.u)}</p></div><div><h3>ソロではどう弾くか</h3><p>${tx(x.s)}</p></div><div><h3>キーの外の音の行き先</h3><p>${out.join('<br>')}</p></div></div>
   ${prog('進行の中で聴く',x.p,'',x.g!=='d')}<div class="chips"><button data-a="nd">このコードを鳴らす</button>${o.sc?`<button data-a="dscale|${o.d}|${o.sc}">${chordName(R,'M')} ${SC[o.sc][0]}</button>`:''}</div>
   <p class="rtx"><b>この種類の考え方：</b>${tx(G[2])}</p>`},
  why:[['見かけた時の調べ方','1. キーの中のコードか確かめる。2. 外なら、次のコードの5度上かを見る。3. 違えば、同じ主音のマイナーキーにあるかを見る。4. それも違えば、前後と半音でつながっていないかを見る。ほとんどはこの順で見つかる。'],['曲作りで使う時','先に行き先を決め、その手前に1つだけ置く。外のコードは香辛料なので、1つの場面に1〜2個で十分。'],['メロディとの相性','外のコードに替えた所で、メロディが「動く前の音」を伸ばしているとぶつかる。{c3:7} なら {n5}、{c4:m} なら {n6} を歌っていないか確かめる。'],['モードとの関係','外のコードが1つだけ通り過ぎるなら、その間だけ音を変える。同じ外のコードが何度も戻って来るなら、曲そのものがモードで作られていると考える。'],['理由が2つ以上あるコードもある','{c♭7:M} は、マイナーキーから借りたとも、ミクソリディアンの曲とも読める。どちらも間違いではなく、弾く音はほぼ同じになる。']]});
-PAGES.forEach(p=>{if(p.n){p.g=p.n<22?'基礎編':p.n<43?'応用編':'発展編';p.id='l'+String(p.n).padStart(2,'0')}});
+/* ========== 学ぶ：章立て ========== */
+/* 度数で書いた短いメロディの図。ch=コード（1つ4拍） v1=主メロ v2=ハモリ。「度数/拍」、r は休み */
+const melP=v=>{let t=0;return v.split(' ').map(x=>{const[d,l]=x.split('/'),o={d,l:+l,t};t+=+l;return o}).filter(x=>x.d!=='r')};
+function mroll(ch,v1,v2){const cs=ch.split(' '),a=melP(v1),b=v2?melP(v2):[],N=cs.length*4,U=(cs.length>1?312:200)/N,h=x=>dnum(x.d)+acc(x.d)*.5,al=[...a,...b].map(h),hi=Math.max(...al),lo=Math.min(...al),Y=v=>40+(hi-v)*17,H=Y(lo)+24,bar=(x,c,f)=>{const k=inCh(cs[Math.floor(x.t/4)],x.d);return`<rect x="${40+x.t*U+1}" y="${Y(h(x))-7.5}" width="${x.l*U-2}" height="15" rx="5" fill="${f?c:k?c:'#fff'}" stroke="${k?c:'var(--rt)'}" stroke-width="2.5"/>`};
+  const rows=[...new Set([...a,...b].map(x=>x.d))];
+  return svg(H,'メロディの図',rows.map(d=>{const y=Y(dnum(d)+acc(d)*.5);return`<line x1="38" x2="${40+N*U}" y1="${y}" y2="${y}" stroke="var(--line)"/>`+tt(4,y+4,dn(d))}).join('')+cs.map((c,i)=>`<line x1="${40+i*4*U}" x2="${40+i*4*U}" y1="24" y2="${H-8}" stroke="var(--sub)"/>`+tt(44+i*4*U,18,chordName(up(base(),tok(c).d),tok(c).q),13)).join('')+b.map(x=>bar(x,'var(--r3)')).join('')+a.map(x=>bar(x,'var(--r5)')).join(''))}
+const mbt=(t,ch,v1,v2='')=>`<button data-mel="${ch}|${v1}|${v2}">${t}</button>`;
+function melPlay(s){const[ch,v1,v2]=s.split('|'),cs=ch.split(' '),T=tn0(),ev=[];cs.forEach((c,i)=>{const o=tok(c),m=mkChord(o.d,o.q).midis;ev.push([i*4,'n',36+mod(m[0],12),.5]);m.slice(0,4).forEach((x,j)=>ev.push([i*4+.03*j,'n',48+mod(x,12),.2]))});
+  melP(v1).forEach(x=>ev.push([x.t,'n',T+semi(x.d),.85]));if(v2)melP(v2).forEach(x=>ev.push([x.t,'n',T+semi(x.d),.6]));demo(ev,88,cs.length*4,null)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mel]');if(b)melPlay(b.dataset.mel)});
+const MELK=`<p style="font-size:14px;color:var(--sub);margin-top:8px">緑：コードの音　白に橙の枠：コードの外の音</p>`;
+const HM=['1:M 5:M 6:m 4:M','3/1 3/.5 4/.5 5/2 2/1 2/.5 3/.5 5/2 1/1 1/.5 2/.5 3/2 1/4','5/1 5/.5 6/.5 7/2 4/1 4/.5 5/.5 7/2 3/1 3/.5 4/.5 5/2 3/4','5/1 5/.5 6/.5 8/2 5/1 5/.5 5/.5 7/2 3/1 3/.5 4/.5 5/2 4/4'];
+/* 新しく書いたレッスンと、既存レッスンに足す節。h=[たとえ, 図の見どころ] */
+const NL={
+xkey:{t:'調号',con:'そのキーで、いつも♯や♭が付く音を左端にまとめた印。五度圏の並びと一致する。',h:['会社の「全員、今日は上着着用」という朝礼の指示。いちいち1人ずつに言わなくてよくなる。','赤い音が、調号で♯や♭が付く音。五度圏で隣のキーを押すと、赤が1つだけ増えるか減る。'],
+ w:()=>{const R=base(),g=sigOf(R),o=R.l>4?3:4,ls=S(SC.major[1]).map(d=>up(R,d));return`<p class="sl">${nm(R)}メジャー（${nm(up(R,'6'))}m）：${g?(g>0?'♯':'♭')+'が'+Math.abs(g)+'つ':'何も付かない'}</p>${staff([...ls,ls[0]].map((n,i)=>({...n,o:o+Math.floor((R.l+i)/7),t:nm(n),c:n.a?'var(--r1)':''})),'G',g)}`+mkTb(['右へ進む回数','キー','増える♯'],[['1','G','F♯'],['2','D','C♯'],['3','A','G♯'],['4','E','D♯'],['5','B','A♯']])},
+ why:[['覚え方','♯は F→C→G→D→A→E→B の順に増える。♭はその逆順。どちらも五度圏の並びそのもの。'],['見分け方','♯系は、最後に付いた♯の半音上が主音。♭系は、最後から2つ目の♭が主音（♭1つだけはF）。'],['作曲での意味','隣のキーは1音しか違わないので、借りても転調しても目立ちにくい。遠いキーほど、景色が大きく変わる。']]},
+xbor:{t:'ほかに借りられるコード',con:'Ⅳm だけではない。同じ主音のマイナーキーから、7つとも借りられる。',h:['同じ間取りの家が2軒並んでいる。壁紙の色だけが違うので、隣の家から1枚はがして貼っても、部屋の形には合う。','表の左右を見比べる。根音まで♭が付くのは3・6・7度だけ。'],
+ w:()=>mkTb([tx('{K}メジャー'),tx('{K}マイナー'),'借りるとどうなるか'],[['{c1:M}','{c1:m}','家の灯りが消える。長く続けば同主調への転調'],['{c2:m7}','{c2:m7(♭5)}','ツーファイブの入口だけ暗くなる'],['{c3:m}','{c♭3:M}','荒々しく明るい。ロックのリフ向き'],['{c4:M}','{c4:m}','一瞬の影。最もよく使う'],['{c5:M}','{c5:m}','帰る力が抜け、宙に浮く'],['{c6:m}','{c♭6:M}','景色が一気に広がる'],['{c7:m(♭5)}','{c♭7:M}','力強く、乾いた響き']])+prog('Ⅴm で力を抜く','1:M 5:m 4:M 1:M')+prog('♭Ⅲ で荒くする','1:M ♭3:M 4:M 1:M')+prog('3つ続けて借りる','♭3:M ♭6:M ♭7:M 1:M'),
+ why:[['なぜ混ぜてよいか','主音が同じなので、どちらのコードを弾いても「家」の場所が動かない。色だけが変わる。'],['言い方','モーダルインターチェンジ（モードの入れ替え）とも呼ぶ。中身は「主音が同じ、別のスケールから借りる」こと。'],['弾くスケール','借りたコードの間だけ、{K}ナチュラルマイナーに切り替える。全部を変えるのが難しければ、♭6だけでも下げる。'],['借りすぎると','3つ、4つと続けると、どちらが家か分からなくなる。それを狙うのが転調。']]},
+xprog:{t:'定番進行',con:'よく使われる並びには通称がある。度数で覚えれば、どのキーでも、どの曲でも見つけられる。',i:()=>'chord|4|M7',h:['将棋の定跡のようなもの。先人が試して残った手順なので、そのまま使っても形になる。慣れたら1手だけ変えて、自分の指し手にする。','どの進行も、ⅠM がどこに出るかを見る。最初にあれば安定、最後なら着地、無ければ走り続ける。'],
+ w:()=>prog('王道進行','4:M7 5:7 3:m7 6:m7','家に帰らず、明と暗の間を走る。サビの定番。',1)+prog('小室進行','6:m 4:M 5:M 1:M','影から光へ。4つで物語になる。',1)+prog('ポップパンク進行','1:M 5:M 6:m 4:M','堂々として、どこから歌っても合う。',1)+prog('カノン進行','1:M 5:M 6:m 3:m 4:M 1:M 4:M 5:M','長い下り坂。ゆっくり語れる。',1)+prog('循環','1:M7 6:m7 2:m7 5:7','ぐるぐる回る。ジャズやシティポップの土台。',1)+prog('丸サ進行','4:M7 3:7 6:m7 1:7','外の音が2つ入り、都会的に回り続ける。',1)+prog('♭Ⅵ から上る','♭6:M ♭7:M 1:M','借りたコードで駆け上がる。ゲーム音楽やロックの締め。',1),
+ why:[['通称について','名前は後から付いた俗称で、人によって呼び方が違う。大事なのは名前より度数の並び。'],['自分の曲にするには','4つのうち1つだけ替える。代理コード、分数コード、セカンダリードミナントのどれかを1か所。それだけで「どこかで聴いた」から離れる。'],['耳コピで使う','ベースだけを追って、4→5→3→6 と動いていれば王道進行。上のコードを全部聴き取らなくても当てられる。'],['著作権の心配','ありふれたコード進行は、普通は誰のものでもないと考えられている。気を付けるべきはメロディの方。']]},
+xnct:{t:'メロディとコードの関係',con:'メロディは、コードの音（骨）と、外の音（飾り）でできている。外の音には5つの使い方がある。',i:()=>'chord|1|M',h:['石段と、その間の足運び。体重を乗せる石（コードの音）が決まっていれば、間の歩き方は自由に遊べる。','橙の枠の音が、どこから来て、どこへ行くかを見る。どれも、隣の緑へ半音か全音で動いている。'],
+ w:()=>[['経過音','骨と骨の間を、順に通り抜ける。最も使う。','1:M','3/1 4/1 5/2'],['刺繍音','隣へ出て、すぐ元へ戻る。','1:M','5/1 6/1 5/2'],['倚音（いおん）','外の音を、わざと強い拍に置いてから骨へ下ろす。泣きの正体。','1:M','4/2 3/2'],['掛留音（けいりゅうおん）','前のコードの音を、コードが替わっても残してから動かす。','5:M 1:M','7/2 2/2 2/2 1/2'],['先取音（せんしゅおん）','次のコードの音を、一足先に歌う。食い付くような勢いが出る。','5:M 1:M','2/2 2/1 1/1 1/4']].map(([t,d,c,v])=>`<div class="pg"><div style="flex:1;min-width:0"><h3>${t}</h3><p>${d}</p><div style="max-width:${c.includes(' ')?460:300}px">${mroll(c,v)}</div></div>${mbt('鳴らす',c,v)}</div>`).join('')+MELK,
+ why:[['判断は1つだけ','長く伸ばす音と、小節の頭の音を見る。そこがコードの音なら安定、外の音なら「どこへ下りるか」が必要になる。'],['ギターソロでも同じ','スケールをどれだけ速く弾いても、止まる音がコードの音なら合って聞こえる。コードトーン練習の目的はここにある。'],['倚音の作り方','コードの3度の半音か全音上から入り、下ろす。{c1:M} なら {n4}→{n3}、{c6:m} なら {n2}→{n1}。'],['合わないと感じたら','伸ばしている音が、コードの音の半音上に居座っていないかを調べる。居座っていれば、下ろすか、コードを替える。']]},
+xhar:{t:'ハモリの作り方',con:'スケールの中で3番目の音を重ね、伸ばす所だけコードの音に直す。',i:()=>'notes|1,3',h:['2人で並んで歩くのに似ている。歩幅はだいたい同じでよいが、立ち止まる時は、2人とも足場のある所に立つ。','青がハモリ。「直した形」では、長い音の枠がすべて青く埋まる。'],
+ w:()=>`<div class="lp">${mbt('メロディだけ',HM[0],HM[1])}</div><h3 style="margin-top:16px">1. 3度上を機械的に重ねる</h3>${mroll(HM[0],HM[1],HM[2])}<div class="lp">${mbt('鳴らす',HM[0],HM[1],HM[2])}</div><h3 style="margin-top:16px">2. 伸ばす音を、コードの音に直す</h3>${mroll(HM[0],HM[1],HM[3])}<div class="lp">${mbt('直した形を鳴らす',HM[0],HM[1],HM[3])}</div>${MELK}<h3 style="margin-top:22px">早見表（${nm(base())}メジャー）</h3>`+mkTb(['メロディ','3度上','3度下','6度下'],[1,2,3,4,5,6,7].map(i=>{const g=k=>dn(String(mod(i-1+k,7)+1));return[g(0),g(2),g(-2),g(-5)]})),
+ why:[['なぜ3度か','3度は甘く溶ける距離。2度はぶつかり、4度と5度は硬い。同じ幅で動かすのではなく、スケールの音だけを使うので、3度は長くなったり短くなったりする。'],['直す場所','長い音だけでよい。{c4:M} の上で {n1} を歌う時、3度上の {n3} は少し浮くので、1つ隣の {n4} に直す。短い音はそのままで問題ない。'],['3度下と6度下','歌より目立たせたくない時は下に置く。6度下は、3度上を1オクターブ下げたもの。間が空くので、男女の歌やギターでよく使う。'],['ギターの2本ハモリ','主旋律を1本目、3度上を2本目で弾き、左右に振る。チョーキングは、2本とも行き先の音程に合わせて幅を変える（半音の所と全音の所がある）。'],['手順','1. キーを決める。2. 早見表で3度上を書く。3. 伸ばす音だけ、コードの音かを確かめて直す。考えるのはこの3つだけ。']]},
+xmodu:{t:'転調',con:'家そのものを引っ越すこと。行き先の「Ⅴ7」か、両方のキーに属するコードを橋にする。',i:()=>'chord|1|M',h:['引っ越しには2通りある。荷物を少しずつ運んで気付いたら新居にいる方法（橋を使う）と、目を覚ましたら別の家にいる方法（いきなり変える）。','どの進行も、最後のコードが新しい家。その1つか2つ手前が橋になっている。'],
+ w:()=>prog('平行調へ（7音とも同じ）','1:M 5:M 3:7 6:m','{c3:7} は {n6}m の Ⅴ7。気付かないうちに暗い家へ。',1)+prog('5度上へ（6音が同じ）','1:M 6:m 2:7 5:M','{c2:7} は {n5}メジャーの Ⅴ7。自然に明るくなる。',1)+prog('全音上へ（5音が同じ）','1:M 4:M 3:m7 6:7 2:M','{c3:m7}→{c6:7} は {n2}メジャーのツーファイブ。最後のサビで前向きに上げる。',1)+prog('短3度上へ（4音が同じ）','1:M 4:M ♭6:M ♭7:M ♭3:M','{c♭6:M}→{c♭7:M} は {n♭3}メジャーの ⅣM→ⅤM。サビで景色が開く。',1)+prog('半音上へ（2音だけ同じ）','1:M 4:M 5:M 1:M ♭6:7 ♭2:M','{c♭6:7} は {n♭2}メジャーの Ⅴ7。最後のサビの切り札。',1),
+ why:[['借用との違い','外のコードを使ってもすぐ元の家へ帰れば「借用」、新しい家で Ⅰ として落ち着けば「転調」。境目は長さと着地で決まる。'],['橋の作り方は3つ','1. 新しいキーの Ⅴ7 を置く。2. 新しいキーの Ⅱm7→Ⅴ7 を置く。3. 両方のキーにあるコード（ピボットコード）を挟む。何も置かず、いきなり変えてもよい。'],['共通の音が多いほど自然','上の5つは、下へ行くほど同じ音が減る。自然につなぎたいなら上、驚かせたいなら下を選ぶ。'],['戻り方','帰りは、元のキーの Ⅴ7 を鳴らせばよい。行きと同じだけの準備がいる。最後のサビで上げたまま終わるなら、戻らなくてよい。'],['歌の高さ','サビだけ短3度上げると、歌の最高音も上がる。音域が足りないなら、Aメロのキーの方を下げる。']]},
+xblu:{t:'ブルース進行',con:'Ⅰ・Ⅳ・Ⅴ を全部ドミナント7thにした12小節。クラシックの規則では割り切れない、もう1つの家。',i:()=>'chord|1|7',h:['方言のようなもの。標準語の文法では「間違い」でも、その土地では筋が通っていて、味がある。','4小節ずつ3行に分けて見る。1行目は Ⅰ、2行目は Ⅳ から、3行目は Ⅴ から始まる。'],
+ w:()=>prog('12小節','1:7 1:7 1:7 1:7 4:7 4:7 1:7 1:7 5:7 4:7 1:7 5:7','最後の {c5:7} は、次の周へ戻すための合図。',1)+strip(tx('{K}ブルーススケール'),SC.blues[1],base())+strip(tx('{K}メジャーペンタ'),SC.mpen[1],base())+chips([['ブルーススケール','scale|blues','渋い'],['メジャーペンタ','scale|mpen','明るい'],['{c1:7}','chord|1|7','家なのに7th'],['{c1:7(♯9)}','chord|1|7(♯9)','明暗が同居']]),
+ why:[['なぜ Ⅰ が7thでよいか','普通の7thは次へ行きたがるが、ブルースでは7thの響きそのものを家の音として扱う。解決しなくてよい。'],['ぶつかりが味になる','コードの3度 {n3} の上で、♭3の {n♭3} を弾く。半音のぶつかりを、少しチョーキングして間の高さで歌わせる。これがブルーノート。'],['スケールの使い分け','迷ったら全部 {n1} マイナーペンタでよい。{c1:7} の所だけメジャーペンタに替えると、明るさが顔を出す。'],['J-POPやロックでは','12小節のまま使わなくても、{c1:7}→{c4:7} の往復だけで泥臭さが出る。サビ前に2小節だけ挟む手もある。']]},
+xcs:{t:'コードスケール',con:'コードごとに「乗せてよい7音」がある。キーの中なら弾く音は同じで、変わるのは着地する音。',i:()=>'dscale|2|dorian',h:['同じ7人のチームで、試合ごとに主将だけが替わる。メンバーは同じでも、誰を中心に見るかで作戦が変わる。','キーの中の7つを順に押す。丸の場所は1つも動かず、赤い丸（ルート）と青い丸（3度）の場所だけが替わる。'],
+ w:()=>`<h3>キーの中のコード</h3>`+mkTb(['コード','スケール名','長く伸ばさない音'],[['{c1:M7}','アイオニアン（メジャー）','11度'],['{c2:m7}','ドリアン','なし（13度は控えめに）'],['{c3:m7}','フリジアン','♭9・♭13'],['{c4:M7}','リディアン','なし'],['{c5:7}','ミクソリディアン','11度'],['{c6:m7}','エオリアン','♭13'],['{c7:m7(♭5)}','ロクリアン','♭9']])+chips([['1','major'],['2','dorian'],['3','phry'],['4','lyd'],['5','mixo'],['6','minor'],['7','loc']].map(([d,k])=>[`{n${d}} から`,`dscale|${d}|${k}`,SC[k][0]]))+`<h3 style="margin-top:26px">ドミナント7thは、行き先で選ぶ</h3>`+mkTb(['場面','スケール','効き目'],[['メジャーへ帰る Ⅴ7','ミクソリディアン','素直に明るい'],['マイナーへ帰る Ⅴ7・Ⅲ7・Ⅵ7','フリジアン・ドミナント（行き先のハーモニックマイナー）','切なく締まる'],['裏コード、♭Ⅶ7','リディアン♭7','都会的に浮く'],['緊張を限界まで上げたい Ⅴ7','オルタード','着地が劇的になる']])+chips([['ミクソリディアン','dscale|5|mixo',''],['フリジアン・ドミナント','dscale|5|hmp5',''],['リディアン♭7','dscale|♭2|lyd7','裏コードの上'],['オルタード','dscale|5|alt','']]),
+ why:[['キーの中では切り替えない','コードが替わるたびにスケール名を考えなくてよい。弾く音はずっと {K}メジャーの7音。替わるのは「止まってよい音」だけ。'],['考えるのは外のコードが来た時','外のコードの構成音のうち、キーに無い音を1つ見つける。その音に合わせて、スケールの1音だけを動かす。それで正しいスケールになる。'],['練習の順番','1. コードの3度に止まる。2. 3度と7度に止まる。3. 残りの音でつなぐ。スケール名を覚えるのは、その後で間に合う。'],['ギターでは','同じ場所から手を動かさず、7つのコードを順に鳴らしながら同じスケールを弾く。止まる音だけを替えると、違いがはっきり分かる。']]},
+xana:{t:'曲を分析する手順',con:'キーを決め、度数に直し、外の音に理由を付ける。この順番なら、知らない曲でも必ず進む。',i:()=>'chord|1|M',h:['推理小説の読み方と同じ。全員の身元（度数）を先に確かめ、怪しい人（外のコード）だけを順に調べる。最初から全員を疑うと、犯人にたどり着かない。','答えを開く前に、まず自分で度数を言う。外のコードは3つ隠れている。'],
+ w:()=>`<ol class="stp"><li><b>家を探す。</b>曲の最後のコードと、サビの落ち着く所を見る。そこが Ⅰ か Ⅰm。</li><li><b>全部を度数に直す。</b>コード名のままでは、型が見えない。</li><li><b>キーの中のコードに T・SD・D を付ける。</b>ここで7割は終わる。</li><li><b>外のコードだけに印を付ける。</b></li><li><b>印の「次のコード」を見て、正体を決める。</b>下の表の順に確かめる。</li><li><b>ベースの線を見る。</b>順に下りる、または上る所があれば、それがその曲の仕掛け。</li></ol>
+ <h3 style="margin-top:22px">やってみる</h3>`+prog('この進行の正体は？','1:M 5:M@7 6:m 3:7 4:M 4:m 1:M 6:7 2:m7 5:7 1:M').replace(/<small>.*?<\/small>/g,'')+[['1:M','家（T）。'],['5:M@7','Ⅴ の転回形。ベースが {n1}→{n7}→{n6} と順に下りる。'],['6:m','Ⅰ の代理（T）。'],['3:7','外のコード。{c6:m} へ向かうセカンダリードミナント。ところが行き先は…'],['4:M','{c6:m} の代わりに {c4:M} へ着いた。偽終止と同じ考え方。'],['4:m','外のコード。{K}マイナーから借りたサブドミナントマイナー。{n6}→{n♭6} と半音下りる。'],['1:M','{n♭6} が {n5} に下りて、家に着く。'],['6:7','外のコード。次の {c2:m7} へ向かうセカンダリードミナント。'],['2:m7','ここから {c5:7}→{c1:M} と続くツーファイブワン。'],['5:7','D。トライトーンを持ち、家へ引っ張る。'],['1:M','全終止。']].map(([c,d],i)=>{const o=tok(c);return`<details class="ans"><summary>${i+1}. ${chordName(up(base(),o.d),o.q)}${o.b?'/'+dn(o.b):''}</summary><p><b>${roman(o.d,o.q)}${bRom(o.b)}</b>　${tx(d)}</p></details>`}).join('')+techFind(),
+ why:[['分析の目的','名前を当てることではなく、「好きな所で何が起きているか」を1行で言えるようにすること。1曲から1つ持ち帰れば十分。'],['キーで迷ったら','平行調（{K}メジャーと {n6}m）は使う音が同じなので、どちらとも読める曲がある。落ち着いて聞こえる方を選び、迷うならメジャーで書いておけばよい。'],['コード譜を疑う','ネットのコード譜は採譜した人の解釈。ベースの音が合わない時は、分数コードが省略されていることが多い。'],['答えは1つとは限らない','同じコードに2つの説明が付くことがある。次のコードへのつながりを、うまく説明できる方を採る。']]},
+xreh:{t:'リハーモナイズ',con:'メロディを変えずに、下のコードを差し替える。1回に1か所ずつ、耳で確かめながら進める。',i:()=>'chord|1|M',h:['同じ人の写真で、背景だけを差し替えていく。顔（メロディ）は1枚も触っていないのに、物語が変わる。','1つ前の段と、替わったコードだけを見比べる。どの段も、替えたのは1か所か2か所。'],
+ w:()=>prog('0. 元の形','1:M 4:M 5:M 1:M')+prog('1. 7度を足す','1:M7 4:M7 5:7 1:M7','色が付くだけで、骨組みは同じ。')+prog('2. Ⅳ を代理に','1:M7 2:m7 5:7 1:M7','{c4:M7} と {c2:m7} は同じ SD。ツーファイブになる。')+prog('3. Ⅰ を割って Ⅵm を入れる','1:M7 6:m7 2:m7 5:7 1:M7','同じ T の仲間を後ろ半分に。')+prog('4. Ⅵ をドミナントに','1:M7 6:7 2:m7 5:7 1:M7','{c2:m7} へのセカンダリードミナント。')+prog('5. 頭の Ⅰ も代理に','3:m7 6:7 2:m7 5:7 1:M7','{c3:m7}→{c6:7} が、{c2:m7} へのツーファイブにも見える。')+prog('6. 裏コードにする','3:m7 ♭3:7 2:m7 ♭2:7 1:M7','ベースが {n3} から {n1} まで半音で下りる。',1),
+ why:[['差し替えてよい条件','メロディの伸ばす音が、新しいコードの構成音かテンションに入っていること。コードの音の半音上に居座るなら、そこは替えない。'],['メロディから逆に探す','伸ばす音が {n1} なら、それを含むコードは {c1:M}（1度）、{c4:M}（5度）、{c6:m}（♭3度）、{c2:m7}（♭7度）、{c♭6:M}（3度）。この中から前後につながるものを選ぶ。'],['やりすぎない','全部を替えると、元の曲の良さが消える。1番はそのまま、2番や最後のサビで1か所だけ替えるのが効く。'],['どこから替えるか','コードが2小節以上動かない所と、Ⅴ の手前。この2か所は失敗が少ない。']]}};
+/* 章の並び。[章, id, 続けて置く節, 差し替える題と一言] 新しいレッスンはここに1行足すだけ */
+const CUR=[
+[0,'l07',['l08'],{t:'音程と度数'}],[0,'l09'],[0,'l10'],[0,'l11',[],{t:'平行調と同主調'}],[0,'l34',['xkey'],{t:'五度圏と調号'}],
+[1,'l13',['l14','l60'],{t:'三和音の種類',con:'3度と5度の幅の組み合わせで、4種類。まず、3度だけが違うメジャーとマイナーから。'}],[1,'l17'],[1,'l12'],[1,'l28'],[1,'l16',[],{t:'四和音の種類（M7と7）'}],[1,'l15'],[1,'l18',['l41'],{t:'転回形と分数コード'}],[1,'l40',['l58','l59'],{t:'sus4・sus2・7sus4'}],
+[2,'l19'],[2,'l20'],[2,'l21'],[2,'l22',['l23'],{t:'トライトーンとドミナントモーション'}],[2,'xprog'],[2,'l24',['l25'],{t:'マイナーキーの機能とドミナント'}],[2,'l26'],[2,'xnct'],[2,'xhar'],
+[3,'l27'],[3,'l29'],[3,'l31'],[3,'l30'],[3,'l32',['l33'],{t:'dim7とパッシングディミニッシュ'}],[3,'l35'],[3,'l37',['xbor'],{t:'同主調からの借用（サブドミナントマイナー）'}],[3,'l38'],[3,'l39'],[3,'l36',['l42'],{t:'Ⅴをベースにした分数コード'}],[3,'xmodu'],[3,'xblu'],
+[4,'l43'],[4,'l44',['l45'],{t:'9th・♭9th・add9'}],[4,'l46',['l48','l50'],{t:'11thとアボイドノート'}],[4,'l47',['l49'],{t:'13thとテンションの重ね方'}],[4,'l51',['l56'],{t:'オルタードテンション'}],[4,'l52',['l53'],{t:'♭9と♯9の使い方'}],[4,'l54',['l55'],{t:'♯11と♭13の使い方'}],[4,'l57'],
+[5,'xcs'],[5,'penta'],[5,'mode'],[5,'xana'],[5,'xreh']];
+const LGO={l01:'l07',l02:'l07',l03:'l07',l04:'l07',l05:'l34',l06:'l34'}; // 消えた番号や、まとめた節への入口
+const lid=id=>LGO[id]||id,lesson=id=>PAGES.find(p=>p.id===lid(id));
+function buildLessons(){const all={...NL};PAGES.forEach(p=>{if(p.n)p.id='l'+String(p.n).padStart(2,'0');all[p.id]=p});
+  const rest=PAGES.filter(p=>!p.n&&!CUR.some(c=>c[1]===p.id)),ls=CUR.map(([c,id,sub=[],o={}],i)=>{const p=all[id];if(p.h)HELP[id]=p.h;
+    sub.forEach(k=>{LGO[k]=id});p.subs=sub.map(k=>({...all[k],h:all[k].h||HELP[k]}));return Object.assign(p,o,{id,g:CH[c],n:i+1},id[0]==='x'?{maj:1}:{})});
+  PAGES.splice(0,PAGES.length,...rest,...ls)}
 /* 補足文：[たとえ話, 図の見どころ]。項目idごとに足す */
 const HELP={
 map:['キーは「チーム」、7つのコードは「選手」。全員が同じユニフォーム（同じ7音）を着ているので、誰を並べてもまとまって聞こえる。違うのは守備位置で、Tは守り、SDはつなぎ、Dは攻めの役を持つ。','まず T のコードを1つ押し、次に D、また T と押してみる。離れて戻る感じがつかめたら、間に SD を挟む。'],
 scale:['メジャースケールを「素の顔」と考える。他のスケールは、そのうち1〜5か所の表情を変えたもの。眉だけ動かせばミクソリディアン、目元を変えればドリアン、というように、変わった場所が印象を決める。ペンタトニックは逆に、パーツを減らしてすっきりさせた顔。','上段と下段を縦に見比べる。黒枠の音だけが横にずれているはず。その音を指板で探し、少し長めに弾いてみる。'],
 dict:['コード名は料理名に似ている。「カツカレー」と聞けばカレーにカツが乗ると分かるように、「m7」と書いてあれば♭3と♭7が入っていると分かる。名前は飾りではなく、中身の一覧。','隣り合うコードを順に押し、どの度数が入れ替わったかを見る。M7 → 7 → m7 と押すと、1音ずつ下がっていく様子が分かる。'],
 caged:['指板を1本の長い道、CAGEDをその道沿いの5つの駅と考える。どの駅にもルート・3度・5度がそろっている。3ノートは駅の間を駆け抜ける急行。急行だけでは降りる場所が分からず、駅だけでは速く走れない。','1の段で形を選んでから、2の段で同じ型を押す。コードの骨組みの隙間に、残りの音が埋まるのが見える。'],
-l01:['4拍の小節を1枚のピザと考える。全音符は丸ごと1枚、2分音符は半分、4分音符は4等分の1切れ。どう切っても合計は1枚で、はみ出しも不足もない。リズムとは、この切り方の組み合わせのこと。','付点4分音符（2つで3拍）以外は、どの段も右端までちょうど埋まる。全音符と16分音符を続けて鳴らすと、同じ4拍でも密度がまるで違うと分かる。'],
-l02:['拍子は歩き方に近い。4/4は「右・左・右・左」と行進でき、3/4は「ズン・チャッ・チャ」と体が回る。童謡の「ぞうさん」や「ハッピーバースデー」が3拍子の揺れ。','濃いマスが強い拍。3/4と6/8を鳴らし比べると、6/8は3つずつの塊が2回来るのが分かる。'],
-l03:['BPM60は時計の秒針と同じ速さ。120はその倍で、早足で歩くくらい。数字だけで迷ったら、まず秒針を思い浮かべ、その何倍かで考えると見当が付く。','つまみを60と120に合わせて鳴らし比べる。1拍の秒数がちょうど半分になる。'],
-l04:['12個の音は、時計の文字盤のように並んでいる。12まで進むと、同じ名前の高い音に戻る。1つの音に名前が2つあるのは、同じ人が職場では「部長」、家では「お父さん」と呼ばれるようなもの。場面（キー）で呼び方が変わる。','ミとファ、シとドを続けて鳴らす。隣の音なのに黒鍵がない場所を、下の鍵盤で確かめる。'],
-l05:['五線は目盛りだけの物差し、音部記号は「ここが基準」という印。同じ物差しでも、高い音を測る場所に置くか、低い音を測る場所に置くかで、同じ線が別の音になる。','同じ「ド」でも、上の図と下の図で乗っている場所が違う。目印の線（ソとファ）から数えれば迷わない。'],
-l06:['調号は会社の「全員、今日は上着着用」という朝礼の指示。臨時記号は「君だけ、この時間は脱いでよい」という個別の指示。小節が変われば個別の指示は消え、朝礼の指示に戻る。','赤い音符が、調号によって♯や♭が付く音。五度圏で隣のキーに移ると、赤が1つだけ増えるか減る。'],
 l07:['度数は建物の階数と同じ数え方をする。今いる階を1階とするので、2つ上の階は3階。だから「2つ上のドレミの音」が3度になる。耳で覚えるなら、「きらきら星」の出だしのドからソへ跳ぶ所が5度。','♭3と3、♭5と5のように、隣同士を続けて鳴らす。半音1つで表情が変わるのが分かる。'],
 l08:['音の高さを階段と考える。1段上がるのが半音、2段まとめて上がるのが全音。メジャースケールは、ほとんどを2段ずつ上がり、2か所だけ1段で上がる階段。その不ぞろいな所に個性が出る。','灰色の空きマスが、飛ばした段。色が隣り合っている2か所が半音で、指板でも指が隣のフレットに並ぶ。'],
 l09:['1度を「家」、7度を「玄関の前」と考える。玄関まで来れば、あと1歩（半音）で家に入れるので、入らずに止まるとむずむずする。メロディが動いて聞こえるのは、家からの距離が変わり続けるから。','「スケール」を鳴らし、最後の1の手前で止まったつもりで聴く。次に「7→1」を押すと、帰った感じがはっきりする。'],
@@ -1721,6 +1830,104 @@ l57:['透明なシートに描いた2枚の絵を重ねる。1枚ずつ見れば
 l58:['窓を開け放った、まだ家具のない部屋。明るくも暗くもなく、風だけが通る。','青い3度が消え、橙の2度になった。「揺らす」を鳴らすと、2 → 3 → 4 → 3 と真ん中だけが動く。'],
 l59:['門限を守れと急かす親（7）と、玄関で靴を履きながら話を続ける友達（7sus4）。帰ることに変わりはないが、急がされない。','黒枠の1音だけが動いた。その音が3度に戻る瞬間に、帰る力が戻ってくる。'],
 l60:['風船に息を吹き込んでいる途中。ふくらみ切る前の、次に何かが起こる張りつめた形。','緑の丸だけが右へ1つ動いた。「Ⅰ から Ⅳ へ」では、その丸がさらに半音上って Ⅳ の3度に収まる。']};
+/* ========== 音楽理論クイズ ========== */
+/* 問題の作り方：QG に [章, レッスンid, 作る関数] を足すだけ。関数は {q 問い, a 正解, w 誤答の候補, x 解説, p 鳴らす音, ear 耳の問題} を返す
+   p は [[ルート, 種類, ベース], …]。キーは毎回くじで決まるので、同じ形でも答えが変わる */
+st.qz=st.qz||{};
+const rnd=l=>l[Math.floor(Math.random()*l.length)],shuf=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+const QK=()=>note(rnd(S('C G D A E F B♭ E♭ A♭'))),QM=()=>note(rnd(S('A E B D G C F♯'))); // 読みにくい異名同音が出ないキーだけ
+const qn=(R,d)=>nm(up(R,d)),qc=(R,d,q)=>chordName(up(R,d),q),qp=(R,l)=>l.split(' ').map(c=>{const o=tok(c);return[up(R,o.d),o.q,o.b?up(R,o.b):null]});
+const DM=[['1','M'],['2','m'],['3','m'],['4','M'],['5','M'],['6','m'],['7','m(♭5)']],DS=[['1','M7'],['2','m7'],['3','m7'],['4','M7'],['5','7'],['6','m7'],['7','m7(♭5)']],FNQ=['T','SD','T','SD','D','T','D'];
+const fx=(c,l,q,a,w,x,p)=>[c,l,()=>({q,a,w,x,p:p&&qp(note('C'),p)})];
+const TECH=['セカンダリードミナント','リレイテッドⅡm7','裏コード','パッシングディミニッシュ','同主調からの借用'];
+const QG=[
+[0,'l07',()=>{const R=note(rnd(S('C D E F G A'))),d=rnd(S('♭3 3 4 5 ♭6 6 ♭7 7')),v=IV.find(x=>x[0]===d);return{q:`${nm(R)} から上へ数えて、${qn(R,d)} は何度？`,a:d+'度',w:IV.filter(x=>x[0]!==d&&!['1','8'].includes(x[0])).map(x=>x[0]+'度'),x:`${v[1]}。半音${IV.indexOf(v)}個分の距離。`,p:[[R,'M'],[up(R,d),'M']]}}],
+[0,'l07',()=>{const i=rnd([3,4,5,7,9,10,11]);return{q:`${IV[i][1]}は、半音いくつ分？`,a:`${i}個`,w:[i-1,i+1,i+2,i-2].filter(x=>x>0).map(x=>`${x}個`),x:`ギターなら、同じ弦で${i}フレット分。`}}],
+[0,'l09',()=>{const R=QK(),d=rnd(S('2 3 4 6 7'));return{q:`${nm(R)}メジャースケールの${d}度の音は？`,a:qn(R,d),w:S('1 2 ♭3 3 4 5 ♭6 6 ♭7 7').filter(x=>x!==d).map(x=>qn(R,x)),x:`${nm(R)}メジャーは ${S(SC.major[1]).map(x=>qn(R,x)).join(' ')}。`}}],
+fx(0,'l10','メジャースケールをナチュラルマイナーに変える時、半音下げるのは？','3・6・7度',['2・3・6度','3・5・7度','3・6度だけ'],'1・2・4・5度は動かない。暗さの主役は♭3度。'),
+[0,'l11',()=>{const R=QK();return{q:`${nm(R)}メジャーの平行調は？`,a:qn(R,'6')+'マイナー',w:['1','2','3','4'].map(d=>qn(R,d)+'マイナー'),x:`6度の音が主音になる。使う7音はまったく同じ。${nm(R)}マイナーは「同主調」で、別の関係。`}}],
+[0,'l11',()=>{const R=QK();return{q:`${nm(R)}メジャーと${nm(R)}マイナーの関係は？`,a:'同主調',w:['平行調','属調','同じ調'],x:'主音が同じで、使う音が違う。音が同じで主音が違うのは平行調。'}}],
+[0,'l34',()=>{const n=rnd([1,2,3,4]),sh=Math.random()<.5,l=sh?S('C G D A E'):S('C F B♭ E♭ A♭');return{q:`調号に${sh?'♯':'♭'}が${n}つ付くメジャーキーは？`,a:l[n],w:[...l.filter((_,i)=>i!==n)],x:`五度圏を、Cから${sh?'右':'左'}へ${n}つ進んだ所。`}}],
+[0,'l34',()=>{const R=QK();return{q:`五度圏で、${nm(R)} のすぐ右隣（5度上）のキーは？`,a:qn(R,'5'),w:['4','2','6','3'].map(d=>qn(R,d)),x:'右隣はⅤ、左隣はⅣにあたる。隣同士は7音中6音が同じ。'}}],
+[1,'l13',()=>{const L=[['M','1・3・5'],['m','1・♭3・5'],['m(♭5)','1・♭3・♭5'],['aug','1・3・♯5']],o=rnd(L),R=QK();return{q:`${chordName(R,o[0])} の構成音を度数で言うと？`,a:o[1],w:L.filter(x=>x!==o).map(x=>x[1]),x:`音名では ${degsOf(o[0]).map(d=>qn(R,d)).join('・')}。`,p:[[R,o[0]]]}}],
+[1,'l12',()=>{const R=QK(),i=rnd([1,2,3,4,5]);return{q:`キー ${nm(R)} の ${roman(...DM[i])} は？`,a:qc(R,...DM[i]),w:[...DM.filter((_,j)=>j!==i&&j!==6).map(x=>qc(R,...x)),qc(R,DM[i][0],DM[i][1]==='M'?'m':'M')],x:`${nm(R)}メジャーの三和音は ${DM.map(x=>qc(R,...x)).join('・')}。`,p:[[R,'M'],[up(R,DM[i][0]),DM[i][1]]]}}],
+[1,'l28',()=>{const R=QK(),i=rnd([1,2,3,4,5]);return{q:`キー ${nm(R)} で、${qc(R,...DM[i])} を度数で書くと？`,a:roman(...DM[i]),w:DM.filter((_,j)=>j!==i).map(x=>roman(...x)),x:`${nm(R)}メジャースケールの${DM[i][0]}番目の音がルート。`}}],
+[1,'l28',()=>{const A=note('C'),R=note(rnd(S('G D A F E♭'))),i=rnd([1,3,4,5]);return{q:`キーCの ${qc(A,...DM[i])} を、キー${nm(R)}に移すと？`,a:qc(R,...DM[i]),w:DM.filter((_,j)=>j!==i&&j<6).map(x=>qc(R,...x)),x:`どちらも ${roman(...DM[i])}。度数は変わらない。`}}],
+[1,'l16',()=>{const R=QK();return{q:`${nm(R)}7 の7度の音は？`,a:qn(R,'♭7'),w:['7','6','5','♭6'].map(d=>qn(R,d)),x:`数字だけの「7」は♭7度。${qn(R,'7')} が入ると ${nm(R)}M7 になる。`,p:[[R,'7']]}}],
+[1,'l17',()=>{const L=[['mM7','1・♭3・5・7'],['m7','1・♭3・5・♭7'],['M7','1・3・5・7'],['7','1・3・5・♭7'],['m7(♭5)','1・♭3・♭5・♭7'],['add9','1・3・5・9']],o=rnd(L),R=QK();return{q:`${chordName(R,o[0])} の構成音は？`,a:o[1],w:L.filter(x=>x!==o).map(x=>x[1]),x:'ルート、3度の種類、7度の種類、変化の順に読む。',p:[[R,o[0]]]}}],
+[1,'l15',()=>{const R=QK(),i=rnd([0,1,3,4,6]);return{q:`キー ${nm(R)} の四和音で、${S('Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ')[i]} の種類は？`,a:DS[i][1],w:['M7','m7','7','m7(♭5)','mM7'].filter(x=>x!==DS[i][1]),x:'メジャーキーでは Ⅰ と Ⅳ が M7、Ⅴ だけが 7、Ⅶ が m7(♭5)、残りは m7。',p:[[up(R,DS[i][0]),DS[i][1]]]}}],
+[1,'l18',()=>{const R=QK(),i=rnd([1,2]);return{q:`${nm(R)}/${qn(R,['1','3','5'][i])} は、${nm(R)} のどんな形？`,a:['','第1転回形','第2転回形'][i],w:['基本形','第1転回形','第2転回形','転回形ではない'].filter(x=>x!==['','第1転回形','第2転回形'][i]),x:`一番下が${['','3','5'][i]}度。構成音は変わらず、重心だけが変わる。`,p:[[R,'M',up(R,['1','3','5'][i])]]}}],
+fx(1,'l40','sus4 は、どの音をどう変えたコード？','3度を4度に替える',['5度を4度に替える','4度を付け足す','7度を4度に替える'],'3度が無くなるので、明るいか暗いかが決まらない。','1:sus4 1:M'),
+[2,'l19',()=>{const R=QK(),i=rnd([1,2,3,4,5]),n={T:'T（家）',SD:'SD（外出）',D:'D（帰りたい）'};return{q:`キー ${nm(R)} で、${qc(R,...DS[i])} の基本の役割は？`,a:n[FNQ[i]],w:Object.values(n).filter(x=>x!==n[FNQ[i]]),x:'Ⅰ・Ⅲm・Ⅵm が T、Ⅱm・Ⅳ が SD、Ⅴ・Ⅶm(♭5) が D。',p:[[up(R,DS[i][0]),DS[i][1]]]}}],
+[2,'l20',()=>{const L=[['全終止','5:7 1:M','Ⅴ7 から Ⅰ へ。言い切る。'],['半終止','4:M 5:M','Ⅴ で止める。続きを待たせる。'],['偽終止','5:7 6:m','Ⅰ と見せて Ⅵm へそらす。'],['変終止','4:M 1:M','Ⅳ から Ⅰ へ。穏やかに閉じる。']],o=rnd(L),R=QK();return{q:`キー ${nm(R)} で、フレーズの終わりが ${o[1].split(' ').map(c=>qc(R,...c.split(':'))).join(' → ')}。この終わり方は？`,a:o[0],w:L.filter(x=>x!==o).map(x=>x[0]),x:o[2],p:qp(R,o[1])}}],
+[2,'l21',()=>{const R=QK(),sd=Math.random()<.5;return sd?{q:`キー ${nm(R)} で、${qc(R,'4','M')} の代わりに使いやすいのは？`,a:qc(R,'2','m'),w:[['1','M'],['5','M'],['3','m'],['7','m(♭5)']].map(x=>qc(R,...x)),x:'どちらも SD で、2音が共通する。',p:qp(R,'4:M 2:m')}:{q:`キー ${nm(R)} で、${qc(R,'1','M')} の代わりに使いやすいのは？`,a:qc(R,'6','m'),w:[['2','m'],['4','M'],['5','M'],['7','m(♭5)']].map(x=>qc(R,...x)),x:'どちらも T で、2音が共通する。',p:qp(R,'1:M 6:m')}}],
+[2,'l22',()=>{const R=QK();return{q:`キー ${nm(R)} の Ⅴ7 に含まれるトライトーンは？`,a:`${qn(R,'4')} と ${qn(R,'7')}`,w:[['1','5'],['3','7'],['4','1'],['2','5'],['5','7']].map(x=>`${qn(R,x[0])} と ${qn(R,x[1])}`),x:`キーの4度と7度。${qn(R,'4')} は ${qn(R,'3')} へ下がり、${qn(R,'7')} は ${nm(R)} へ上がる。`,p:qp(R,'5:7 1:M')}}],
+[2,'l22',()=>{const R=QK();return{q:`${qc(R,'5','7')} が最も自然に解決する先は？`,a:nm(R),w:['2','4','5','6'].map(d=>qn(R,d)),x:'ルートが5度下がり、トライトーンが半音ずつ解ける。',p:qp(R,'5:7 1:M')}}],
+[2,'xprog',()=>{const L=[['王道進行','4:M7 5:7 3:m7 6:m7'],['小室進行','6:m 4:M 5:M 1:M'],['丸サ進行','4:M7 3:7 6:m7 1:7'],['循環','1:M7 6:m7 2:m7 5:7']],o=rnd(L),R=QK();return{q:`${o[1].split(' ').map(c=>roman(...c.split(':'))).join(' → ')} の通称は？`,a:o[0],w:[...L.filter(x=>x!==o).map(x=>x[0]),'カノン進行'],x:`キー ${nm(R)} なら ${o[1].split(' ').map(c=>qc(R,...c.split(':'))).join(' → ')}。`,p:qp(R,o[1])}}],
+[2,'l24',()=>{const R=QM();return{q:`${nm(R)}マイナーで、${nm(R)}m へ強く帰れるのは？`,a:qc(R,'5','7'),w:[qc(R,'5','m7'),qc(R,'4','m7'),qc(R,'♭7','M'),qc(R,'♭6','M7')],x:`7度を半音上げた ${qn(R,'7')} が、${nm(R)} へ半音で導く。そのままの Ⅴm7 では引力が弱い。`,p:[[up(R,'5'),'7'],[R,'m']]}}],
+fx(2,'l26','ハーモニックマイナーは、ナチュラルマイナーのどこを変えた？','7度を半音上げた',['6度を半音上げた','3度を半音上げた','2度を半音下げた'],'Ⅴ を Ⅴ7 にするため。6度も上げるとメロディックマイナーになる。'),
+fx(2,'xnct','メロディの外の音を、わざと強い拍に置き、すぐ隣のコードの音へ下ろす。この音は？','倚音',['経過音','刺繍音','先取音'],'泣きの正体。経過音は通り抜ける音、刺繍音は戻る音、先取音は次を先に歌う音。'),
+fx(2,'xnct','メロディがコードに合っているかを決める、一番大事な所は？','長く伸ばす音と、小節の頭の音',['一番高い音','音の数','速く通り過ぎる音'],'短く通り過ぎる音は、外の音でも気にならない。'),
+[2,'xhar',()=>{const R=QK(),i=rnd([0,1,2,3,4,5,6]);return{q:`キー ${nm(R)} で、${qn(R,String(i+1))} の3度上のハモリは？`,a:qn(R,String((i+2)%7+1)),w:[1,3,4,5].map(k=>qn(R,String((i+k)%7+1))),x:'キーのスケールで、自分を1として3番目の音を取る。伸ばす音なら、コードの音かも確かめる。'}}],
+[3,'l27',()=>{const R=QK(),t=rnd([['2','m','6'],['3','m','7'],['4','M','1'],['5','M','2'],['6','m','3']]);return{q:`キー ${nm(R)} で、${qc(R,t[0],t[1])} へ向かうセカンダリードミナントは？`,a:qc(R,t[2],'7'),w:['1','2','3','6','7'].filter(d=>d!==t[2]).map(d=>qc(R,d,'7')),x:`行き先の5度上に7thを置く。度数では ${roman(t[2],'7')}。`,p:[[up(R,t[2]),'7'],[up(R,t[0]),t[1]]]}}],
+[3,'l29',()=>{const R=QK();return{q:`キー ${nm(R)} のツーファイブワンは？`,a:['2:m7','5:7','1:M7'].map(c=>qc(R,...c.split(':'))).join(' → '),w:[['4:M7','5:7','1:M7'],['6:m7','2:m7','5:7'],['2:m7','4:M7','1:M7']].map(l=>l.map(c=>qc(R,...c.split(':'))).join(' → ')),x:'ルートが5度ずつ下がる。',p:qp(R,'2:m7 5:7 1:M7')}}],
+[3,'l31',()=>{const R=QM();return{q:`${nm(R)}マイナーのツーファイブで、最初に来るコードは？`,a:qc(R,'2','m7(♭5)'),w:[qc(R,'2','m7'),qc(R,'4','m7'),qc(R,'♭6','M7'),qc(R,'2','7')],x:'マイナーキーでは5度の位置に♭6が来るので、m7 ではなく m7(♭5) になる。',p:[[up(R,'2'),'m7(♭5)'],[up(R,'5'),'7'],[R,'m7']]}}],
+[3,'l30',()=>{const R=QK();return{q:`キー ${nm(R)} の ${qc(R,'1','7')} → ${qc(R,'4','M7')}。前に足すリレイテッドⅡm7は？`,a:qc(R,'5','m7'),w:[['2','m7'],['3','m7'],['6','m7'],['1','m7']].map(x=>qc(R,...x)),x:`${qc(R,'1','7')} のルートの5度上に m7 を置く。`,p:qp(R,'5:m7 1:7 4:M7')}}],
+[3,'l32',()=>{const R=QK();return{q:`${qc(R,'1','M')} と ${qc(R,'2','m7')} の間を埋めるパッシングディミニッシュは？`,a:qc(R,'♯1','dim7'),w:[['1','dim7'],['2','dim7'],['♯2','dim7'],['7','dim7']].map(x=>qc(R,...x)),x:'間の半音をルートにする。',p:qp(R,'1:M ♯1:dim7 2:m7')}}],
+fx(3,'l32','dim7 は、響きとして何種類ある？','3種類',['4種類','7種類','12種類'],'短3度で等分するので、3フレットずらすと同じコードに戻る。','1:dim7'),
+[3,'l35',()=>{const R=QK();return{q:`キー ${nm(R)} で、${qc(R,'5','7')} の裏コードは？`,a:qc(R,'♭2','7'),w:[['2','7'],['4','7'],['♭7','7'],['♭6','7']].map(x=>qc(R,...x)),x:'同じトライトーンを持つ、五度圏の真向かいの7th。行き先の半音上になる。',p:qp(R,'2:m7 ♭2:7 1:M7')}}],
+[3,'l37',()=>{const R=QK(),o=rnd([['3:7 6:m',0],['6:7 2:m',0],['2:7 5:7',0],['♭2:7 1:M7',2],['♯1:dim7 2:m7',3],['4:m 1:M',4],['♭7:M 4:M',4],['♭6:M ♭7:M 1:M',4],['5:m7 1:7 4:M',1]]),c=o[0].split(' ');return{q:`キー ${nm(R)} の曲に「${c.map(x=>qc(R,...x.split(':'))).join(' → ')}」。${qc(R,...c[0].split(':'))} の正体は？`,a:TECH[o[1]],w:TECH.filter((_,i)=>i!==o[1]),x:['次のコードの5度上にある7th。','次の7thと組になって、ツーファイブを作っている。','次のコードの半音上にある7th。','前後のコードを半音でつなぐ dim7。',`${nm(R)}マイナーの中にあるコード。`][o[1]],p:qp(R,o[0])}}],
+fx(3,'l38','コードを留めたまま、中の1音だけを半音ずつ動かす手法は？','クリシェ',['ペダルポイント','リハーモナイズ','転回形'],'ペダルポイントは逆で、ベースが留まり、上のコードが動く。','6:m 6:mM7 6:m7 6:m6'),
+fx(3,'l39','ペダルポイントで動かないのは？','ベース',['メロディ','3度の音','コード全体'],'上のコードが動いても、ベースが同じ音に留まる。','1:M 4:M@1 5:M@1 1:M'),
+[3,'l36',()=>{const R=QK();return{q:`${qn(R,'4')}/${qn(R,'5')} と中身が最も近いコードは？`,a:qc(R,'5','7sus4'),w:[['5','7'],['4','M7'],['2','m7(♭5)'],['5','m7']].map(x=>qc(R,...x)),x:'3度が無く、4度と♭7度がある。9度も足されている。',p:qp(R,'4:M@5 1:M')}}],
+[3,'xmodu',()=>{const R=note(rnd(S('C G D A E F B♭'))),o=rnd([['短3度上','♭3'],['全音上','2'],['5度上','5']]);return{q:`${nm(R)}メジャーから${o[0]}へ転調すると？`,a:qn(R,o[1])+'メジャー',w:['♭3','2','5','3','4'].filter(d=>d!==o[1]).map(d=>qn(R,d)+'メジャー'),x:`半音${IV.findIndex(x=>x[0]===o[1])}個分、家ごと動かす。${o[0]==='短3度上'?'「Ⅲm のコード」とは別物。':''}`}}],
+fx(3,'xmodu','外のコードを使った後、元の家へ帰らず新しい家に落ち着いた。これは？','転調',['借用','偽終止','代理コード'],'すぐ帰れば借用、落ち着けば転調。','1:M ♭6:M ♭7:M ♭3:M'),
+[3,'xblu',()=>{const R=note(rnd(S('A E G C D')));return{q:`${nm(R)} の12小節ブルースで、5小節目に来るのは？`,a:qc(R,'4','7'),w:[['1','7'],['5','7'],['2','7'],['♭7','7']].map(x=>qc(R,...x)),x:'4小節ずつ、Ⅰ から、Ⅳ から、Ⅴ から始まる。',p:qp(R,'1:7 4:7 1:7')}}],
+fx(4,'l43','11度は、何度の音の1オクターブ上？','4度',['2度','3度','6度'],'番号から7を引く。9→2、11→4、13→6。'),
+[4,'l44',()=>{const R=QK();return{q:`${nm(R)}M7(9) の9度の音は？`,a:qn(R,'2'),w:['♭2','3','4','6'].map(d=>qn(R,d)),x:'ルートの全音上。半音上は♭9で、ドミナント7thの専用。',p:[[R,'M7(9)']]}}],
+fx(4,'l44','add9 と M7(9) の違いは？','7度が入るかどうか',['3度が入るかどうか','5度が入るかどうか','9度の高さ'],'add9 は三和音に9度だけを足す。','1:add9 1:M7(9)'),
+[4,'l46',()=>{const R=QK(),o=rnd([['1','M7','11度'],['5','7','11度'],['3','m7','♭9度と♭13度'],['6','m7','♭13度'],['4','M7','なし']]);return{q:`キー ${nm(R)} の ${qc(R,o[0],o[1])} で、長く伸ばすとぶつかる音は？`,a:o[2],w:['11度','♭9度と♭13度','♭13度','なし','9度'].filter(x=>x!==o[2]),x:'コードの音の半音上に来るスケールの音がアボイド。',p:[[up(R,o[0]),o[1]]]}}],
+fx(4,'l47','テンションを重ねる時、最後まで残すべき音は？','3度と7度',['ルートと5度','5度と9度','ルートだけ'],'この2音がないと、コードの種類が分からなくなる。まず5度、次にルートを抜く。','2:m7(9) 5:7(9,13) 1:M7(9)'),
+fx(4,'l51','オルタードテンションを乗せられるのは？','ドミナント7th',['メジャーセブンス','マイナーセブンス','どのコードにも'],'3度と♭7度さえあれば、周りを歪めても「帰りたい」は伝わる。','5:7(♭9,♭13) 1:M7'),
+[4,'l52',()=>{const R=QK();return{q:`${qc(R,'5','7(♭9)')} → ${qc(R,'1','M7')}。♭9の ${qn(R,'♭6')} は、どの音へ動く？`,a:qn(R,'5'),w:['6','3','1','7'].map(d=>qn(R,d)),x:'次のコードの5度へ、半音で落ちる。',p:qp(R,'5:7(♭9) 1:M7')}}],
+fx(4,'l54','ⅣM7 に♯11を乗せても外の音にならないのは、なぜ？','キーの7度の音だから',['ルートと同じ音だから','半音のぶつかりだから','借用だから'],'スケールに最初から入っている。リディアンの色。','4:M7(♯11) 1:M7'),
+fx(4,'l57','ポリコードの説明として正しいのは？','コードの上に別のコードを重ねる',['コードを1音ずつ弾く','ベースだけを替える','同じコードを繰り返す'],'テンションの束を、覚えやすい三和音として扱える。'),
+fx(5,'penta','メジャーペンタは、メジャースケールから何度を抜いた音階？','4度と7度',['2度と6度','3度と6度','1度と5度'],'半音で隣り合う所が無くなるので、外しにくい。'),
+[5,'mode',()=>{const L=[['ドリアン','6度'],['フリジアン','♭2度'],['リディアン','♯4度'],['ミクソリディアン','♭7度']],o=rnd(L);return{q:`${o[0]}の個性を決める特徴音は？`,a:o[1],w:L.filter(x=>x!==o).map(x=>x[1]),x:o[0]==='ドリアン'||o[0]==='フリジアン'?'ナチュラルマイナーと1音だけ違う所。':'メジャースケールと1音だけ違う所。'}}],
+[5,'mode',()=>{const R=QM();return{q:`${nm(R)}m7 と ${qc(R,'4','7')} を行き来する曲。最も合うのは？`,a:nm(R)+'ドリアン',w:['ナチュラルマイナー','フリジアン','ロクリアン'].map(x=>nm(R)+x),x:`${qc(R,'4','7')} の3度は ${qn(R,'6')}。6度を下げないドリアンが合う。`,p:[[R,'m7'],[up(R,'4'),'7'],[R,'m7']]}}],
+[5,'xcs',()=>{const R=QM();return{q:`${nm(R)}マイナーへ帰る ${qc(R,'5','7')} の上で、自然に合うのは？`,a:nm(R)+'ハーモニックマイナー',w:['メジャー','ドリアン','メジャーペンタ'].map(x=>nm(R)+x),x:`${qc(R,'5','7')} の3度 ${qn(R,'7')} が入っている。`,p:[[up(R,'5'),'7'],[R,'m']]}}],
+fx(5,'xcs','キーの中のコードだけで進む曲。ソロで考えるべきことは？','キーのスケールのまま、止まる音を選ぶ',['コードごとにスケールを全部替える','使う音を5つに減らす','ルートだけを弾く'],'弾く7音は変わらない。替わるのは、止まってよい音。'),
+fx(5,'xana','曲を分析する時、最初にすることは？','キー（家）を決める',['外のコードの名前を当てる','テンションを全部書く','スケールを決める'],'家が決まらないと、どれが外の音かも決まらない。'),
+fx(5,'xreh','コードを差し替えてよいか、最初に確かめるのは？','伸ばしているメロディの音との相性',['コードの数','曲の速さ','ギターでの押さえやすさ'],'新しいコードの構成音かテンションに入っていれば使える。'),
+...[['l13','この響きは？',[['メジャー','1:M'],['マイナー','1:m'],['m(♭5)','1:m(♭5)'],['aug','1:aug']],'明るい、暗い、縮む、ふくらむ、で聴き分ける。'],
+['l16','この四和音は？',[['M7','1:M7'],['7','1:7'],['m7','1:m7'],['m7(♭5)','1:m7(♭5)']],'M7は透明、7は次へ行きたがる、m7は柔らかく暗い。'],
+['l40','この響きは？',[['メジャー','1:M'],['sus4','1:sus4'],['add9','1:add9'],['マイナー','1:m']],'sus4 は明暗が決まらず、add9 は明るいまま澄む。'],
+['l20','この終わり方は？',[['全終止','1:M 4:M 5:7 1:M'],['半終止','1:M 6:m 4:M 5:M'],['偽終止','1:M 4:M 5:7 6:m'],['変終止','1:M 6:m 4:M 1:M']],'言い切ったか、途中か、そらしたか、穏やかに閉じたか。'],
+['l37','最後から2つ目のコードは？',[['ⅣM','1:M 4:M 1:M'],['Ⅳm','1:M 4:m 1:M'],['Ⅴ7','1:M 5:7 1:M'],['♭ⅦM','1:M ♭7:M 1:M']],'Ⅳm は一瞬の影、Ⅴ7 は強く引く、♭Ⅶ は乾いた力強さ。'],
+['xprog','この進行は？',[['王道進行','4:M7 5:7 3:m7 6:m7'],['小室進行','6:m 4:M 5:M 1:M'],['丸サ進行','4:M7 3:7 6:m7 1:7'],['カノン進行の頭','1:M 5:M 6:m 3:m']],'どこで始まり、どこに着くかを聴く。']].map(([l,q,o,x])=>[6,l,()=>{const c=rnd(o),R=QK();return{q,a:c[0],w:o.filter(y=>y!==c).map(y=>y[0]),x,p:qp(R,c[1]),ear:1}}])];
+const QCH=[...CH,'耳で当てる'];
+const QN=10;let QZ=null,QC=-1; // QC=範囲。-1は全部（耳を除く）、-2は苦手だけ
+const qWeak=()=>Object.entries(st.qz).filter(([id,[o,n]])=>n>0&&n>=o&&lesson(id)).sort((a,b)=>(b[1][1]-b[1][0])-(a[1][1]-a[1][0])).map(x=>x[0]);
+function qMake(g){for(let i=0;i<30;i++){const o=g[2](),bad=/[♭♯]{2}/;if(bad.test(o.a))continue;const w=[...new Set(o.w)].filter(x=>x!==o.a&&!bad.test(x));if(!w.length)continue;return{...o,l:lid(g[1]),opt:shuf([o.a,...shuf(w).slice(0,3)])}}return null}
+function qStart(c){QC=c;const wk=qWeak(),pool=QG.filter(g=>c===-1?g[0]<6:c===-2?wk.includes(lid(g[1])):g[0]===c),l=[],seen=new Set();let left=shuf(pool);
+  for(let n=0;l.length<QN&&n<300;n++){if(!left.length)left=shuf(pool);const q=qMake(left.pop()),k=q&&q.q+q.a+(q.ear?n:'');if(q&&!seen.has(k)){seen.add(k);l.push(q)}} // 一巡するまで、同じ型は続けて出さない
+  QZ={l,i:0,ok:0,miss:[],pick:null};if(st.p!=='quiz')go('quiz',1);else drawMain();scrollTo(0,0);if(l[0]?.ear)qPlay()}
+function qPlay(){const p=QZ?.l[QZ.i]?.p;if(!p)return;metStop();loopStop();const t=begin();p.forEach(([R,q,b],i)=>{const c=mkChord('1',q,0,R),m=c.midis;pluck(36+mod(pc(b||R),12),t+i*.95,.7);m.forEach((x,j)=>pluck(x+(m[0]<48?12:0),t+i*.95+.025*(j+1),.5))})}
+function qPick(i){const z=QZ,q=z.l[z.i];if(z.pick!=null)return;z.pick=i;const ok=q.opt[i]===q.a,r0=st.qz[q.l]||[0,0];r0[ok?0:1]++;if(r0[0]+r0[1]>20)st.qz[q.l]=r0.map(x=>Math.round(x/2));else st.qz[q.l]=r0;if(ok)z.ok++;else z.miss.push(q);save();drawMain();$('qnext').focus({preventScroll:true});if(q.p&&!q.ear)qPlay()}
+function qHTML(){const z=QZ;if(!z||!z.l.length){const wk=qWeak();return`<div class="qst"><button class="pbtn" data-qzc="-1">全部の範囲から10問</button>${wk.length?`<button data-qzc="-2">苦手だけ10問</button>`:''}</div><h3 style="margin-top:26px;font-size:19px">範囲を選ぶ</h3><div class="qch">${QCH.map((c,i)=>{const ids=[...new Set(QG.filter(g=>g[0]===i).map(g=>lid(g[1])))],t=ids.reduce((s,k)=>{const v=st.qz[k]||[0,0];return[s[0]+v[0],s[1]+v[1]]},[0,0]),n=t[0]+t[1];return`<button data-qzc="${i}"><b>${c}</b><small>${i===6?'音を聴いて答える':n?`正解率 ${Math.round(t[0]/n*100)}%`:'まだ解いていない'}</small></button>`}).join('')}</div>${wk.length?`<h3 style="margin-top:26px;font-size:19px">間違いが多いレッスン</h3><div class="lp">${wk.slice(0,6).map(id=>`<button data-go="${id}">${lesson(id).t}</button>`).join('')}</div>`:''}`}
+  if(z.i>=z.l.length){const n=z.l.length,m=[...new Set(z.miss.map(q=>q.l))];return`<p class="qres">${z.ok}<small> / ${n}問 正解</small></p><p style="font-size:18px;font-weight:700">${z.ok===n?'全問正解。別の章か、耳の問題へ。':z.ok>=n*.7?'よく身に付いている。間違えた所だけ見直せばよい。':'まず下のレッスンを読み直し、もう一度解くのが近道。'}</p>${m.length?`<h3 style="margin-top:20px;font-size:19px">見直すレッスン</h3><div class="lp">${m.map(id=>`<button data-go="${id}">${lesson(id).t}</button>`).join('')}</div><h3 style="margin-top:20px;font-size:19px">間違えた問題</h3>${z.miss.map(q=>`<div class="qms"><b>${q.q}</b><p>答え：${q.a}。${q.x}</p></div>`).join('')}`:''}<div class="lp" style="margin-top:20px"><button class="pbtn" data-qzc="${QC}">同じ範囲でもう一度</button><button data-qz="top">範囲を選び直す</button></div>`}
+  const q=z.l[z.i],dn1=z.pick!=null;return`<div class="qhd"><span>${z.i+1} / ${z.l.length}</span><span>正解 ${z.ok}</span><button data-qz="top">やめる</button></div><div class="qbar"><i style="width:${(z.i+(dn1?1:0))/z.l.length*100}%"></i></div>
+  <p class="qq" id="qq">${q.q}</p>${q.ear&&!dn1?'<div class="lp"><button class="pbtn" data-qz="play">もう一度聴く</button></div>':''}
+  <div class="qop">${q.opt.map((o,i)=>`<button data-qzo="${i}" ${dn1?'disabled':''} class="${dn1?(o===q.a?'ok':i===z.pick?'ng':''):''}"><small>${i+1}</small>${o}${dn1&&o===q.a?'<em>正解</em>':dn1&&i===z.pick?'<em>選んだ答え</em>':''}</button>`).join('')}</div>
+  <div aria-live="polite">${dn1?`<div class="qex"><b>${q.opt[z.pick]===q.a?'正解。':`違う。答えは「${q.a}」。`}</b><p>${q.x}</p><div class="lp"><button class="pbtn" id="qnext" data-qz="next">${z.i+1<z.l.length?'次の問題':'結果を見る'}</button>${q.p?'<button data-qz="play">音で確かめる</button>':''}<button data-go="${q.l}">「${lesson(q.l).t}」を読む</button></div></div>`:''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qz],[data-qzc],[data-qzo]');if(!b)return;const d=b.dataset;
+  if(d.qzc!=null)qStart(+d.qzc);else if(d.qzo!=null)qPick(+d.qzo);
+  else if(d.qz==='play')qPlay();else if(d.qz==='top'){stop();QZ=null;drawMain();scrollTo(0,0)}
+  else if(d.qz==='next'){stop();QZ.i++;QZ.pick=null;drawMain();scrollTo(0,0);if(QZ.l[QZ.i]?.ear)qPlay()}});
+document.addEventListener('keydown',e=>{if(st.p!=='quiz'||!QZ||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const n=+e.key;if(QZ.pick==null&&n>=1&&n<=(QZ.l[QZ.i]?.opt.length||0)){e.preventDefault();qPick(n-1)}});
+buildLessons();
+PAGES.push({g:'クイズ',id:'quiz',t:'音楽理論クイズ',con:'10問ずつ。キーが毎回変わるので、丸暗記では解けない。',i:()=>'chord|1|M',w:()=>qHTML(),why:[['使い方','レッスンを読む前に解いてもよい。間違えた所だけ読めば、読む量が減る。'],['続け方','1日10問、苦手だけを解く。同じ範囲で7割を超えたら次の章へ進む。'],['記録','正解率は、このブラウザに保存される。最近の結果ほど重く数える。']]});
+if(LGO[st.p])st.p=LGO[st.p];Object.keys(LGO).forEach(k=>{delete st.done[k]}); // 前の章立てで付けた印は、残ったレッスンの分だけ引き継ぐ
 
 /* ========== メトロノーム：どのページでも使える。伴奏を鳴らすと止まる ========== */
 st.met={bpm:100,beat:4,div:1,...(st.met||{})};
@@ -1738,7 +1945,7 @@ document.addEventListener('pointerdown',e=>{if(!$('mpop').hidden&&!e.target.clos
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mpop').hidden){metOpen(false);$('mopen').focus()}});
 const metOpen=o=>{$('mpop').hidden=!o;$('mopen').setAttribute('aria-expanded',o)};
 /* ========== 指板・鍵盤：ページごとの初期の形。開け閉めすれば、そのページの形を覚える ========== */
-const DK0=new Set(['pro','route','make','progs','l01','l02','l03','l05','l06','l20','l28','l34']); // 閉じておくページ
+const DK0=new Set(['pro','route','make','jpop','progs','l20','l28','l34','xprog','xmodu','xana','xreh','xblu','quiz']); // 閉じておくページ
 st.dk=st.dk||{};
 const dockForm=()=>st.dk[st.p]||(DK0.has(st.p)?'0':page().v||'F');
 function applyDock(){const f=dockForm();st.view=f==='K'||f==='0'&&page().v==='K'?'K':'F';foldDock(f==='0')}
@@ -1747,13 +1954,13 @@ const FOLDS=new Set(['mq']);
 const fold=(id,t,h)=>`<details class="fold" data-fold="${id}" ${FOLDS.has(id)?'open':''}><summary>${t}</summary>${h}</details>`;
 document.addEventListener('toggle',e=>{const f=e.target.dataset?.fold;if(f)FOLDS[e.target.open?'add':'delete'](f)},true);
 /* ========== 7. 画面 ========== */
-const SECT=[['p','練習',['練習']],['c','作曲',['作曲']],['l','学ぶ',['基礎編','応用編','発展編','ギター編']],['r','調べる',['道具']]];
+const SECT=[['p','練習',['練習']],['c','作曲',['作曲']],['l','学ぶ',['クイズ',...CH]],['r','調べる',['道具']]];
 const secOf=g=>SECT.find(x=>x[2].includes(g));
 function drawNav(){
   const cur=secOf(page().g),gs=cur[2],item=p=>`<a href="#${p.id}" class="${st.done[p.id]?'ok':''}" ${p.id===st.p?'aria-current="page"':''}>${p.n?`<span>${p.n}</span>`:''}${p.t}</a>`,of=g=>PAGES.filter(p=>p.g===g);
   document.body.dataset.s=cur[0];st.tabp={...(st.tabp||{}),[cur[0]]:st.p};
   $('tabs').innerHTML=SECT.map(([k,t])=>`<button data-tab="${k}" aria-current="${k===cur[0]}">${t}</button>`).join('');
-  $('nav').innerHTML=gs.length===1?`<h2>${cur[1]}</h2>`+of(gs[0]).map(item).join(''):gs.map(g=>{const l=of(g),d=l.filter(p=>st.done[p.id]).length;return`<details ${g===page().g?'open':''}><summary><b>${g}</b>　${d}/${l.length}</summary>${l.map(item).join('')}</details>`}).join('');
+  $('nav').innerHTML=gs.length===1?`<h2>${cur[1]}</h2>`+of(gs[0]).map(item).join(''):gs.map(g=>{const l=of(g);if(l.length===1&&!l[0].n)return item(l[0]);const d=l.filter(p=>st.done[p.id]).length;return`<details ${g===page().g?'open':''}><summary><b>${g}</b>　${d}/${l.length}</summary>${l.map(item).join('')}</details>`}).join('');
   $('pick').innerHTML=gs.map(g=>`<optgroup label="${g}">${of(g).map(p=>`<option value="${p.id}" ${p.id===st.p?'selected':''}>${p.n?p.n+'　':''}${p.t}${st.done[p.id]?'（済）':''}</option>`).join('')}</optgroup>`).join('');
   $('key').innerHTML=['major','minor'].map(m=>`<optgroup label="${m==='major'?'メジャー':'マイナー'}">${(m==='major'?[...MAJ.slice(0,7),'G♭',...MAJ.slice(7)]:[...MIN.slice(0,7),'E♭',...MIN.slice(7)]).map(k=>`<option value="${k+(m==='minor'?'m':'')}" ${k===st.k&&m===st.m?'selected':''}>${k}${m==='minor'?'m（マイナー）':'（メジャー）'}</option>`).join('')}</optgroup>`).join('');
 }
@@ -1761,23 +1968,19 @@ function drawMain(){
   if(LES&&SX){spDraw();return}
   if(LES){$('main').innerHTML=lesHTML();coachDraw();if(st.p==='pro'&&isPg())live(0);tick();pmTick();return}
   const p=page(),i=PAGES.indexOf(p),a=PAGES[i-1],b=PAGES[i+1];
-  $('main').innerHTML=`<div class="head"><h2>${p.t}</h2><p class="con">${tx(p.con)}</p>${HELP[p.id]?`<p class="im"><b>たとえるなら</b>${tx(HELP[p.id][0])}</p>`:''}${p.maj&&st.m==='minor'?`<p class="note">この項目はメジャーキーで説明するため、${st.k}mの平行調 ${nm(relMaj())}メジャーで表示しています。</p>`:p.min&&st.m==='major'?`<p class="note">この項目はマイナーキーで説明するため、${st.k}メジャーの平行調 ${nm(relMin())}m で表示しています。</p>`:''}</div><div class="w">${p.w()}</div>${HELP[p.id]?`<p class="see"><b>図の見どころ</b>${tx(HELP[p.id][1])}</p>`:''}${(w=>['練習','作曲'].includes(p.g)?fold('why-'+p.id,'使い方と考え方',w):w)(`<div class="why">${p.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>`)}<div class="ft">${a?`<button data-go="${a.id}">前へ：${a.t}</button>`:''}${p.n?`<button data-done aria-pressed="${!!st.done[p.id]}">${st.done[p.id]?'覚えた（済）':'覚えたら押す'}</button>`:''}${b?`<button data-go="${b.id}">次へ：${b.t}</button>`:'<span></span>'}</div>`;
-  if($('bpm'))bpmText();mark();
+  $('main').innerHTML=`<div class="head"><h2>${p.t}</h2><p class="con">${tx(p.con)}</p>${HELP[p.id]?`<p class="im"><b>たとえるなら</b>${tx(HELP[p.id][0])}</p>`:''}${p.maj&&st.m==='minor'?`<p class="note">この項目はメジャーキーで説明するため、${st.k}mの平行調 ${nm(relMaj())}メジャーで表示しています。</p>`:p.min&&st.m==='major'?`<p class="note">この項目はマイナーキーで説明するため、${st.k}メジャーの平行調 ${nm(relMin())}m で表示しています。</p>`:''}</div><div class="w">${p.w()}</div>${HELP[p.id]?`<p class="see"><b>図の見どころ</b>${tx(HELP[p.id][1])}</p>`:''}${(w=>['練習','作曲'].includes(p.g)?fold('why-'+p.id,'使い方と考え方',w):w)(`<div class="why">${p.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>`)}${(p.subs||[]).map(q=>`<section class="sub"><h2>${q.t}</h2><p class="con">${tx(q.con)}</p>${q.h?`<p class="im"><b>たとえるなら</b>${tx(q.h[0])}</p>`:''}<div class="w">${q.w()}</div>${q.h?`<p class="see"><b>図の見どころ</b>${tx(q.h[1])}</p>`:''}<div class="why">${q.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div></section>`).join('')}<div class="ft">${a?`<button data-go="${a.id}">前へ：${a.t}</button>`:''}${p.n?`<button data-done aria-pressed="${!!st.done[p.id]}">${st.done[p.id]?'覚えた（済）':'覚えたら押す'}</button><button data-qzc="${CH.indexOf(p.g)}">この章のクイズ</button>`:''}${b?`<button data-go="${b.id}">次へ：${b.t}</button>`:'<span></span>'}</div>`;
+  mark();
 }
-const bpmText=()=>{$('bpmv').textContent=bpm;$('bpmt').textContent=`1拍 ${(60/bpm).toFixed(3)}秒、4/4の1小節 ${(240/bpm).toFixed(2)}秒`};
 let last='';
 const mark=()=>document.querySelectorAll('main [data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===last&&(b.dataset.pos||pos)===pos));
-function go(id,push){if(!PAGES.some(p=>p.id===id))id='today';stop();loopStop();if(SX){SX=null;document.body.classList.remove('sparta')}st.p=id;if(id==='route')rtOpen();document.body.dataset.p=id;setLes(id==='today'&&PR.on);if(id==='today'){todayKey();drawC()}save();$('dock').classList.remove('hide');const p=page();pos='all';last=p.i();if(!LES)applyDock();drawNav();drawMain();setShow(act(last));stepDock();tick();scrollTo(0,0);if(push&&location.hash!=='#'+id)location.hash=id}
-function setKey(k){stop();if(st.p!=='back'&&st.p!=='route')loopStop();st.m=k.endsWith('m')?'minor':'major';st.k=k.replace('m','');if(st.p==='route')rtSong().k=k;save();const p=page();if(!last.startsWith('dict')&&(p.id==='map'||p.n===12||p.n===15))last=p.i();drawNav();drawC();drawMain();setShow(act(last));stepDock()}
+function go(id,push){id=lid(id);if(!PAGES.some(p=>p.id===id))id='today';stop();loopStop();if(SX){SX=null;document.body.classList.remove('sparta')}st.p=id;if(id==='route')rtOpen();document.body.dataset.p=id;setLes(id==='today'&&PR.on);if(id==='today'){todayKey();drawC()}save();$('dock').classList.remove('hide');const p=page();pos='all';last=p.i();if(!LES)applyDock();drawNav();drawMain();setShow(act(last));stepDock();tick();scrollTo(0,0);if(push&&location.hash!=='#'+id)location.hash=id}
+function setKey(k){stop();if(st.p!=='back'&&st.p!=='route')loopStop();st.m=k.endsWith('m')?'minor':'major';st.k=k.replace('m','');if(st.p==='route')rtSong().k=k;save();const p=page();if(!last.startsWith('dict')&&(p.id==='map'||p.id==='l12'||p.id==='l15'))last=p.i();drawNav();drawC();drawMain();setShow(act(last));stepDock()}
 function playProg(btn){const cs=btn.dataset.pr.split(' '),sp=[...btn.parentNode.querySelectorAll('.seq span')],t=begin();
   cs.forEach((c,i)=>{const{d,q,inv,sh,b}=tok(c),s=mkChord(d,q,+inv||0,null,b),at=t+i*1.1;const bass=s.midis[0]-(inv!=null?0:12);
     if(sh)s.midis=s.midis.map(m=>m+ +sh);
     if(inv==null)pluck(bass,at,.8);s.midis.forEach((m,j)=>pluck(m,at+.03*(j+1),.6));
     later(at,()=>{sp.forEach((e,j)=>e.classList.toggle('now',j===i));setShow(s)})});
   later(t+cs.length*1.1,()=>sp.forEach(e=>e.classList.remove('now')))}
-function playBeats(){metStop();const t=begin(),d=60/bpm*(st.p==='l02'&&mt==='6/8'?.5:1),[n,ac2]=st.p==='l02'?MT[mt]:[4,[0]],el=[...document.querySelectorAll('.beats div')];
-  for(let i=0;i<n*2;i++){click(t+i*d,ac2.includes(i%n));if(el.length)later(t+i*d,()=>el.forEach((e,j)=>e.classList.toggle('now',j===i%n)))}
-  later(t+n*2*d,()=>el.forEach(e=>e.classList.remove('now')))}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-m],[data-k],[data-rs]');if(!b)return;const x=b.dataset;
   if(x.k!=null){let k=x.k;if(k===st.k+(st.m==='minor'?'m':''))k={'F♯':'G♭','G♭':'F♯','D♯m':'E♭m','E♭m':'D♯m'}[k]||k;setKey(k)}
@@ -1824,10 +2027,6 @@ document.addEventListener('click',e=>{
     else{PR.clr=a==='ok'?PR.clr+1:0;const run=LOOP;b.textContent=a==='ok'?`止まらず1周できた（${Math.min(PR.clr,3)}/3）`:b.textContent;if(a==='ng')document.querySelector('[data-pr2=ok]').textContent='止まらず1周できた（0/3）';if(PR.clr===3){loopStop();drawMain();tick()}}}
   else if(x.load){st.bld=x.load.split(' ');save();go('l28',1)}
   else if(x.pr)playProg(b);
-  else if(x.abs){const s=mkNotes('1',note(x.abs));s.title=x.abs;s.sub='';setShow(s,1)}
-  else if(x.nv){const[,len,c]=NV[+x.nv],t=begin();for(let i=0;i<4;i++)click(t+i*.6,i===0);for(let i=0;i<c;i++){const o=ac.createOscillator(),g=ac.createGain(),a=t+i*len*.6,z=a+len*.6*.88;o.type='triangle';o.frequency.value=440;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.3,a+.008);g.gain.setValueAtTime(.3,z-.01);g.gain.linearRampToValueAtTime(0,z);o.connect(g).connect(out);o.start(a);o.stop(z+.02)}}
-  else if(x.mt){stop();mt=x.mt;drawMain()}
-  else if('beat'in x)playBeats();
   else if(x.go)go(x.go,1);
   else if('done'in x){st.done[st.p]=!st.done[st.p];save();drawNav();drawMain()}
   else if(x.add){if(st.bld.length<16)st.bld.push(x.add);save();drawMain();last='chord|'+x.add.replace(':','|');setShow(act(last),1)}
@@ -1841,12 +2040,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.k){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='key')setKey(t.value);if(t.id==='pick')go(t.value,1);if(t.id==='pos'){pos=t.value;drawDock();mark()}if(t.id==='sysel'){st.sys=t.value;PR.pi=0;save();loopStop();drawMain();stepDock();$('sysel').focus()}if(t.id==='sgsel'){st.sg=+t.value;PR.clr=0;prReset();go('today');$('sgsel').focus()}if(t.id==='pgsel'){pgc=+t.value;stop();drawMain();$('pgsel').focus()}if(t.id==='msel'){md=t.value;last='scale|'+md;drawMain();setShow(act(last),1);$('msel').focus()}if(t.id==='dsel'){ds=t.value;last='scale|'+ds;drawMain();setShow(act(last),1);$('dsel').focus()}});
-document.addEventListener('input',e=>{if(e.target.id==='bpm'){bpm=+e.target.value;bpmText()}});
+
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==st.p)go(h)});
 const dockRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--dock',$('dock').offsetHeight+'px'));dockRO.observe($('dock'));
 metDraw();$('met-beat').value=st.met.beat;$('met-div').value=st.met.div;
 drawC();go(location.hash.slice(1)||st.p);
-window.theoryTest={MK,MKS,up,note,nm,pc,semi,cagedWin,nps3,Q,SC,DIA,MAJ,MIN,OPEN,CG,mod,mkChord,PAGES,setKey,go,shape,chordName,STG,LOAD,PR,lp:()=>LOOP,todays,places,relMaj,st,csvParse,csvText,sg:()=>SG,merge,ND,ndOut,setNd:i=>{nd=i;last='nd'},MU,MET:()=>MET,SPC,SX:()=>SX,srec,spPlan,weekKeys,spTick,RS,nextOf,rtSong,rtSec,rtTL,rtText,rtN,rtGen,rtBass,rtCfg,BKx:()=>BK,drumArr,B,MOOD,DP,GS,BS,bkSeq,bkShow,toGrid,bkList,render:async(bars,f)=>{const a0=ac;for(const k in bufs)delete bufs[k];ac=new OfflineAudioContext(2,Math.ceil(44100*(bars*240/B.bpm+1.5)),44100);BK={bus:bkBus(ac.destination),sq:bkSeq(),ci:-1};BK.bus.set();let b0=.1;for(let n=0;n<bars*16;n++){const beat=60/B.bpm;bkStep(n,b0,b0+at16(n%4,B.sw)*beat);if(n%4===3)b0+=beat}const o=await ac.startRendering();ac=a0;for(const k in bufs)delete bufs[k];BK=null;return[Array.from(o.getChannelData(0)),Array.from(o.getChannelData(1))]},
+window.theoryTest={QG,qMake,QZ:()=>QZ,qStart,CUR,LGO,lesson,JT,NT,JP,MK,MKS,up,note,nm,pc,semi,cagedWin,nps3,Q,SC,DIA,MAJ,MIN,OPEN,CG,mod,mkChord,PAGES,setKey,go,shape,chordName,STG,LOAD,PR,lp:()=>LOOP,todays,places,relMaj,st,csvParse,csvText,sg:()=>SG,merge,ND,ndOut,setNd:i=>{nd=i;last='nd'},MU,MET:()=>MET,SPC,SX:()=>SX,srec,spPlan,weekKeys,spTick,RS,nextOf,rtSong,rtSec,rtTL,rtText,rtN,rtGen,rtBass,rtCfg,BKx:()=>BK,drumArr,B,MOOD,DP,GS,BS,bkSeq,bkShow,toGrid,bkList,render:async(bars,f)=>{const a0=ac;for(const k in bufs)delete bufs[k];ac=new OfflineAudioContext(2,Math.ceil(44100*(bars*240/B.bpm+1.5)),44100);BK={bus:bkBus(ac.destination),sq:bkSeq(),ci:-1};BK.bus.set();let b0=.1;for(let n=0;n<bars*16;n++){const beat=60/B.bpm;bkStep(n,b0,b0+at16(n%4,B.sw)*beat);if(n%4===3)b0+=beat}const o=await ac.startRendering();ac=a0;for(const k in bufs)delete bufs[k];BK=null;return[Array.from(o.getChannelData(0)),Array.from(o.getChannelData(1))]},
 CO,coach,way,STEPN:()=>steps(),P,PP,PL,MENU,pplaces,pick,pshow,pseq,moved,cname,base,isPg,proAct,sevens};
 }
 </script>
