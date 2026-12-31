@@ -173,6 +173,11 @@ body.lesson #dock{position:fixed;left:0;right:0;bottom:0;z-index:7}
 .rt{display:block;width:100%;max-width:620px;margin:0 auto}
 body[data-p=route] aside{display:none}
 @media(min-width:861px){body[data-p=route] .wrap{grid-template-columns:250px minmax(0,1fr)}}
+.seg2{display:flex}.seg2 button{border-radius:0;min-width:88px;font-weight:900}.seg2 button:first-child{border-radius:8px 0 0 8px}.seg2 button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}.seg2 button[aria-pressed=true]{background:var(--hi);color:var(--ink)}.lp[hidden]{display:none}
+.mk ol{padding-left:1.5em;margin:8px 0}.mk li{margin:8px 0;line-height:1.75}.mk h3{font-size:18px;font-weight:900;margin:22px 0 4px}.mk .bad{border-left:5px solid var(--r1);padding:4px 0 4px 14px;margin:20px 0}.mk table{border-collapse:collapse;width:100%;margin:8px 0}.mk th,.mk td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}.mk th{white-space:nowrap}
+.fig{margin:18px 0 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px}.fig svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}.fig svg text{font-weight:700;fill:var(--ink)}.fig svg .q{fill:var(--sub);font-weight:500}.fig figcaption{font-size:15px;line-height:1.7;margin-top:8px}.fig .lp{margin:0 0 10px}
+.mitate{background:#fff6d2;border-radius:12px;padding:16px 20px;margin:24px 0}.mitate h3{margin:0 0 6px;font-size:20px}.mitate small{display:block;font-size:14px;color:var(--sub);font-weight:700}.mitate p{line-height:1.8}.mitate .ex{border-top:1px solid #d9c46a;margin-top:12px;padding-top:12px}
+@media(min-width:1100px){.mk2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 32px;align-items:start}}
 .rtg{display:grid;gap:14px 30px}.rtg>*{min-width:0}
 @media(min-width:1100px){.rtg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;grid-template-rows:auto auto 1fr}#rtm{grid-column:1;grid-row:1/4}#rth,#rti,.rts{grid-column:2}}
 .rtk{font-size:14px;color:var(--sub);line-height:1.6;margin-top:6px}
@@ -1295,23 +1300,26 @@ const rtNew=n=>({n,k:'C',mood:2,bpm:100,sec:[[],[],[],[]]});
 const mkI=(id,l)=>RS[id].c.map(t=>({t,l,id}));
 if(!st.rt||!Array.isArray(st.rt.songs)||!st.rt.songs.length){const x=rtNew('はじめの曲（見本）');x.sec[1]=[...mkI('m1',8),...mkI('b1',8),...mkI('m6',16),...mkI('m4',16),...mkI('m5',16)];x.sec[3]=[...mkI('m4',16),...mkI('m5',16),...mkI('a1',16),...mkI('m6',16)];st.rt={cur:0,sec:1,songs:[x]}}
 const rtSong=()=>st.rt.songs[st.rt.cur]||(st.rt.cur=0,st.rt.songs[0]),rtSec=()=>rtSong().sec[st.rt.sec];
+let REd=false,RHear=null; // REd=編集モード（押した駅を並べる） RHear=聴くモードで最後に押した駅
 let RSel=null,RRep=false,RPlay=null,RTxt='',RDel=false;
 const rtO=t=>{const q=tok(t);return{d:q.d,q:q.q,b:q.b||null}},rtN=t=>mkChord(rtO(t).d,rtO(t).q,0,null,rtO(t).b).title.replace(/M$/,''),rtR=t=>{const o=rtO(t);return roman(o.d,o.q)+bRom(o.b)};
 function rtTL(list,secs){const tl=[];let s=0;(secs||[list]).forEach(L=>{let z=0;L.forEach((x,i)=>{tl.push({o:rtO(x.t),s,l:x.l,x});s+=x.l;z+=x.l});const over=z%16;if(over&&tl.length){tl[tl.length-1].l+=16-over;s+=16-over}});tl.total=s;return tl} // 小節の途中で終わる場面は、最後のコードを伸ばしてそろえる
 const rtCfg=()=>{const g=rtSong(),m=MOOD[g.mood];return{gs:m[2],tone:m[3],bs:m[4],sw:m[6],grid:toGrid(DP[m[1]][1]),bpm:g.bpm,len:16,fill:true,alt:false,on:B.on,vol:B.vol}};
 const rtAll=()=>rtSong().sec.filter(x=>x.length);
-function rtPlay(all){const src=all?null:rtSec();if(all?!rtAll().length:!src.length){RTxt='先に駅を押して、コードを並べてください。';rtDraw();return}
+function rtPlay(all){const src=all?null:rtSec();if(all?!rtAll().length:!src.length){RTxt='「編集」にして駅を押し、コードを並べてください。';rtDraw();return}
   RPlay=all?'all':'sec';bandPlay(rtCfg(),all?rtTL(null,rtAll()):rtTL(src),q=>{if(q.cs!==0)return;setShow(bkShow(q.o));const x=BK.tl[q.ci].x;
     if(RPlay==='all'){const i=rtSong().sec.findIndex(l=>l.includes(x));if(i>=0&&i!==st.rt.sec){st.rt.sec=i;RSel=null;rtDraw()}}
     const i=rtSec().indexOf(x);document.querySelectorAll('.rtl [data-ri]').forEach(e=>e.classList.toggle('now',+e.dataset.ri===i));document.querySelectorAll('.rt g[data-rs]').forEach(e=>{e.classList.toggle('cur',e.dataset.rs===x.id);e.classList.remove('can')})});
   $(all?'rt2':'rt1').textContent='止める'}
 const rtSync=()=>{save();if(LOOP&&BK?.tl){const tl=RPlay==='all'?rtTL(null,rtAll()):rtTL(rtSec());if(tl.length)BK.next=tl;else loopStop()}};
+function rtSound(cs){const t=begin();cs.forEach((c,i)=>{const o=rtO(c),k=mkChord(o.d,o.q,0,null,o.b);pluck(k.midis[0]-12,t+i*.6,.7);k.midis.forEach((m,j)=>pluck(m,t+i*.6+.03*(j+1),.5))});setShow(bkShow(rtO(cs[cs.length-1])))}
 function rtTap(id){const l=rtSec(),r=RS[id];RTxt=tx(r.d);
+  if(!REd){if(LOOP)loopStop();RHear=id;rtSound(r.c);rtDraw();return} // 聴くモードでは並びを変えない
   if(RRep&&RSel!=null){const len=l[RSel].l;l.splice(RSel,1,...mkI(id,r.c.length>1?Math.max(4,len/2):len));RRep=false}
   else{const at=RSel!=null?RSel+1:l.length,p=l[at-1];
     if(r.k==='main'||r.k==='alt'||!p){l.splice(at,0,...mkI(id,16));if(RSel!=null)RSel=at+r.c.length-1}
     else{const cut=p.l===16;if(cut)p.l=8;l.splice(at,0,...mkI(id,r.c.length>1?4:8));if(RSel!=null)RSel=at+r.c.length-1}} // 途中駅は、手前の駅の後ろ半分に入る
-  if(!LOOP){const t=begin();r.c.forEach((c,i)=>{const o=rtO(c),k=mkChord(o.d,o.q,0,null,o.b);pluck(k.midis[0]-12,t+i*.6,.7);k.midis.forEach((m,j)=>pluck(m,t+i*.6+.03*(j+1),.5))});setShow(bkShow(rtO(r.c[r.c.length-1])))}
+  if(!LOOP)rtSound(r.c);
   rtSync();rtDraw()}
 function rtGen(m){const ring=['m1','m6','m4','m5'],i=ring.indexOf(m),o=[];let left=2;const R=l=>l[Math.floor(Math.random()*l.length)];
   for(let j=0;j<4;j++){const a=ring[(i+j)%4],al=altsOf(a),id=j&&al.length&&Math.random()<.35?R(al):a,sg=(i+j)%4,ps=Object.keys(RS).filter(k=>RS[k].s===sg&&(RS[k].k==='pass'||sg===3&&k==='e1'));
@@ -1319,20 +1327,21 @@ function rtGen(m){const ring=['m1','m6','m4','m5'],i=ring.indexOf(m),o=[];let le
   rtSong().sec[st.rt.sec]=o;RSel=null;RTxt='1周ぶんを作りました。気になる所だけ差し替えると、自分の進行になります。';rtSync();rtDraw()}
 const rtBass=l=>{const n=l.map(x=>{const o=rtO(x.t);return up(base(),o.b||o.d)}),v=[];n.forEach(x=>{if(!v.length||pc(v[v.length-1])!==pc(x))v.push(x)});let run=1,best=1,dir='';for(let i=1,d0=0;i<v.length;i++){let d=mod(pc(v[i])-pc(v[i-1]),12);if(d>6)d-=12;const s=Math.abs(d)<=2?Math.sign(d):0;run=s&&s===d0?run+1:s?2:1;d0=s;if(run>best){best=run;dir=s<0?'下り':'上り'}}return{t:v.map(nm).join(' → '),n:best>=3?`${best}音続けて順に${dir}る所がある。`:''}};
 const FNK={1:'T',3:'T',6:'T',2:'SD',4:'SD',5:'D',7:'D'};
-function rtMap(){const l=rtSec(),cur=(RSel!=null?l[RSel]:l[l.length-1])?.id,can=new Set(nextOf(cur));
+function rtMap(){const l=rtSec(),cur=!REd&&RHear?RHear:(RSel!=null?l[RSel]:l[l.length-1])?.id,can=new Set(nextOf(cur));
   const st1=(id)=>{const r=RS[id],n=r.c.map(rtN),two=n.length>1,w=r.k==='main'?88:r.k==='alt'?72:two?r.w:0,h=r.k==='main'?50:two?44:34,t=n.join(' → '),fs=r.k==='main'?22:two?(t.length>14?12:14.5):t.length>6?10.5:t.length>5?11:t.length>4?12.5:16,cl=`${r.k} ${can.has(id)?'can':''} ${id===cur?'cur':''}`;
-    return`<g data-rs="${id}" class="${cl}" tabindex="0" role="button" aria-label="${n.join('、')}を並べる${can.has(id)?'（次におすすめ）':''}">${w?`<rect class="bx" x="${r.x-w/2}" y="${r.y-h/2}" width="${w}" height="${h}" rx="${r.k==='main'?8:two?22:6}"/>`:`<circle class="bx" cx="${r.x}" cy="${r.y}" r="${r.s===2?26:29}"/>`}<text x="${r.x}" y="${r.y+(r.k==='main'?2:r.k==='alt'?5:two?-1:1)}" font-size="${fs}">${t}</text>${r.k==='alt'?'':`<text class="sm" x="${r.x}" y="${r.y+(r.k==='main'?19:14)}" ${two?'style="font-size:11px"':''}>${r.c.map(rtR).join(' ').replace('♯5dim7','♯Ⅴdim7')}</text>`}</g>`};
+    return`<g data-rs="${id}" class="${cl}" tabindex="0" role="button" aria-label="${n.join('、')}${REd?'を並べる':'を聴く'}${can.has(id)?'（次におすすめ）':''}">${w?`<rect class="bx" x="${r.x-w/2}" y="${r.y-h/2}" width="${w}" height="${h}" rx="${r.k==='main'?8:two?22:6}"/>`:`<circle class="bx" cx="${r.x}" cy="${r.y}" r="${r.s===2?26:29}"/>`}<text x="${r.x}" y="${r.y+(r.k==='main'?2:r.k==='alt'?5:two?-1:1)}" font-size="${fs}">${t}</text>${r.k==='alt'?'':`<text class="sm" x="${r.x}" y="${r.y+(r.k==='main'?19:14)}" ${two?'style="font-size:11px"':''}>${r.c.map(rtR).join(' ').replace('♯5dim7','♯Ⅴdim7')}</text>`}</g>`};
   return`<svg class="rt" viewBox="0 0 470 578" role="group" aria-label="コードの路線図">
   <path d="M150 80 C160 118 165 150 178 150 M282 150 C300 150 318 118 330 80" fill="none" stroke="#9db9e2" stroke-width="7"/><path d="M390 128 C375 165 330 175 300 216 M300 260 C330 300 380 340 390 430" fill="none" stroke="#9db9e2" stroke-width="7"/>
   <path d="M390 490 C340 420 300 405 262 392 S190 350 170 318 S120 180 88 104" fill="none" stroke="var(--r7)" stroke-width="7" stroke-dasharray="2 11" stroke-linecap="round"/>
   <rect x="70" y="80" width="320" height="410" rx="34" fill="none" stroke="var(--r3)" stroke-width="16"/><path d="M70 440 V130" stroke="var(--rt)" stroke-width="16"/>
   <g fill="#fff"><path d="M190 73 l11 7 -11 7z M383 196 h14 l-7 11z M232 483 v14 l-11 -7z M63 372 h14 l-7 -11z"/></g>
   ${Object.keys(RS).map(st1).join('')}</svg>`}
-function rtBody(){const g=rtSong(),l=rtSec(),sel=RSel!=null&&l[RSel]?l[RSel]:null;let p=0;
-  return`<div class="chips" role="group" aria-label="場面">${SN.map((n,i)=>`<button data-rt="s${i}" aria-pressed="${i===st.rt.sec}">${n}${g.sec[i].length?`<small>${g.sec[i].reduce((a,x)=>a+x.l,0)/16}小節</small>`:'<small>空</small>'}</button>`).join('')}</div>
-  <div class="rtl">${l.map((x,i)=>{const h=`${p&&p%16===0?'<span class="bar"></span>':''}<button data-ri="${i}" aria-pressed="${i===RSel}">${rtN(x.t)}<small>${rtR(x.t)}・${LN.find(y=>y[0]===x.l)[1]}</small></button>`;p+=x.l;return h}).join('')||'<p style="align-self:center">路線図の駅を押すと、ここに並びます。</p>'}</div>
+const rtMode=()=>`<div class="lp" style="margin:0 0 12px"><div class="seg2" role="group" aria-label="駅を押した時の動き"><button data-rt="ear" aria-pressed="${!REd}">聴く</button><button data-rt="edit" aria-pressed="${REd}">編集</button></div><span style="font-size:15px">${REd?'押した駅が、下の場面に並ぶ。':'押しても鳴るだけ。並びは変わらない。'}</span></div>`;
+function rtBody(){const g=rtSong(),l=rtSec(),sel=REd&&RSel!=null&&l[RSel]?l[RSel]:null;let p=0;
+  return rtMode()+`<div class="chips" role="group" aria-label="場面">${SN.map((n,i)=>`<button data-rt="s${i}" aria-pressed="${i===st.rt.sec}">${n}${g.sec[i].length?`<small>${g.sec[i].reduce((a,x)=>a+x.l,0)/16}小節</small>`:'<small>空</small>'}</button>`).join('')}</div>
+  <div class="rtl">${l.map((x,i)=>{const h=`${p&&p%16===0?'<span class="bar"></span>':''}<button data-ri="${i}" aria-pressed="${REd&&i===RSel}">${rtN(x.t)}<small>${rtR(x.t)}・${LN.find(y=>y[0]===x.l)[1]}</small></button>`;p+=x.l;return h}).join('')||'<p style="align-self:center">'+(REd?'路線図の駅を押すと、ここに並びます。':'まだ空です。「編集」にして駅を押すと、ここに並びます。')+'</p>'}</div>
   ${sel?`<div class="lp"><b>${rtN(sel.t)}：</b>${LN.map(([v,t])=>`<button data-rt="l${v}" aria-pressed="${sel.l===v}">${t}</button>`).join('')}<button data-rt="mv-1" aria-label="前へ動かす">←</button><button data-rt="mv1" aria-label="後ろへ動かす">→</button><button data-rt="rep" aria-pressed="${RRep}">${RRep?'替える駅を押す':'差し替える'}</button><button data-rt="del">消す</button><button data-rt="nosel">選択をやめる</button></div>`:''}
-  <div class="lp"><button id="rt1" class="pbtn" data-rt="p1">${LOOP&&RPlay==='sec'?'止める':'この場面を鳴らす'}</button><button id="rt2" data-rt="p2">${LOOP&&RPlay==='all'?'止める':'通しで鳴らす'}</button><button data-rt="undo" ${l.length?'':'disabled'}>最後の1つを消す</button><button data-rt="wipe" ${l.length?'':'disabled'}>この場面を空に</button></div>
+  <div class="lp"><button id="rt1" class="pbtn" data-rt="p1">${LOOP&&RPlay==='sec'?'止める':'この場面を鳴らす'}</button><button id="rt2" data-rt="p2">${LOOP&&RPlay==='all'?'止める':'通しで鳴らす'}</button>${REd?`<button data-rt="undo" ${l.length?'':'disabled'}>最後の1つを消す</button><button data-rt="wipe" ${l.length?'':'disabled'}>この場面を空に</button>`:''}</div>
 `}
 function rtInfo(){const l=rtSec(),b=rtBass(l),tot=l.reduce((a,x)=>a+x.l,0);return`
   <p class="rtx" id="rtx" style="margin-top:0">${RTxt||'黄色が、いまの駅から自然に行ける駅。ほかの駅へ飛んでもかまわない。'}</p>
@@ -1342,15 +1351,16 @@ const RSRC='<p style="font-size:14px;color:var(--sub);margin:0 0 14px"><b>出典
 const RKEY='<p class="rtk">青：環状線　水色：2つ続けて通る寄り道　橙：家へ帰る前の追加駅　紫の点線：マイナーキーから借りた支線　主要駅の外の四角：代わりに停まれる駅</p>';
 function rtDock(){pos='all';const l=rtSec(),x=(RSel!=null?l[RSel]:l[l.length-1]);if(!LOOP)setShow(bkShow(rtO(x?x.t:'1:M')))}
 const rtText=()=>{const g=rtSong();return`${g.n}（キー ${nm(base())}、BPM ${g.bpm}）\n`+g.sec.map((l,i)=>{if(!l.length)return'';let p=0;const w=f=>{p=0;return'| '+l.map(x=>{const h=(p&&p%16===0?'| ':'')+f(x.t);p+=x.l;return h}).join(' ')+' |'};return`\n${SN[i]}\n${w(rtN)}\n${w(rtR)}\n`}).join('')};
-PAGES.splice(4,0,{g:'作曲',id:'route',t:'コードの路線図',con:'駅を押して進むだけで、コード進行ができていく。',i:()=>'scale|major',maj:1,
+PAGES.splice(4,0,{g:'作曲',id:'route',t:'コードの路線図',con:'「聴く」で響きを確かめ、「編集」で並べて進行を作る。',i:()=>'scale|major',maj:1,
  w:()=>{const g=rtSong();return`${RSRC}<div class="rtg"><div id="rth">${rtBody()}</div><div id="rtm">${rtMap()+RKEY}</div><div id="rti">${rtInfo()}</div>
- <div class="rts"><div class="lp" style="margin-top:0"><b>おまかせで1周：</b><button data-rt="g1">${nm(base())} から（明るく）</button><button data-rt="g6">${nm(up(base(),'6'))}m から（影から光へ）</button><button data-rt="g4">${nm(up(base(),'4'))} から（切なく）</button></div>
+ <div class="rts"><div class="lp" style="margin-top:0" ${REd?'':'hidden'}><b>おまかせで1周（この場面を入れ替え）：</b><button data-rt="g1">${nm(base())} から（明るく）</button><button data-rt="g6">${nm(up(base(),'6'))}m から（影から光へ）</button><button data-rt="g4">${nm(up(base(),'4'))} から（切なく）</button></div>
  <div class="psel" style="border-top:1px solid var(--line);padding-top:12px"><label>曲<select id="rt-song">${st.rt.songs.map((x,i)=>`<option value="${i}" ${i===st.rt.cur?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>曲名<input id="rt-name" type="text" maxlength="40" value="${esc(g.n)}" autocomplete="off" style="display:block;width:100%;min-height:44px;border:1.5px solid var(--ink);border-radius:8px;padding:4px 12px;font-size:16px;font-family:inherit"></label><label>雰囲気<select id="rt-mood">${opt(MOOD.map((m,i)=>[i,m[0]]),g.mood)}</select></label></div>
  <div class="lp"><button data-rt="b-5" aria-label="5遅く">−5</button><output id="rtbpm" style="font-size:18px">BPM ${g.bpm}</output><button data-rt="b5" aria-label="5速く">＋5</button><button data-rt="new">新しい曲</button><button data-rt="kill">${RDel?'本当に消す':'この曲を消す'}</button><button data-rt="copy">コード譜をコピー</button></div></div></div>`},
  why:[['まず4駅で歌う','主要駅だけの1周を鳴らしながら鼻歌を歌う。メロディが出てから途中駅を足す方が、歌が主役のまま残る。'],['停まりすぎない','途中駅は1周に1つか2つ。全部に停まると、流れが細切れになって印象に残らない。'],['場面の作り分け','同じ路線でも、乗る駅を変えれば別の場面になる。Aメロは家から、サビは {n4} から、のように変えると差が出る。'],['つなぎ目','場面の最後を {n5} で止めると、次の場面の頭が解決になり、気持ちが前へ運ばれる。'],['地図は法則ではない','ここに無い動きも間違いではない。迷ったときの道案内として使い、耳が良いと言えば飛び越えてよい。']]});
 async function rtAct(a){const R=st.rt,l=rtSec(),re=()=>{drawMainKeep();rtDock()};
   if(a!=='kill')RDel=false;
-  if(a[0]==='s'&&a.length===2){R.sec=+a[1];RSel=null;RRep=false;RTxt='';if(LOOP&&RPlay==='sec')loopStop();save();rtDraw();rtDock()}
+  if(a==='ear'||a==='edit'){REd=a==='edit';RHear=null;RSel=null;RRep=false;RTxt='';re();document.querySelector(`[data-rt=${a}]`)?.focus({preventScroll:true});return}
+  if(a[0]==='s'&&a.length===2){R.sec=+a[1];RSel=null;RHear=null;RRep=false;RTxt='';if(LOOP&&RPlay==='sec')loopStop();save();rtDraw();rtDock()}
   else if(a==='p1'||a==='p2'){const w=a==='p2'?'all':'sec';if(LOOP&&RPlay===w)loopStop();else rtPlay(a==='p2');if(!LOOP)rtDraw()}
   else if(/^l\d+$/.test(a)){l[RSel].l=+a.slice(1);rtSync();rtDraw()}
   else if(a==='mv-1'||a==='mv1'){const t=RSel+ +a.slice(2);if(t>=0&&t<l.length){[l[RSel],l[t]]=[l[t],l[RSel]];RSel=t;rtSync();rtDraw()}}
@@ -1441,6 +1451,163 @@ loc:['m7(♭5) のコードが鳴っている間だけ。ほとんどは Ⅱm7(�
 const MQ=[['m7 が1つだけ、長く続いている','dorian'],['マイナーの曲で、Ⅳ7 や ⅣM が出てきた','dorian'],['マイナーの曲で、♭ⅥM や Ⅳm が出てきた','minor'],['Ⅰ7 が解決せずに居座っている','mixo'],['Ⅰ の後に ♭ⅦM が出てきた','mixo'],['メジャーセブンスが、Ⅰ ではない場所（ⅣM7・♭ⅥM7）で鳴っている','lyd'],['Ⅰ と ⅡM を行き来している','lyd'],['Ⅰm の半音上の ♭ⅡM が出てきた','phry'],['m7(♭5) が出てきた','loc'],['どれでもない。Ⅰ・Ⅳ・Ⅴ・Ⅵm で進む普通の曲','major']];
 const modeUse=()=>{const u=MU[md];return`<div class="use">${[['こういう時に使う',u[0]],['使える理由',u[1]],['弾き方',u[2]],['使わない場面',u[3]]].map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>`};
 
+/* ========== 作曲：曲づくりの手引き ========== */
+/* t=名前 c=一言 s=やる順番 u=[見出し,文] n=ありがちな失敗 x=図や試聴 to=関連ページ */
+/* ---------- 手引きの図：鳴らせる図は、下の demo に音の予定を渡す ---------- */
+let FG={},DMO=0; // FG=図ごとの表示状態 DMO=再生の通し番号（新しい再生が始まったら、前の線は止まる）
+/* ev=[拍,種類,値,強さ,左右] 種類 n=音 / d=打楽器。seg=[始め拍,終わり拍,x0,x1,y0,y1] は再生位置の線 */
+function demo(ev,bpm,len,seg){metStop();loopStop();const t=begin(),b=60/bpm,my=++DMO,o0=out;let rr=0;const lm=ac.createDynamicsCompressor();lm.threshold.value=-6;lm.knee.value=0;lm.ratio.value=20;lm.attack.value=.002;lm.release.value=.1;out.disconnect();out.connect(lm).connect(ac.destination);
+  const to=p=>{if(!p)return out;const x=ac.createStereoPanner();x.pan.value=p;x.connect(out);return x};
+  ev.forEach(([at,k,v,g=.6,p=0])=>{if(k==='n')pluck(v,t+at*b,g,to(p));else{const s=ac.createBufferSource(),a=ac.createGain();s.buffer=drum(v,rr++);a.gain.value=g*{k:1,s:.7,r:.5,h:.28,o:.28,c:.4,t:.7}[v];s.connect(a).connect(to(p));s.start(t+at*b)}});
+  const go1=()=>{const e=$('fph');if(my!==DMO||!e||out!==o0){if(e&&my===DMO)e.setAttribute('visibility','hidden');if(!e&&my===DMO&&out===o0)stop();return}const q=(ac.currentTime-t)/b,g=seg.find(x=>q>=x[0]&&q<x[1]);
+    if(q>=len){e.setAttribute('visibility','hidden');return}
+    if(g){const x=g[2]+(g[3]-g[2])*(q-g[0])/(g[1]-g[0]);e.setAttribute('x1',x);e.setAttribute('x2',x);e.setAttribute('y1',g[4]);e.setAttribute('y2',g[5]);e.setAttribute('visibility','visible')}requestAnimationFrame(go1)};
+  if(seg)requestAnimationFrame(go1)}
+const FPH='<line id="fph" stroke="var(--r1)" stroke-width="2.5" visibility="hidden"/>';
+const svg=(h,l,b)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${l}">${b}</svg>`;
+const tt=(x,y,t,z=12,c='',a='start')=>`<text x="${x}" y="${y}" font-size="${z}" class="${c}" text-anchor="${a}">${t}</text>`;
+const fbt=l=>`<div class="lp">${l.map(([k,t,on])=>`<button data-fig="${k}" ${on==null?'':`aria-pressed="${on}"`}>${t}</button>`).join('')}</div>`;
+const tn0=(o=60)=>o+mod(pc(base()),12),dn=d=>nm(up(base(),d));
+/* 1 メロディ：[小節の頭からの拍, 長さ, 度数] */
+const FMC=['1:M','5:M','6:m','4:M'],FML=[
+ [[[0,2,'3'],[2,2,'5']],[[0,2,'2'],[2,2,'5']],[[0,2,'1'],[2,2,'3']],[[0,4,'1']]],
+ [[[0,1,'3'],[1,.5,'3'],[1.5,.5,'4'],[2,1.5,'5']],[[0,1,'2'],[1,.5,'2'],[1.5,.5,'3'],[2,1.5,'5']],[[0,1,'1'],[1,.5,'1'],[1.5,.5,'2'],[2,1.5,'3']],[[0,1,'2'],[1,3,'1']]]];
+const inCh=(c,d)=>{const o=tok(c),R=up(base(),o.d);return degsOf(o.q).some(x=>pc(up(R,x))===pc(up(base(),d)))};
+/* 2 進行の階段 */
+const FSC=[['Aメロ',['1:M','5:M@7','6:m','4:M']],['Bメロ',['2:m7','3:m7','4:M7','5:7']],['サビ',['4:M7','5:7','3:m7','6:m7']]],LV={T:0,SD:1,D:2};
+/* 3 ドラム */
+const FDR=[['Aメロ','控えめに歩く',{h:'x.o.x.o.x.o.x.o.',r:'....x.......x...',k:'x.......x.......'}],['Bメロ','金物を抜いて溜める',{t:'x..x..x.x..x....',s:'............xxxx',k:'x...x...x...x...'}],['サビ','金物が広がる',{o:'x...x...x...x...',s:'....x.......x...',k:'x.....x.x.......'}]];
+const drEv=(i,at,cr)=>Object.entries(FDR[i][2]).flatMap(([k,v])=>vec(v).map((x,j)=>x?[at+j/4,'d',k,x===2?.8:.45]:0).filter(Boolean)).concat(cr?[[at,'d','c',.8]]:[]);
+/* 4 ベース：16分の位置と度数 */
+const FBK=[0,6,8,16,22,24],FBS=[[[2,'1'],[5,'1'],[11,'1'],[14,'1'],[18,'4'],[21,'4'],[27,'4'],[30,'4']],[[0,'1'],[6,'1'],[8,'1'],[14,'3'],[16,'4'],[22,'4'],[24,'4'],[30,'2']]];
+/* 5 鍵盤：主音からの半音と度数 */
+const FKC=['1:M','4:M','5:M','1:M'],FKV=[[[[0,'1'],[4,'3'],[7,'5']],[[5,'4'],[9,'6'],[12,'1']],[[7,'5'],[11,'7'],[14,'2']],[[0,'1'],[4,'3'],[7,'5']]],[[[0,'1'],[4,'3'],[7,'5']],[[0,'1'],[5,'4'],[9,'6']],[[-1,'7'],[2,'2'],[7,'5']],[[0,'1'],[4,'3'],[7,'5']]]];
+const kvMove=v=>v.slice(1).reduce((a,c,i)=>a+c.reduce((q,x,j)=>q+Math.abs(x[0]-v[i][j][0]),0),0);
+const FIG=[
+()=>{const S1=['イントロ','A','B','サビ','間奏','落ちサビ','大サビ'],E1=[.45,.25,.5,.85,.6,.15,1],P1=[['歌',[0,2,2,2,0,2,2]],['ギター',[2,0,1,2,2,0,2]],['鍵盤',[1,1,1,2,0,1,2]],['ベース',[2,1,1,2,2,0,2]],['ドラム',[2,1,1,2,2,0,2]]],X=i=>58+i*43;
+  return['曲の設計図。山の高さと、場面ごとに鳴る楽器の厚み',svg(236,'場面ごとの盛り上がりと楽器の配置',`<polyline points="${E1.map((e,i)=>`${X(i)+19},${84-e*70}`).join(' ')}" fill="none" stroke="var(--r1)" stroke-width="3" stroke-linejoin="round"/>${E1.map((e,i)=>`<circle cx="${X(i)+19}" cy="${84-e*70}" r="4.5" fill="var(--r1)"/>`+tt(X(i)+19,106,S1[i],i===5?9.5:10.5,'','middle')).join('')}${tt(0,50,'盛り上がり',10.5,'q')}${P1.map(([n,v],j)=>tt(0,130+j*22,n)+v.map((x,i)=>`<rect x="${X(i)}" y="${115+j*22}" width="39" height="19" rx="4" fill="${['#fff','#ffeaa0','var(--hi)'][x]}" stroke="${x?'var(--ink)':'var(--line)'}"/>`).join('')).join('')}`),
+  '濃い黄色ほど厚く、薄い黄色は控えめ、白は休み。落ちサビで一度ほとんど抜くから、最後の大サビが一番高く見える。まずこの表を自分の曲で埋めると、どこで何を弾くか迷わない。']},
+()=>{const v=FG.m||0,X=b=>34+b*20,Y=d=>126-(+d-1)*22,on=FML[v];
+  return['メロディの骨と飾り',fbt([['m0','骨だけ鳴らす',v===0],['m1','飾りを付けて鳴らす',v===1]])+svg(172,'4小節のメロディ。コードの音と、間をつなぐ音',['1','2','3','4','5'].map(d=>`<line x1="34" x2="354" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--line)"/>`+tt(2,Y(d)+4,dn(d))).join('')+FMC.map((c,i)=>{const o=tok(c);return`<line x1="${X(i*4)}" x2="${X(i*4)}" y1="24" y2="138" stroke="var(--sub)"/>`+tt(X(i*4)+4,18,chordName(up(base(),o.d),o.q),13)+on[i].map(([a,l,d])=>{const k=inCh(c,d);return`<rect x="${X(i*4+a)+1}" y="${Y(d)-8}" width="${l*20-2}" height="16" rx="5" fill="${k?'var(--r5)':'#fff'}" stroke="${k?'var(--r5)':'#b35600'}" stroke-width="2.5"/>`}).join('')}).join('')+`<rect x="34" y="152" width="18" height="12" rx="4" fill="var(--r5)"/>${tt(58,163,'コードの音（骨）')}<rect x="190" y="152" width="18" height="12" rx="4" fill="#fff" stroke="#b35600" stroke-width="2.5"/>${tt(214,163,'つなぎの音（飾り）')}`+FPH),
+  v?`同じ形を3回繰り返し、4回目だけ変えている。最後は ${dn('2')} をわざと頭に置き、骨の ${dn('1')} へ下ろした。この小さなずれが、歌らしさになる。`:'各小節の長い音は、全部その小節のコードの音。飾りがなくても、進行の流れが聞こえる。']},
+()=>{const W=26,X=(s,i)=>34+s*110+i*W,Y=l=>112-l*34;let p='',b='';FSC.forEach(([n,cs],s)=>{b+=tt(X(s,2),16,n,13,'','middle')+(s?`<line x1="${X(s,0)-3}" x2="${X(s,0)-3}" y1="22" y2="150" stroke="var(--sub)" stroke-dasharray="4 4"/>`:'');cs.forEach((c,i)=>{const o=tok(c),l=LV[FNK[o.d]];b+=`<rect x="${X(s,i)}" y="${Y(l)-8}" width="${W-2}" height="${124-Y(l)}" rx="3" fill="${['#d8efe0','#ffeaa0','#f8c9cf'][l]}" stroke="var(--ink)"/>`+tt(X(s,i)+12,134+(i%2)*13,chordName(up(base(),o.d),o.q).replace(/M?7$/,m=>m)+(o.b?'/'+dn(o.b):''),9.5,'','middle')})});
+  return['家からどれだけ離れているか',fbt([['s','3つの場面を続けて鳴らす']])+svg(154,'場面ごとのコードの緊張の階段',tt(0,117,'家',11,'q')+tt(0,83,'外出',11,'q')+tt(0,49,'緊張',11,'q')+b+FPH),
+  'Aメロは家の周りを歩き、Bメロは緊張まで登って終わる。サビは家に帰らず外から始まるので、走り続ける。階段の形が場面ごとに違えば、使うコードは簡単でも景色は変わる。']},
+()=>{const X=i=>66+i*18,nmD=Object.fromEntries(DR);let y=0,b='';FDR.forEach(([n,c,g],s)=>{b+=tt(0,y+13,n,13)+tt(66,y+13,c,11.5,'q');y+=20;Object.entries(g).forEach(([k,v])=>{b+=tt(0,y+12,nmD[k].replace('ハット開','開いたハット').replace('ハット閉','閉じたハット'),9.5,'q')+vec(v).map((x,i)=>`<rect x="${X(i)}" y="${y}" width="16" height="15" rx="3" fill="${x===2?'var(--ink)':x?'#9aa1ad':i%4?'#fff':'var(--soft)'}" stroke="var(--line)"/>`).join('');y+=18});y+=8});
+  return['場面ごとの叩き分け',fbt([['d0','Aメロ'],['d1','Bメロ'],['d2','サビ'],['d3','続けて鳴らす']])+svg(y,'Aメロ、Bメロ、サビのドラムの型',b+FPH),'黒は強く、灰色は弱く。サビは叩く数をほとんど増やしていない。直前のBメロで金物を消し、最後に駆け上がったので、開いたハットが戻るだけで視界が開ける。']},
+()=>{const v=FG.b??1,X=i=>44+i*9.7,hs=FBS[v].map(x=>x[0]);
+  return['キックとベースの足並み',fbt([['b0','ばらばら',v===0],['b1','そろえる',v===1]])+svg(132,'キックとベースが鳴る位置',tt(0,46,'キック')+tt(0,92,'ベース')+tt(X(0),18,chordName(up(base(),'1'),'M'),13)+tt(X(16),18,chordName(up(base(),'4'),'M'),13)+[0,16].map(i=>`<line x1="${X(i)-2}" x2="${X(i)-2}" y1="24" y2="108" stroke="var(--sub)"/>`).join('')+FBK.filter(i=>hs.includes(i)).map(i=>`<line x1="${X(i)+5}" x2="${X(i)+5}" y1="50" y2="80" stroke="var(--r5)" stroke-width="4"/>`).join('')+FBK.map(i=>`<circle cx="${X(i)+5}" cy="42" r="8" fill="var(--ink)"/>`).join('')+FBS[v].map(([i,d])=>{const ap=v&&i%16===14;return`<rect x="${X(i)-3}" y="79" width="17" height="18" rx="4" fill="${ap?'#fff':'var(--r1)'}" stroke="${ap?'#b35600':'var(--r1)'}" stroke-width="2"/>`+`<text x="${X(i)+5.5}" y="92.5" font-size="10.5" text-anchor="middle" style="fill:${ap?'#b35600':'#fff'}">${dn(d)}</text>`}).join('')+tt(44,126,v?'緑の線：同時に鳴る所　橙の枠：次へのつなぎ':'同時に鳴る所が1つもない',11,'q')+FPH),
+  v?`低い音が同時に鳴り、1つの太い音に聞こえる。${chordName(up(base(),'4'),'M')} に入る直前の ${dn('3')} は、${dn('4')} の半音下。次のコードを耳に予告している。`:'どの音も間違ってはいないのに、足元が落ち着かない。低い音は、何を弾くかの前に、いつ弾くかで決まる。']},
+()=>{const v=FG.k??1,V=FKV[v],X=i=>74+i*78,Y=n=>148-n*8;
+  return['コードのつなぎ方と、手の動く量',fbt([['k0','毎回ルートから',v===0],['k1','近い音へ',v===1]])+svg(196,'4つのコードの押さえ方と、各音の動き',FKC.map((c,i)=>{const o=tok(c);return tt(X(i),18,chordName(up(base(),o.d),o.q),14,'','middle')}).join('')+[0,1,2].map(j=>`<polyline points="${V.map((c,i)=>`${X(i)},${Y(c[j][0])}`).join(' ')}" fill="none" stroke="${['var(--r1)','var(--r3)','var(--r5)'][j]}" stroke-width="3" opacity=".55"/>`).join('')+V.map((c,i)=>c.map(([n,d])=>`<circle cx="${X(i)}" cy="${Y(n)}" r="13" fill="#fff" stroke="var(--ink)" stroke-width="2"/>`+tt(X(i),Y(n)+4.5,dn(d),12,'','middle')).join('')).join('')+tt(0,38,'高い',11,'q')+tt(0,168,'低い',11,'q')+tt(180,192,`3つの音が動いた合計：${kvMove(V)}半音`,13,'','middle')+FPH),
+  v?`弾いているコードは同じで、動く量は ${kvMove(FKV[0])}半音から ${kvMove(FKV[1])}半音に減る。線がなだらかなほど、鍵盤が歌の後ろで滑らかにつながる。`:'形が毎回そっくり跳ぶ。力強い刻みには合うが、静かな場面では和音の切れ目が目立つ。']},
+()=>{const v=FG.g??1,P=(x,y,rr,t,c,f='#fff')=>`<ellipse cx="${x}" cy="${y}" rx="${rr}" ry="22" fill="${c}" opacity=".9"/><text x="${x}" y="${y+4.5}" font-size="12.5" text-anchor="middle" style="fill:${f}">${t}</text>`;
+  return['左右の広がり（イヤホンで聴くと分かる）',fbt([['g0','同じ録音をコピー',v===0],['g1','2回弾いて録る',v===1]])+svg(170,'ギターが左右のどこから聞こえるか',`<path d="M20 150A160 130 0 0 1 340 150" fill="none" stroke="var(--line)" stroke-width="2"/>`+tt(14,166,'左',13)+tt(346,166,'右',13,'','end')+(v?P(62,84,46,'ギター1','var(--r3)')+P(298,84,46,'ギター2','var(--r3)'):P(180,122,62,'ギター1＋2','var(--r3)'))+P(180,v?72:66,42,'歌','var(--r1)')+(v?P(180,122,56,'ベース・ドラム','var(--soft)','var(--ink)'):'')+tt(180,164,'聴く人',11,'q','middle')),
+  v?'弾き直した時の、わずかな時間と高さのずれを、耳が「別々の2人」と受け取る。左右に分かれるので、真ん中が歌のために空く。':'左右に振っても中身が同じなので、耳は「真ん中の1人」と受け取る。音量が増えるだけで、歌と同じ場所に重なる。']},
+()=>{const B1=(x,y,w,a,b,c='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="42" rx="7" fill="${c}" stroke="var(--ink)" stroke-width="1.5"/>`+tt(x+w/2,y+18,a,12.5,'','middle')+tt(x+w/2,y+34,b,10,'q','middle'),A=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>`;
+  return['音が通る順番',svg(172,'エフェクトのつなぎ方',`<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="var(--ink)"/></marker></defs>`+B1(0,20,54,'録音','歌など','var(--soft)')+A(54,41,72,41)+B1(74,20,62,'EQ','削る')+A(136,41,154,41)+B1(156,20,62,'コンプ','そろえる')+A(218,41,236,41)+B1(238,20,54,'音量','決める')+A(292,41,308,41)+B1(310,20,50,'合計','全員','var(--hi)')+`<path d="M265 62V88" stroke="var(--ink)" stroke-width="2"/><path d="M96 88H265" stroke="var(--ink)" stroke-width="2"/>`+A(96,88,96,104)+A(210,88,210,104)+B1(50,106,92,'リバーブ','みんなで共有','#dbe9fb')+B1(164,106,92,'ディレイ','みんなで共有','#dbe9fb')+`<path d="M142 160H335" stroke="var(--ink)" stroke-width="0"/>`+`<path d="M96 148V160H335V64" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><path d="M210 148V160" stroke="var(--ink)" stroke-width="2"/>`+tt(270,82,'一部を送る',11,'q'))+`<p style="margin-top:12px"><b>ディレイを聴き比べる（BPM ${st.met.bpm}）</b></p>`+fbt([['e0','なし'],['e1','付点8分に合わせる'],['e2','テンポと無関係']]),
+  '上の道は音そのものを整える列。下のリバーブとディレイは、別の部屋へ一部を送り、響きだけを戻す列。分けておくと、元の音をぼかさずに響きの量だけ変えられる。']},
+()=>{const v=FG.x??1,D=[['シンバル','#ffeaa0',[180,36,60],[180,28,150]],['ギター','#cfe0f7',[172,86,62],[84,88,50]],['鍵盤','#d8efe0',[196,96,62],[288,88,50]],['歌','#f8c9cf',[184,78,48],[180,78,48]],['スネア','#e6e8ec',[170,118,48],[180,122,44]],['ベース','#e4d6f3',[188,152,56],[180,158,58]],['キック','#d9dce1',[176,166,46],[180,192,42]]];
+  return['音の置き場所の地図',fbt([['x0','全員が真ん中',v===0],['x1','譲り合った形',v===1]])+svg(232,'左右と高さで見た、楽器の置き場所',`<rect x="26" y="6" width="330" height="204" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>`+tt(0,24,'高',12,'q')+tt(0,204,'低',12,'q')+tt(28,226,'左',12,'q')+tt(354,226,'右',12,'q','end')+D.map(([n,c,a,b])=>{const p=v?b:a;return`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${p[2]}" ry="${v?16:19}" fill="${c}" fill-opacity=".85" stroke="var(--ink)"/>`+tt(p[0],p[1]+4.5,n,12,'','middle')}).join('')),
+  v?'低い音と主役は真ん中、伴奏は左右。高さが重なる歌とギターも、横にずらせば両方聞こえる。':'全員が同じ場所に立っている。どれかを大きくしても、別の誰かが隠れるだけ。']},
+()=>{const v=FG.l||0,N=22,dy=[.95,.35,.5,.3,.8,.35,.45,.3],W=(x0,f,c)=>Array.from({length:N},(_,i)=>{const h=f(i)*62;return`<rect x="${x0+i*7}" y="${84-h}" width="5" height="${h*2}" rx="2" fill="${c}"/>`}).join('');
+  return['再生される時に起きること',fbt([['l0','書き出した直後',v===0],['l1','配信で音量がそろった後',v===1]])+svg(184,'つぶした曲と、余裕のある曲の波形の比較',tt(78,14,'上げすぎた曲',13,'','middle')+tt(280,14,'余裕のある曲',13,'','middle')+W(2,i=>(v?.5:.95)*(i%2?.97:1),'var(--r1)')+W(204,i=>dy[i%8],'var(--r5)')+`<line x1="0" x2="360" y1="84" y2="84" stroke="#fff"/>`+tt(78,170,v?'下げられて、平らなまま':'大きく聞こえる',12,'q','middle')+tt(280,170,v?'打点の山が残る':'少し小さく聞こえる',12,'q','middle')),
+  v?'平均の大きさがそろうと、左は大きさの得を失い、平らさだけが残る。右はキックやスネアの山があるぶん、元気に聞こえる。':'並べると左が良く聞こえる。ただし配信では、このままの大きさで流れるとは限らない。「そろった後」を押して比べる。']}];
+function figPlay(k){const a=k[0],i=+k[1],T=tn0();
+  if(a==='m'){FG.m=i;drawMainKeep();const ev=[];FMC.forEach((c,b)=>{const o=tok(c),m=mkChord(o.d,o.q).midis;ev.push([b*4,'n',36+mod(m[0],12),.55]);m.slice(0,3).forEach((x,j)=>ev.push([b*4+.04*j,'n',48+mod(x,12),.22]));FML[i][b].forEach(([s1,,d])=>ev.push([b*4+s1,'n',T+12+semi(d),.8]))});demo(ev,96,16,[[0,16,34,354,24,138]])}
+  else if(a==='s'){const ev=[],sg=[];FSC.forEach(([,cs],s1)=>cs.forEach((c,j)=>{const t=(s1*4+j)*2,o=tok(c),m=mkChord(o.d,o.q);ev.push([t,'n',36+mod(pc(up(base(),o.b||o.d)),12),.65]);voic(m).forEach((x,q)=>{ev.push([t+.03*q,'n',x,.4]);ev.push([t+1+.02*q,'n',x,.25])});const x=34+s1*110+j*26;sg.push([t,t+2,x+12,x+12,24,124])}));demo(ev,104,24,sg)}
+  else if(a==='d'){const y=[0,82,164].map((v,n)=>[v+18,v+18+18*Object.keys(FDR[n][2]).length]),l=i===3?[0,0,1,2,2]:[i,i],ev=l.flatMap((x,n)=>drEv(x,n*4,x===2&&(n===0||l[n-1]!==2)));demo(ev,108,l.length*4,l.map((x,n)=>[n*4,n*4+4,66,354,...y[x]]))}
+  else if(a==='b'){FG.b=i;drawMainKeep();const ev=[];for(let r0=0;r0<2;r0++){const z=r0*8;FBK.forEach(x=>ev.push([z+x/4,'d','k',.9]));[4,12,20,28].forEach(x=>ev.push([z+x/4,'d','s',.55]));for(let x=0;x<32;x+=2)ev.push([z+x/4,'d','h',x%4?.3:.5]);FBS[i].forEach(([x,d])=>ev.push([z+x/4,'n',(T>66?24:36)+mod(pc(base()),12)+semi(d),.95]))}demo(ev,100,16,[[0,8,44,354,24,108],[8,16,44,354,24,108]])}
+  else if(a==='k'){FG.k=i;drawMainKeep();const ev=[];FKV[i].forEach((c,n)=>c.forEach(([x],j)=>{ev.push([n*2+.01*j,'n',T+x,.5]);ev.push([n*2+1+.01*j,'n',T+x,.32])}));demo(ev,92,9,FKC.map((_,n)=>[n*2,n*2+2,74+n*78,74+n*78,24,172]))}
+  else if(a==='g'){FG.g=i;drawMainKeep();const ev=[],R=[.012,.03,.018,.036,.022,.028,.014,.033];[0,.5,1.5,2,3,3.5].concat([4,4.5,5.5,6,7]).forEach((t,n)=>{const f=t<4?0:semi('4');[0,7,12,16].forEach((x,j)=>{const m=T-12+f+x;ev.push([t+.012*j,'n',m,.42,-.95]);ev.push([t+.012*j+(i?R[(n+j)%8]*1.6:0),'n',m+(i?.07*(n%2?1:-1):0),.42,.95])})});demo(ev,104,8,null)}
+  else if(a==='e'){const B0=st.met.bpm,dl=[0,.75,.61][i],ev=[];['1','5','3','5','6','5','3','2'].forEach((d,n)=>{if(n%4===3)return;const m=T+semi(d);ev.push([n,'n',m,.75,0]);if(dl)for(let q=1;q<5;q++)ev.push([n+dl*q,'n',m,.75*.52**q,q%2?.5:-.5])});for(let n=0;n<8;n++)ev.push([n,'d','h',.4]);demo(ev,B0,10,null)}
+  else{FG[a]=i;drawMainKeep()}
+  document.querySelector(`[data-fig="${k}"]`)?.focus({preventScroll:true})}
+/* 家来の見立て：[言い切り, 理由, 5分の実験] */
+const MIT=[
+['曲がする約束は、1つだけでいい','最初の30秒で、聴き手は「こういう曲だ」と受け取る。その約束を1行で書けないうちは、音を足しても散らかる。「帰り道の寂しさが、サビで少しだけ晴れる」のように始まりと終わりの気分を書くと、明るいコードを置く場所まで決まってくる。','楽器を1つずつ消して聴く。消えても気づかない音があれば、その音は約束に関わっていない。消したまま進む。'],
+['サビの印象は、高さと同じくらい「歌い出す位置」で変わる','Aメロもサビも小節の頭から歌い始めると、音を高くしても似て聞こえる。Aメロは頭を1拍空けて遅れて入り、サビは小節線より前から食い込む。それだけで、話している人が走り出したように聞こえる。','サビのメロディを変えずに、丸ごと半拍だけ前へずらして歌う。勢いが増すなら、そちらが本来の位置。'],
+['{c1:M} は、鳴らすほど値打ちが下がる','家に何度も帰ると、帰った嬉しさが薄れる。進行が平凡に聞こえる時、足りないのは難しいコードではなく、家を離れている時間のことが多い。Bメロで一度も帰らなければ、次の {c1:M} は何もしなくても輝く。','Bメロの {c1:M} を全部 {c6:m} に替えて聴く。サビの頭がどう変わったかだけを比べる。'],
+['サビを大きくしたければ、サビには触らない','大きさは差でしか感じられない。サビに音を足し続けると、次のサビでもっと足すことになり、いつか行き止まる。手前のBメロを狭くすれば、サビは何も変えずに広くなる。','サビはそのまま、Bメロの最後の1小節から金物を全部消す。足した時と、どちらが広く聞こえるか比べる。'],
+['ベースの音の切れ目は、もう1つの打楽器','どこで鳴らすかは誰でも考えるが、どこで止めるかは見落とされやすい。スネアの直前で音を切ると、そこに小さな静けさができ、同じスネアが前へ飛び出す。伸ばすのは、流したい場面のために取っておく。','伸ばしている音を、2拍目と4拍目の直前で切る。スネアの音量を上げていないのに、強くなったと感じるはず。'],
+['鍵盤は、和音ではなく「一番上の線」で考える','コードはすでにギターとベースが伝えている。聴き手の耳に残るのは、鍵盤の一番高い音がたどる線の方。そこが歌えるなら、中の音は少なくてよい。そこがでたらめに跳ぶなら、どんな綺麗な和音でも散らかる。','今の伴奏から、一番上の音だけを抜き出して弾く。鼻歌にならなければ、近い音へつなぎ直す。'],
+['ギター弾きの曲は、ギターを減らすと良くなる','得意な楽器ほど、手が勝手に足してしまう。弾けることと、そこに要ることは別の話。自分のギターを一番厳しく削れる人が、ギターを一番かっこよく聴かせられる。','Aメロのギターを半分消す。寂しいと感じたら、足すのは弾き続ける伴奏ではなく、歌の隙間の一言だけにする。'],
+['エフェクトは、音色ではなく「距離」を決める道具','乾いて明るい音は近く、響きが多く高い音の落ちた音は遠く聞こえる。全員に同じリバーブをかけると、全員が同じ距離に並び、平らな絵になる。歌を前に出したければ、歌をいじる前に、ほかを後ろへ下げる。','全トラックを「前・中・後ろ」の3つに分けて書き出す。前が3つ以上あれば、1つを後ろへ回す。'],
+['ミックスで直らない時は、編曲を疑う','同じ高さで、同じリズムを弾く楽器が2つあれば、EQでは半分しか解決しない。片方の高さかリズムを変えれば、何も挿さなくても分かれる。良いミックスの大半は、録る前に終わっている。','ぶつかる2つの片方を、1オクターブ上へ動かす。それで済むなら、そのEQは要らなかった。'],
+['完成は、直しても良くならなくなった時','直す所がなくなる日は来ない。変えた前と後で、どちらが良いか自分でも言えなくなったら、その曲で学べることは学び終えている。80点で3曲仕上げる方が、1曲を95点にするより速く上手くなる。','前の版と今の版を、どちらか分からないようにして3回聴く。3回とも今の版を選べなければ、そこで完成とする。']];
+const mkTb=(h,l)=>`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr>${x.map((y,i)=>i?`<td>${tx(y)}</td>`:`<th scope="row">${tx(y)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+let mkS=1;
+const MKS=[
+['イントロ','曲の顔。最初の数秒で、どんな曲かを伝える。','サビの進行を借りるのが早い。家の {c1:M} で始めず {c4:M} から入ると、もう物語が始まっている感じになる。',[['サビの進行を先に見せる','4:M7 5:7 3:m7 6:m7']]],
+['Aメロ','歌詞を聞かせる場所。落ち着かせて、後の盛り上がりの余白を作る。','{c1:M} か {c6:m} から始め、コードが替わるのは1小節に1回か、2小節に1回。動きを減らすほど言葉が前に出る。',[['家から静かに出る','1:M 5:M@7 6:m 4:M'],['影のある出だし','6:m 4:M 1:M 5:M']]],
+['Bメロ','サビへの助走。Aメロとは違う景色にする。','{c1:M} をなるべく避け、{c2:m} や {c4:M} から始める。コードの替わりを速くするか、ベースを1段ずつ上げる。最後は {c5:M} で止めて、続きを待たせる。',[['ベースを上げていく','2:m7 3:m7 4:M7 5:7'],['外の音で強く押す','4:M 3:m 2:7 5:7']]],
+['サビ','一番言いたいことを言う場所。覚えやすさが最優先。','{c4:M} から始めると切なく、{c1:M} から始めると堂々とする。進行は4つほどを繰り返し、変化はメロディと楽器の数でつける。',[['切なく走る','4:M7 5:7 3:m7 6:m7'],['堂々と開く','1:M 5:M 6:m 4:M']]],
+['落ちサビ','最後のサビの直前。楽器を減らして、歌を裸にする。','サビと同じ進行のまま、1か所だけ替える。{c4:M} の後に {c4:m} を挟むと、{K}マイナーキーの {n♭6} が影を落とす。',[['1か所だけ影を入れる','4:M 4:m 3:m 6:m']]],
+['アウトロ','余韻の作り方を決める場所。','{c1:M} で言い切るか、{c4:M} で終えて余韻を残す。{K}マイナーキーから借りた {c♭6:M}→{c♭7:M}→{c1:M} は、力強く締まる。',[['力強く締める','♭6:M ♭7:M 1:M 1:M'],['余韻を残す','1:M 5:M 4:M7 4:M7']]]];
+const mkMs=b=>[['4分',1],['付点8分',.75],['8分',.5],['16分',.25]].map(([n,v])=>[n,Math.round(6e4/b*v)+' ms']);
+const MK=[
+{t:'全体の順番',c:'サビから作り、最後まで一度通す。磨くのはその後。',
+ s:['手本の曲を1つ決め、場面の小節数と「どこで何の楽器が入るか」を書き出す。','サビの8小節を作る。コード4つと鼻歌だけでよい。','サビから逆算してBメロ、Aメロを作る。サビより低く、静かにする。','ドラムとベースを仮で入れ、曲の終わりまで並べる。','鍵盤・ギター・飾りを足す。','ミックスで音量と居場所を整え、最後にマスタリングで仕上げる。'],
+ u:[['なぜサビからか','曲の一番高い所を先に決めると、ほかの場面は「そこへ向けてどれだけ抑えるか」で決められる。'],['なぜ先に通すか','8小節だけ磨き続けると、曲が終わらない。粗くても最後まであれば、足りない所が見える。'],['詰まったら','楽器を全部止め、コードと歌だけで聴く。そこで良くなければ、原因は音色やミックスではなく曲の方にある。']],
+ n:'最初の8小節の音色選びで何時間も使う。音色は仮のまま進み、曲の形ができてから選び直す。',to:[['route','路線図で進行を作る']]},
+{t:'メロディ',c:'まずトライアドの3音だけで歌う。飾りはその後。',
+ s:['コードを1つ鳴らし続け、その3音だけで鼻歌を歌う。{c1:M} なら {n1}・{n3}・{n5}。','手拍子だけでも分かる、2小節の短いリズムを決める。これが曲の合言葉になる。','小節の頭や長く伸ばす所にトライアドの音を置き、間を隣の音でつなぐ。','同じ形を2回繰り返し、3回目か4回目だけ終わり方を変える。','一番高い音は、サビの一番言いたい言葉まで取っておく。'],
+ u:[['なぜトライアドからか','3音はコードに溶けるので、伸ばしても必ず安定する。骨組みを先に立てれば、外の音は「骨へ向かう動き」として聞こえる。'],['次の一歩','3音だけだと童謡のように素直になる。小節の頭であえて隣の音を鳴らし、すぐ骨へ戻す。{c1:M} の上の {n4}→{n3} や {n2}→{n1} が代表。'],['同じ音を伸ばす手','メロディの音を変えず、下のコードだけ替える。{n1} は {c1:M} ではルート、{c4:M} では5度、{c6:m} では♭3度。同じ音なのに表情が変わる。'],['歌いやすさ','歌うなら、全体の幅は1オクターブと3〜4度ほどまでが目安。息を吸う休みも、メロディの一部として先に決める。']],
+ n:'隙間なく音を詰める。覚えられるメロディほど、休みと繰り返しが多い。',
+ x:()=>`<h3>骨組みの3音を確かめる</h3>`+chips(['1:M','4:M','5:M','6:m'].map(c=>{const o=tok(c),R=up(base(),o.d);return[`{c${c}}`,`chord|${o.d}|${o.q}`,degsOf(o.q).map(d=>nm(up(R,d))).join('・')]})),to:[['l09','メジャースケールを復習する'],['nond','外のコードの上で歌う']]},
+{t:'場面ごとの進行',c:'場面の役割を先に決め、それに合うコードを選ぶ。',
+ s:['サビの進行を決める。','サビと違うコードから始まるAメロを作る。','Bメロの最後を {c5:M} で止め、サビの頭で解決させる。','全部つないで聴き、差が弱い場面だけ直す。'],
+ u:[['差のつけ方は4つ','始まりのコード、コードが替わる速さ、ベースの動く向き、楽器の数。全部同時に変えず、1〜2つ動かせば十分に別の場面になる。'],['同じ進行でもよい','Aメロとサビが同じ4つのコードでも、メロディの高さと楽器の厚みで差がつけば曲は成り立つ。']],
+ n:'難しいコードで差をつけようとする。まず楽器を抜くだけで、場面は変わる。',
+ x:()=>{const m=MKS[mkS];return`<div class="chips" role="group" aria-label="場面を選ぶ" style="margin-top:18px">${MKS.map((y,i)=>`<button data-mks="${i}" aria-pressed="${i===mkS}">${y[0]}</button>`).join('')}</div><h3>${m[0]}：${tx(m[1])}</h3><p>${tx(m[2])}</p>${m[3].map(([t,p])=>prog(t,p,'',1)).join('')}`},to:[['route','路線図で並べる'],['progs','進行の例をもっと見る']]},
+{t:'ドラム',c:'場面の切り替わりを、体に伝える役。',
+ s:['キックを1・3拍目、スネアを2・4拍目に置く。','ハイハットを8分で刻む。急がせたければ16分、広げたければ4分にする。','キックだけを、ベースやギターのリズムに合わせて足す。','場面の最後の1〜2拍にフィルを入れ、次の頭でシンバルを鳴らす。'],
+ u:[['場面での差','Aメロは閉じたハイハット、Bメロはタムやキックで溜め、サビは開いたハイハットかライド。叩く数より、金物の広がりで開ける。'],['人らしくする','全部同じ強さにしない。ハイハットは表を強く、裏を弱く。スネアの2・4拍目はそろえて強くすると、芯が残る。'],['抜く勇気','サビ直前の1拍を無音にすると、次の頭が大きく聞こえる。音を足すより効く。']],
+ n:'毎小節フィルを入れる。4小節か8小節に1回だから、合図として伝わる。',to:[['back','ドラムマシンで型を試す']]},
+{t:'ベース',c:'キックと組んでリズムを作り、コードの土台を決める。',
+ s:['各コードのルートを、キックと同じタイミングで弾く。','8分で刻むか、長く伸ばすかを場面ごとに決める。','コードが替わる直前の1音を、次のルートの半音か全音隣にする。','慣れたら5度とオクターブを足す。'],
+ u:[['なぜキックと合わせるか','低い音が別々に鳴ると、どちらもぼやける。同時に鳴れば1つの太い音として聞こえる。'],['コードの印象を変える','上のコードが同じでも、ベースが違えば響きが変わる。{c1:M} の下を {n3} にすると、{c4:M} へ半音で滑り込める。'],['場面での差','Aメロは音を短く切り、サビは伸ばすか細かく刻む。ベースが1小節休むだけでも、戻った時に厚みが出る。']],
+ n:'ずっと動き回る。歌が動く所ではベースは止まり、歌が伸びる所で動く。',
+ x:()=>prog('ベースを1段ずつ下ろす','1:M 5:M@7 6:m 6:m@5')+prog('ベースから半音でつなぐ','1:M 1:M@3 4:M 5:M'),to:[['back','伴奏に合わせて弾く']]},
+{t:'鍵盤',c:'役割を1つに決める。敷く、刻む、合いの手を入れる。',
+ s:['ギターが何をしているかを先に確かめる。','ギターが刻むなら鍵盤は長く敷く。ギターが伸ばすなら鍵盤が刻む。','コードが替わる時、共通の音は動かさず、残りを一番近い音へ動かす。','歌が休む所にだけ、短い合いの手を入れる。'],
+ u:[['近い音へ動かす例','{c1:M} を下から {n1}・{n3}・{n5} と押さえたら、{c4:M} は {n1}・{n4}・{n6}。{n1} は動かず、残りも1段ずつで済む。毎回ルートから押さえるより、流れがつながる。'],['ベースがいるなら','左手の低いルートは省く。低い所はベースに任せ、鍵盤は真ん中から上を受け持つ。'],['音色の選び方','敷くならパッドやストリングス、刻むならピアノやオルガン、合いの手ならベルやシンセ。1つの場面で主役は1つ。']],
+ n:'両手で低い所から高い所まで埋める。ほかの楽器の居場所がなくなる。',
+ x:()=>chips([['{c1:M}','chord|1|M','家'],['{c4:M}','chord|4|M','近い音へ'],['{c5:M}','chord|5|M','近い音へ']]),to:[['l18','転回形を復習する']]},
+{t:'ギター',c:'左右の壁と、歌の隙間の一言。',
+ s:['バッキングを1本録る。','同じフレーズを、もう一度弾いて別に録る。','1本目を左、2本目を右へ振る。','歌が休む所にだけ、短いフレーズを入れる。'],
+ u:[['なぜ2回弾くか','同じ録音をコピーして左右に置いても、同じ音なので真ん中から聞こえる。弾き直した時の小さなずれが、広がりになる。'],['歪ませるなら','歪みは音の成分を増やすので、和音の数が多いほど濁る。ルートと5度だけにするか、歪みを思うより浅くする。重ねれば十分に太くなる。'],['場面での差','Aメロは片側だけのアルペジオ、Bメロはミュートで刻み、サビで左右がそろって鳴らし切る。'],['ソロ','サビのメロディを借りて始め、2回目から崩す。聴き手は知っている旋律に付いて来る。']],
+ n:'歌っている間も、ずっとフレーズを弾く。歌の邪魔をしない所が、ギターの出番。',to:[['back','伴奏の上で試す'],['pro','指板を鍛える']]},
+{t:'エフェクト',c:'何を直したいかを決めてから挿す。理由がなければ挿さない。',
+ s:['EQで要らない低い音を削る。','コンプで大きい所を抑え、音量をそろえる。','リバーブで奥行き、ディレイで広がりを付ける。','挿した後は、切った音と同じ音量にして聴き比べる。大きいだけで良く聞こえるため。'],
+ u:[['EQ','音の高さごとに音量を変える。まず削り、足すのは少しだけ。歌なら80〜100Hzより下を、声が細くならない範囲で削る。'],['コンプ','大きい音を抑える。歌なら比率3:1ほどで、一番大きい所が3〜6dB下がる程度から始める。抑えすぎると平たくなる。'],['リバーブ','響きの部屋を作る。各トラックに別々に挿さず、1つを共有して送ると、同じ部屋で鳴っているようにまとまる。'],['ディレイ','やまびこ。テンポに合わせると、響きがリズムになじむ。下の表の数字を入れる。'],['歪み（サチュレーション）','薄くかけると倍音が増え、小さなスピーカーでもベースや声が聞こえやすくなる。']],
+ n:'リバーブを単独で聴いて決める。全体で鳴らすと深すぎることが多い。「切ると寂しい」くらいで止める。',
+ x:()=>`<h3>ディレイの時間（BPM ${st.met.bpm}）</h3><p>画面上のメトロノームのテンポで計算しています。テンポを変えてからこの項目を押し直すと、数字も変わります。</p>`+mkTb(['音符','時間'],mkMs(st.met.bpm))},
+{t:'ミックス',c:'まず音量だけで8割作る。残りがEQとコンプ。',
+ s:['全部のフェーダーを下げ、歌、ドラム、ベース、残りの順に上げる。','左右に振る。歌・キック・スネア・ベースは真ん中、ギターや鍵盤は左右へ。','ぶつかる所だけEQで譲り合う。','歌の大小を場面ごとに手で書き込み（オートメーション）、言葉が全部聞き取れるようにする。','小さい音、イヤホン、スマホで聴いて直す。'],
+ u:[['聞こえない時は','その音を上げる前に、隠している音を下げる。上げ合うと全体が飽和する。'],['低い音は2人まで','キックとベース以外の低い所は削る。どちらを下に置くかも決めておくと、低音が締まる。'],['小さい音で聴く','小音量で歌とスネアがはっきり聞こえれば、釣り合いはほぼ取れている。'],['手本と比べる','好きな曲を横に置き、同じ大きさに下げてから比べる。大きい方が良く聞こえてしまうので、音量合わせは必須。'],['音量の余裕','合計が0dBを超えないようにする。一番大きい所で−6dBほどに収めておくと、次の工程で困らない。']],
+ n:'1つの楽器だけを単独で鳴らし、良い音に作り込む。大事なのは、全部で鳴った時の居場所。',
+ x:()=>`<h3>高さごとの目安</h3>`+mkTb(['高さ','何がいるか','困った時'],[['60Hz前後','キックやベースの体で感じる低さ','多いとスマホで割れる。ほかの楽器は削る'],['200〜400Hz','音の太さ、こもり','全体がもやもやするなら、ここを少し削る'],['1〜4kHz','歌の言葉、ギターの輪郭','歌が埋もれるなら、ギター側を少し削る'],['5〜8kHz','サ行の刺さり、シンバル','痛ければ少し削る。専用の道具がディエッサー'],['10kHz以上','空気感、きらめき','足すなら少しだけ。耳が疲れると足しすぎる']])+'<p style="font-size:15px">数字は出発点で、声や楽器によって動きます。</p>'},
+{t:'マスタリング',c:'仕上げの確認。曲を作り直す場所ではない。',
+ s:['ミックスから1日空け、耳を休ませる。','手本の曲と、同じ大きさにそろえて聴き比べる。','EQで全体を1〜2dBだけ整える。','リミッターで音量を上げる。天井は−1dBTPに置く。','曲の頭と終わりの無音、終わりの消え方を確かめ、24bitのWAVで書き出す。'],
+ u:[['直すならミックスへ戻る','EQを3dB以上動かしたくなったら、原因は特定の楽器にある。全体に効くここで直すと、ほかも道連れになる。'],['どこまで大きくするか','Spotifyは再生時に、標準で−14LUFSに音量をそろえる。上げすぎた曲は下げられ、つぶれた音だけが残る。'],['公式の目安','Spotifyは −14LUFS、天井−1dBTP以下を勧め、それより大きく仕上げるなら天井を−2dBTP以下にと案内している。ただし、ロックなどではあえて大きく仕上げる曲も多い。数字より、手本と並べて自然かどうかで決める。'],['リミッターのかけ方','一番大きい所で2〜3dB抑える程度から。キックやスネアの勢いが消えたら、上げすぎ。']],
+ n:'数字に合わせるだけで終える。車、イヤホン、スマホで聴き、歌と低音が保たれているかを最後の判定にする。',
+ x:()=>'<p style="font-size:14px;color:var(--sub);margin-top:16px">音量の目安の出典：<a href="https://support.spotify.com/artists/article/loudness-normalization/" target="_blank" rel="noopener noreferrer">Spotify公式「Loudness normalization」</a>（2026年12月に確認）</p>'}];
+let mk=0;
+PAGES.splice(PAGES.findIndex(p=>p.id==='route')+1,0,{g:'作曲',id:'make',t:'曲づくりの手引き',con:'いま作っている所を選ぶと、図と、やる順番と、考え方が出る。',i:()=>'chord|1|M',maj:1,
+ w:()=>{const m=MK[mk]||MK[0];return`<div class="mk"><div class="chips" role="group" aria-label="工程を選ぶ">${MK.map((y,i)=>`<button data-mk="${i}" aria-pressed="${i===mk}">${y.t}</button>`).join('')}</div>
+ <h2 class="ndh" id="mkh" tabindex="-1">${m.t}</h2><p style="font-size:18px;font-weight:700">${tx(m.c)}</p>
+ <div class="mk2">${(([t,b,c])=>`<figure class="fig"><h3 style="margin:0 0 10px">${t}</h3>${b}<figcaption>${c}</figcaption></figure>`)(FIG[mk]())}<div><h3>やる順番</h3><ol>${m.s.map(x=>`<li>${tx(x)}</li>`).join('')}</ol></div></div>
+ <div class="mitate"><small>家来の見立て（決まりではなく、1つの意見）</small><h3>${tx(MIT[mk][0])}</h3><p>${tx(MIT[mk][1])}</p><p class="ex"><b>5分の実験：</b>${tx(MIT[mk][2])}</p></div>${m.x?m.x():''}
+ <div class="use" style="margin-top:22px">${m.u.map(([h,t])=>`<div><h3 style="margin-top:0">${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>
+ <div class="bad"><b>ありがちな失敗</b><p>${tx(m.n)}</p></div>
+ <div class="lp">${(m.to||[]).map(([i,t])=>`<button data-mkgo="${i}">${t}</button>`).join('')}${mk<MK.length-1?`<button class="pbtn" data-mk="${mk+1}" data-top="1">次：${MK[mk+1].t}</button>`:''}</div></div>`},
+ why:[['正解は1つではない','ここにあるのは、迷った時の出発点。順番を飛ばしても、逆にしてもよい。良いと感じた音が優先。'],['使い方','1曲の間は、いまの工程だけを読む。全部を一度に守ろうとすると、手が止まる。']]});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mk],[data-mks],[data-mkgo],[data-fig]');if(!b)return;const d=b.dataset;
+  if(d.fig){figPlay(d.fig);return}
+  if(d.mkgo){go(d.mkgo);return}
+  if(d.mks!=null){mkS=+d.mks;drawMainKeep();document.querySelector(`[data-mks="${mkS}"]`).focus({preventScroll:true});return}
+  mk=+d.mk;if(d.top){drawMain();scrollTo(0,0);$('mkh').focus({preventScroll:true})}else{drawMainKeep();document.querySelector(`[data-mk="${mk}"]`).focus({preventScroll:true})}});
 /* ---------- ノンダイアトニックコード ---------- */
 /* g=使える理由の種類 k=調 c=コード sc=その上のスケール（コードの根音から） p=進行 */
 const NG=[['a','行き先の5度上に置く','行きたいコードを仮の主役と見て、その「Ⅴ7」を手前に置く。だからキーの外の音が入っても、行き先が受け止めてくれる。'],
@@ -1571,7 +1738,7 @@ document.addEventListener('pointerdown',e=>{if(!$('mpop').hidden&&!e.target.clos
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mpop').hidden){metOpen(false);$('mopen').focus()}});
 const metOpen=o=>{$('mpop').hidden=!o;$('mopen').setAttribute('aria-expanded',o)};
 /* ========== 指板・鍵盤：ページごとの初期の形。開け閉めすれば、そのページの形を覚える ========== */
-const DK0=new Set(['pro','route','progs','l01','l02','l03','l05','l06','l20','l28','l34']); // 閉じておくページ
+const DK0=new Set(['pro','route','make','progs','l01','l02','l03','l05','l06','l20','l28','l34']); // 閉じておくページ
 st.dk=st.dk||{};
 const dockForm=()=>st.dk[st.p]||(DK0.has(st.p)?'0':page().v||'F');
 function applyDock(){const f=dockForm();st.view=f==='K'||f==='0'&&page().v==='K'?'K':'F';foldDock(f==='0')}
@@ -1625,6 +1792,7 @@ document.addEventListener('click',e=>{
   else if(x.sp)spAct(x.sp);
   else if(x.rs)rtTap(x.rs);
   else if(x.rt)rtAct(x.rt);
+  else if(x.ri!=null&&!REd){const q=rtSec()[+x.ri];if(LOOP)loopStop();RHear=q.id;RTxt=tx(RS[q.id].d);rtSound([q.t]);rtDraw()}
   else if(x.ri!=null){RSel=RSel===+x.ri?null:+x.ri;RRep=false;const q=rtSec()[+x.ri];RTxt=tx(RS[q.id].d);rtDraw();rtDock()}
   else if(x.bk)bkAct(x.bk,b);
   else if(x.bc){const[k,i]=x.bc.split('|'),v=B.grid[k][i]=[2,0,1][B.grid[k][i]];b.className=(i%8<4?'b ':'')+'v'+v+(b.classList.contains('ph')?' ph':'');b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/\S+$/,['なし','弱','強'][v]));if(B.dr!==''){B.dr='';B.mood=null;save();drawMainKeep();document.querySelector(`[data-bc="${x.bc}"]`)?.focus({preventScroll:true})}else save()}
@@ -1678,7 +1846,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==st.p
 const dockRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--dock',$('dock').offsetHeight+'px'));dockRO.observe($('dock'));
 metDraw();$('met-beat').value=st.met.beat;$('met-div').value=st.met.div;
 drawC();go(location.hash.slice(1)||st.p);
-window.theoryTest={up,note,nm,pc,semi,cagedWin,nps3,Q,SC,DIA,MAJ,MIN,OPEN,CG,mod,mkChord,PAGES,setKey,go,shape,chordName,STG,LOAD,PR,lp:()=>LOOP,todays,places,relMaj,st,csvParse,csvText,sg:()=>SG,merge,ND,ndOut,setNd:i=>{nd=i;last='nd'},MU,MET:()=>MET,SPC,SX:()=>SX,srec,spPlan,weekKeys,spTick,RS,nextOf,rtSong,rtSec,rtTL,rtText,rtN,rtGen,rtBass,rtCfg,BKx:()=>BK,drumArr,B,MOOD,DP,GS,BS,bkSeq,bkShow,toGrid,bkList,render:async(bars,f)=>{const a0=ac;for(const k in bufs)delete bufs[k];ac=new OfflineAudioContext(2,Math.ceil(44100*(bars*240/B.bpm+1.5)),44100);BK={bus:bkBus(ac.destination),sq:bkSeq(),ci:-1};BK.bus.set();let b0=.1;for(let n=0;n<bars*16;n++){const beat=60/B.bpm;bkStep(n,b0,b0+at16(n%4,B.sw)*beat);if(n%4===3)b0+=beat}const o=await ac.startRendering();ac=a0;for(const k in bufs)delete bufs[k];BK=null;return[Array.from(o.getChannelData(0)),Array.from(o.getChannelData(1))]},
+window.theoryTest={MK,MKS,up,note,nm,pc,semi,cagedWin,nps3,Q,SC,DIA,MAJ,MIN,OPEN,CG,mod,mkChord,PAGES,setKey,go,shape,chordName,STG,LOAD,PR,lp:()=>LOOP,todays,places,relMaj,st,csvParse,csvText,sg:()=>SG,merge,ND,ndOut,setNd:i=>{nd=i;last='nd'},MU,MET:()=>MET,SPC,SX:()=>SX,srec,spPlan,weekKeys,spTick,RS,nextOf,rtSong,rtSec,rtTL,rtText,rtN,rtGen,rtBass,rtCfg,BKx:()=>BK,drumArr,B,MOOD,DP,GS,BS,bkSeq,bkShow,toGrid,bkList,render:async(bars,f)=>{const a0=ac;for(const k in bufs)delete bufs[k];ac=new OfflineAudioContext(2,Math.ceil(44100*(bars*240/B.bpm+1.5)),44100);BK={bus:bkBus(ac.destination),sq:bkSeq(),ci:-1};BK.bus.set();let b0=.1;for(let n=0;n<bars*16;n++){const beat=60/B.bpm;bkStep(n,b0,b0+at16(n%4,B.sw)*beat);if(n%4===3)b0+=beat}const o=await ac.startRendering();ac=a0;for(const k in bufs)delete bufs[k];BK=null;return[Array.from(o.getChannelData(0)),Array.from(o.getChannelData(1))]},
 CO,coach,way,STEPN:()=>steps(),P,PP,PL,MENU,pplaces,pick,pshow,pseq,moved,cname,base,isPg,proAct,sevens};
 }
 </script>
