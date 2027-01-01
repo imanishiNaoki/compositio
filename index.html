@@ -149,9 +149,10 @@ main a{color:inherit;text-underline-offset:4px}
 .chips button:hover,.cards button:hover,.seg2 button:hover,.pickm button:hover,.qch button:hover,.tr>button:hover{background:var(--chiph)}
 .chips small,.cards small,.qch small{color:#4b5260}
 /* 鳴らす：丸い形と三角の印 */
-[data-pr],[data-mel],[data-qz=play],[data-fig]:not([aria-pressed]),#play{border-radius:24px;border-color:transparent;background:var(--chip);font-weight:700;padding:4px 20px 4px 16px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
-[data-pr]:hover,[data-mel]:hover,[data-qz=play]:hover,[data-fig]:not([aria-pressed]):hover{background:var(--chiph)}
-[data-pr]::before,[data-mel]::before,[data-qz=play]::before,[data-fig]:not([aria-pressed])::before,#play::before{content:"";flex:none;width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[data-pr],[data-mel],[data-qz=play],[data-fig]:not([aria-pressed]),[data-yl=one],#play{border-radius:24px;border-color:transparent;background:var(--chip);font-weight:700;padding:4px 20px 4px 16px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+[data-pr]:hover,[data-mel]:hover,[data-qz=play]:hover,[data-fig]:not([aria-pressed]):hover,[data-yl=one]:hover{background:var(--chiph)}
+[data-pr]::before,[data-mel]::before,[data-qz=play]::before,[data-fig]:not([aria-pressed])::before,[data-yl=one]::before,#play::before{content:"";flex:none;width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[data-yl=one].on::before{clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%)}
 [data-qz=play].pbtn{background:var(--ink)}
 button.ylb[data-go]{border-radius:24px;border-color:transparent;background:var(--chip);font-weight:700;text-decoration:none;padding:4px 20px 4px 16px;display:inline-flex;align-items:center;gap:9px}button.ylb[data-go]:hover{background:var(--chiph)}button.ylb::before{content:"";width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 /* 移動する：下線の文字 */
@@ -207,9 +208,23 @@ body[data-p=route] aside{display:none}
 .qex{margin-top:20px;border-left:5px solid var(--ink);padding:4px 0 4px 18px;max-width:900px;font-size:18px}.qex p{line-height:1.75;margin:6px 0 12px}.qres{font-size:72px;font-weight:900;line-height:1.1}.qres small{font-size:24px}.qms{border-top:1px solid var(--line);padding:12px 0}.qms p{line-height:1.7}
 body[data-p=quiz] #dock,body[data-p=quiz] aside{display:none}@media(min-width:861px){body[data-p=quiz] .wrap{grid-template-columns:250px minmax(0,1fr)}}
 .sub{border-top:1px solid var(--edge);margin-top:56px;padding-top:32px}.sub>h2{font-size:clamp(24px,2.4vw,32px);font-weight:900;line-height:1.3}
-.yl{display:grid;gap:18px 32px}@media(min-width:1000px){.yl{grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);align-items:start}}
+/* 動画の枠：スクロールしても残る。広い画面は右の列、狭い画面は上端 */
+#vp[hidden]{display:none}#vp{position:sticky;z-index:4;background:#fff}#vp .lp{margin-top:12px}
+body.vpon .song,body.vpon .yll li{scroll-margin:84px 0 16px}
+@media(min-width:700px){body[data-p].vpon .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,46%);gap:0 28px}body.vpon nav{display:none}#vp{grid-column:2;grid-row:1;align-self:start;top:76px;margin-top:22px;max-height:calc(100vh - 92px);overflow-y:auto}body.vpon main{grid-column:1;grid-row:1}#ylside{padding:14px 2px 4px}}
+@media(min-width:1240px){body[data-p].vpon .wrap{grid-template-columns:210px minmax(0,1fr) minmax(420px,42%)}body.vpon nav{display:block}#vp{grid-column:3}body.vpon main{grid-column:2}}
+@media(min-width:700px) and (max-width:860px),(min-width:700px) and (max-height:520px){body.vpon header{position:relative}#vp{top:8px;margin-top:8px;max-height:calc(100vh - 16px)}}
+@media(max-width:699px){body.vpon header{position:relative}body.vpon .wrap{display:block}#vp{top:env(safe-area-inset-top,0px);margin:0 calc(-1*max(16px,2vw));border-bottom:1px solid var(--edge)}#vp .ylv{border-radius:0}
+ #ylside{padding:6px 16px 8px;max-height:45vh;overflow-y:auto}#ylside .yln,#ylside .yla,#ylside.on [data-yl=pp]{display:none}#ylside.on .ylh{display:flex;gap:10px;align-items:baseline;white-space:nowrap}#ylside.on .yls{font-size:14px;flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis}#ylside.on .ylt{font-size:16px;margin:0;overflow:hidden;text-overflow:ellipsis}#ylside.on .ylc{font-size:18px;line-height:1.3}
+ #ylside.on .ylc{order:1}#ylside.on .ylt{order:2}#vp .lp{margin-top:4px;gap:4px}#vp .lp button,#vp .lp a{font-size:14px;padding:4px 9px}body.vpon .song,body.vpon .yll li{scroll-margin-top:330px}}
+#vp .lp a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit;text-underline-offset:4px}
+.song.now{background:var(--tip);box-shadow:-6px 0 var(--tip),-10px 0 var(--hi2,var(--hi)),10px 0 var(--tip)}
+/* 動画を出している間は、曲の行を低くして多く見せる */
+body.vpon .song{grid-template-columns:minmax(0,1fr);gap:4px}body.vpon .song .parts{margin-top:2px;gap:4px}body.vpon .song .parts button{font-size:14px;padding:2px 9px 2px 5px;gap:5px;white-space:nowrap}
+@media(min-width:700px) and (max-width:800px){#vp .ylv{aspect-ratio:auto;height:200px}}
+@media(max-width:699px){#ylside.on:has([data-yl=now]) [data-yl=prev]{display:none}}
 .ylv{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;min-height:200px}@media(max-width:400px){.ylv{aspect-ratio:auto;height:200px}}.ylv iframe{display:block;width:100%;height:100%;border:0}
-.yls{font-size:16px;font-weight:700;color:var(--sub)}.ylt{font-size:clamp(24px,2.6vw,34px);font-weight:900;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.ylc{font-size:96px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.yln{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-weight:700;overflow-wrap:anywhere}.yltab{margin-top:16px;font-weight:700}
+.yls{font-size:16px;font-weight:700;color:var(--sub)}.ylt{font-size:clamp(24px,2.6vw,34px);font-weight:900;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.ylc{font-size:96px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.yln{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-weight:700;overflow-wrap:anywhere}
 .yll{margin:24px 0 0;padding:0 0 0 2em;max-width:900px}.yll li{border-bottom:1px solid var(--line);padding:8px 4px;overflow-wrap:anywhere}.yll b{margin-right:12px}.yll span{color:var(--sub);margin-right:12px}.yll small{font-size:14px;color:var(--sub)}.yll li.now{background:var(--hi)}.yll li.now span,.yll li.now small{color:var(--ink)}.yll button{border:0;background:transparent;width:100%;text-align:left}.yll li:has(button){padding:0}
 button:disabled{opacity:.45;cursor:default}
 .rtg{display:grid;gap:14px 30px}.rtg>*{min-width:0}
@@ -263,6 +278,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 #cof g[data-k]:hover path{fill:var(--tip)}
 #cofcap{font-size:14px;color:var(--sub);line-height:1.6;margin-top:6px}
 </style>
+<section id="vp" aria-label="動画" hidden><div class="ylv"></div><div id="ylside" aria-live="polite"></div></section>
 <main id="main" tabindex="-1"></main>
 <aside><div><svg id="cof" viewBox="-200 -200 400 400" role="group" aria-label="五度圏"></svg><p id="cofcap"></p></div></aside>
 </div>
@@ -920,7 +936,7 @@ function listHTML(){const n=sq.trim().toLowerCase(),c=(a,b)=>a.localeCompare(b,'
   if(so==='new')a.reverse();if(so==='title')a.sort((x,y)=>c(x[0].title,y[0].title));if(so==='artist')a.sort((x,y)=>c(x[0].artist,y[0].artist)||c(x[0].title,y[0].title));
   if(!SG.rows.length)return'<p style="padding:20px 0">まだ曲がありません。弾ける曲でも、これから弾きたい曲でも、思い付いた1曲から入れてみてください。</p>';
   if(!a.length)return'<p style="padding:20px 0">当てはまる曲がありません。</p>';
-  return a.map(([o,i])=>`<div class="song"><div><b>${esc(o.title)}</b><p>${[o.artist,o.work].filter(Boolean).map(esc).join('　／　')||'アーティスト未入力'}</p>${swBtns(o,'data-so',i)}</div><div>${url(o.yt)?`<a href="${esc(o.yt)}" target="_blank" rel="noopener noreferrer">YouTube</a>`:''}${url(o.tab)?`<a href="${esc(o.tab)}" target="_blank" rel="noopener noreferrer">TAB譜</a>`:''}<button data-so="edit" data-i="${i}" aria-label="${esc(o.title)}を編集">編集</button><button data-so="del" data-i="${i}" aria-label="${esc(o.title)}を消す">消す</button></div></div>`).join('')}
+  return a.map(([o,i])=>`<div class="song ${oneOn(o)?'now':''}"><div><b>${esc(o.title)}</b><p>${[o.artist,o.work].filter(Boolean).map(esc).join('　／　')||'アーティスト未入力'}</p>${swBtns(o,'data-so',i)}</div><div>${YOK&&ytId(o.yt)?`<button data-yl="one" data-v="${i}" ${onePl(o)?'class="on"':''} aria-label="${esc(o.title)}を${onePl(o)?'一時停止':'再生'}">${onePl(o)?'一時停止':'再生'}</button>`:url(o.yt)?`<a href="${esc(o.yt)}" target="_blank" rel="noopener noreferrer">YouTube</a>`:''}${url(o.tab)?`<a href="${esc(o.tab)}" target="_blank" rel="noopener noreferrer">TAB譜</a>`:''}<button data-so="edit" data-i="${i}" aria-label="${esc(o.title)}を編集">編集</button><button data-so="del" data-i="${i}" aria-label="${esc(o.title)}を消す">消す</button></div></div>`).join('')}
 function storeHTML(){const b=(a,t)=>`<button data-so="${a}">${t}</button>`;
   if(CF)return`<div class="store ask" id="store"><b>どちらの内容を残しますか</b><p>CSVは${CF.rows.length}曲、今のリストは${SG.rows.length}曲です。</p><div class="lp">${b('cfmerge','両方を合わせる')}${b('cfcsv','CSVの内容にする')}${b('cfmine','今のリストを残す')}</div></div>`;
   return`<div class="store" id="store"><b>保存先：${FH?`CSVファイル「${esc(FH.name)}」${SG.dirty?'（未保存の変更あり）':''}`:'このブラウザ'}</b>${undo?` ${b('undo','消した曲を戻す')}`:''}
@@ -1952,7 +1968,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qz],[data-
   else if(d.qz==='next'){stop();QZ.i++;QZ.pick=null;drawMain();scrollTo(0,0);if(QZ.l[QZ.i]?.ear)qPlay()}});
 document.addEventListener('keydown',e=>{if(st.p!=='quiz'||!QZ||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const n=+e.key;if(QZ.pick==null&&n>=1&&n<=(QZ.l[QZ.i]?.opt.length||0)){e.preventDefault();qPick(n-1)}});
 /* ========== 弾ける曲を流す（YouTubeの公式プレーヤーで順に再生） ========== */
-/* YL=流している間の状態 {l:曲の並び, i:今の番号, n:通し番号, st:load|play|pause|gap|block|end|err, left:残り秒, rep:繰り返し, bad:流せなかった曲, done:終えた曲数} */
+/* YL=流している間の状態 {l:曲の並び, i:今の番号, n:通し番号, st:load|play|pause|gap|block|end|err, left:残り秒, rep:繰り返し, one:曲リストから1曲だけ, key:その曲の目印, bad:流せなかった曲, done:終えた曲数} */
 let YL=null,YP=null,YAPI=null; // YP=プレーヤー本体 YAPI=部品の読み込み
 const YSET=()=>({p:'any',o:'list',g:5,...st.yl}),YOK=!framed&&location.protocol.startsWith('http');
 function ytId(u){try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,''),q=x.pathname.split('/');const id=h==='youtu.be'?q[1]:h==='youtube.com'||h==='youtube-nocookie.com'?(x.searchParams.get('v')||(/^(shorts|live|embed)$/.test(q[1])?q[2]:'')):'';if(!/^[\w-]{11}$/.test(id||''))return null;
@@ -1960,26 +1976,33 @@ function ytId(u){try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,
 function ylPick(){const g=YSET(),a=SG.rows.filter(o=>g.p==='any'?PK.some(k=>o[k]):o[g.p]);return{l:a.map(o=>({...o,v:ytId(o.yt)})).filter(o=>o.v),no:a.filter(o=>!ytId(o.yt))}}
 const ylUrl=l=>'https://www.youtube.com/watch_videos?video_ids='+l.slice(0,50).map(o=>o.v.id).join(',');
 const ylParts=o=>PARTS.filter(([k])=>o[k]).map(x=>x[1]).join('・');
+const oneOn=o=>!!YL?.one&&YL.key===sid(o),onePl=o=>oneOn(o)&&YL.st==='play'; // 曲リストで流している曲か、いま鳴っているか
 const ylA=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
-function ylHTML(){if(YL)return`<div class="yl"><div class="ylv"><div id="ytbox"></div></div><div id="ylside" aria-live="polite">${ylSide()}</div></div><ol class="yll" id="yllist">${ylList()}</ol>`;
+function ylHTML(){if(YL)return`<ol class="yll" id="yllist" style="margin-top:0">${ylList()}</ol>`;
   const g=YSET(),{l,no}=ylPick(),ch=(k,o)=>`<div class="chips" role="group">${o.map(([v,t])=>`<button data-yl="${k}" data-v="${v}" aria-pressed="${String(g[k])===String(v)}">${t}</button>`).join('')}</div>`;
   return`<h3>どのパートで弾く？</h3>${ch('p',[['any','どれか弾ける'],...PARTS])}<h3>順番</h3>${ch('o',[['list','曲リストの順'],['mix','シャッフル']])}<h3>曲の間の準備時間</h3>${ch('g',[[0,'なし'],[5,'5秒'],[10,'10秒'],[20,'20秒']])}
   ${l.length?`<div class="tport"><button class="pbtn" id="ylgo" data-yl="go" ${YOK?'':'disabled'}>${l.length}曲を流す</button><span>${ylA(ylUrl(l),`YouTubeで続けて聴く${l.length>50?'（先頭の50曲）':''}`)}</span></div>${YOK?'':`<p class="note">${framed?'この画面の中では動画を流せません。GitHubなどに公開したページで使ってください。':'ファイルを直接開いた状態では、YouTubeが再生を断ります。公開したページ（https://…）で使ってください。'}</p>`}<ol class="yll">${l.map(o=>`<li><b>${esc(o.title)}</b><span>${esc(o.artist)}</span><small>${ylParts(o)}</small></li>`).join('')}</ol>`:`<p class="note">流せる曲がまだありません。曲リストで、弾けるパートをオンにし、YouTubeリンクを入れてください。</p>`}
   ${no.length?`<p style="font-size:14px;color:var(--sub);margin-top:14px">動画リンクが無い、または読み取れない曲：${no.map(o=>esc(o.title)).join('、')}</p>`:''}<div class="lp"><button data-go="songs">曲リストへ</button></div>`}
 function ylList(){return YL.l.map((o,i)=>`<li class="${i===YL.i&&YL.st!=='end'?'now':''}"><button data-yl="to" data-v="${i}" ${i===YL.i&&YL.st!=='end'?'aria-current="true"':''}><b>${esc(o.title)}</b><span>${esc(o.artist)}</span><small>${YL.bad.includes(o)?'流せない動画':ylParts(o)}</small></button></li>`).join('')}
 function ylSide(){const z=YL,o=z.l[z.i],nx=z.rep?o:z.l[z.i+1];
-  if(z.st==='err')return`<p class="yls">再生できません</p><p>${z.msg}</p><div class="lp"><button class="pbtn" data-yl="quit">戻る</button></div>`;
-  if(z.st==='end')return`<p class="yls">おしまい</p><p class="ylt">${z.done}曲を流しました</p>${z.bad.length?`<p style="margin-top:12px">ページの中で流せなかった曲：</p><ul>${z.bad.map(x=>`<li>${ylA(x.yt,esc(x.title)+' をYouTubeで開く')}</li>`).join('')}</ul>`:''}<div class="lp"><button class="pbtn" data-yl="again">もう一周</button><button data-yl="quit">終わる</button></div>`;
-  const gap=z.st==='gap';return`<p class="yls">${gap?'次の曲まで':z.st==='skip'?'この動画は、ページの中では流せません。次へ進みます':z.st==='load'?'読み込み中':z.st==='block'?'動画の再生ボタンを押してください':`${z.i+1} / ${z.l.length}曲目`}</p>${gap?`<p class="ylc" id="ylc">${z.left}</p>`:''}<p class="ylt">${esc(o.title)}</p><p>${esc(o.artist)}</p>
-  <div class="lp">${gap?'<button class="pbtn" data-yl="now">すぐ始める</button>':`<button class="pbtn" data-yl="pp">${z.st==='pause'?'再開':z.st==='block'?'再生':'一時停止'}</button>`}<button data-yl="prev" ${z.i?'':'disabled'}>前の曲</button><button data-yl="next">${z.l[z.i+1]?'次の曲':'ここで終える'}</button></div>
-  <div class="lp"><button data-yl="rep" aria-pressed="${z.rep}">この曲を繰り返す</button><button data-yl="quit">やめる</button></div>
-  <p class="yltab">${url(o.tab)?ylA(o.tab,'TAB譜を別の画面で開く'):'TAB譜のリンクは未登録'}</p>${nx?`<p class="yln">次：${esc(nx.title)}${z.rep?'（繰り返し）':''}</p>`:''}`}
-function ylDraw(f){if(!YL||!$('ylside'))return;const a=document.activeElement?.dataset?.yl;$('ylside').innerHTML=ylSide();$('yllist').innerHTML=ylList();if(f||(a&&a!=='to'))($('ylside').querySelector(`[data-yl="${f||a}"]:not(:disabled)`)||$('ylside').querySelector('.pbtn'))?.focus({preventScroll:true})}
+  if(z.st==='err')return`<p class="yls">再生できません</p><p>${z.msg}</p><div class="lp"><button class="pbtn" data-yl="quit">閉じる</button></div>`;
+  if(z.st==='end')return`<p class="yls">おしまい</p><p class="ylt">${z.one?esc(o.title):`${z.done}曲を流しました`}</p>${z.bad.length?`<p style="margin-top:12px">ページの中で流せなかった曲：</p><ul>${z.bad.map(x=>`<li>${ylA(x.yt,esc(x.title)+' をYouTubeで開く')}</li>`).join('')}</ul>`:''}<div class="lp"><button class="pbtn" data-yl="again">${z.one?'もう一度':'もう一周'}</button><button data-yl="quit">閉じる</button></div>`;
+  const gap=z.st==='gap';return`<div class="ylh"><p class="yls">${gap?z.rep?'もう一度まで':'次の曲まで':z.st==='skip'?'この動画は、ページの中では流せません。次へ進みます':z.st==='load'?'読み込み中':z.st==='block'?'動画の再生ボタンを押してください':z.one?z.st==='pause'?'一時停止中':'再生中':`${z.i+1} / ${z.l.length}曲目`}</p>${gap?`<p class="ylc" id="ylc">${z.left}</p>`:''}<p class="ylt">${esc(o.title)}</p></div><p class="yla">${esc(o.artist)}</p>
+  <div class="lp">${gap?'<button class="pbtn" data-yl="now">すぐ始める</button>':`<button class="pbtn" data-yl="pp">${z.st==='pause'?'再開':z.st==='block'?'再生':'一時停止'}</button>`}${z.one?'':`<button data-yl="prev" ${z.i?'':'disabled'}>前の曲</button><button data-yl="next">${z.l[z.i+1]?'次の曲':'終える'}</button>`}<button data-yl="rep" aria-pressed="${z.rep}">繰り返す</button><button data-yl="quit">閉じる</button>${url(o.tab)?ylA(o.tab,'TAB譜'):''}${z.one?ylA(o.yt,'YouTube'):''}</div>${nx&&!z.one?`<p class="yln">次：${esc(nx.title)}${z.rep?'（繰り返し）':''}</p>`:''}`}
+function ylDraw(f){if(!YL||!$('ylside'))return;const a=document.activeElement?.dataset?.yl;$('ylside').className=/^(end|err)$/.test(YL.st)?'':'on';$('ylside').innerHTML=ylSide();if($('yllist'))$('yllist').innerHTML=ylList();oneMark();if(f||(a&&a!=='to'&&a!=='one'))($('ylside').querySelector(`[data-yl="${f||a}"]:not(:disabled)`)||$('ylside').querySelector('.pbtn'))?.focus({preventScroll:true})}
+/* 曲リストの印だけを付け替える。並びや押した場所は動かさない */
+function oneMark(){document.querySelectorAll('#slist [data-yl=one]').forEach(b=>{const o=SG.rows[+b.dataset.v];if(!o)return;const p=onePl(o),t=p?'一時停止':'再生';b.className=p?'on':'';b.textContent=t;b.setAttribute('aria-label',o.title+'を'+t);b.closest('.song').classList.toggle('now',oneOn(o))})}
 /* 部品は、最初に流す時だけYouTubeから読み込む */
 function ylApi(){if(window.YT?.Player)return Promise.resolve();if(!YAPI)YAPI=new Promise((ok,ng)=>{window.onYouTubeIframeAPIReady=ok;const e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=()=>{e.remove();ng()};document.head.append(e);setTimeout(ng,12000)}).catch(()=>{YAPI=null;throw 0});return YAPI}
 const ylClear=()=>{clearInterval(YL?.iv);clearTimeout(YL?.tm)};
 function ylFail(m){if(!YL)return;ylClear();YL.st='err';YL.msg=m;ylDraw()}
-async function ylStart(){const{l}=ylPick();if(!l.length||!YOK)return;metStop();loopStop();stop();const g=YSET(),z=YL={l:g.o==='mix'?shuf(l):l,i:0,n:0,st:'load',left:0,rep:false,bad:[],done:0};drawMain();scrollTo(0,0);
+function ylStart(){const{l}=ylPick();if(!l.length||!YOK)return;ylOpen({l:YSET().o==='mix'?shuf(l):l});drawMain();scrollTo(0,0)}
+function ylOne(i){const o=SG.rows[i],v=o&&ytId(o.yt);if(!v||!YOK)return;const z=YL,x={l:[{...o,v}],key:sid(o)};
+  if(z?.one&&z.key===x.key&&/^(play|pause|block)$/.test(z.st)){ylPP();return}
+  if(z?.one&&z.st!=='err'||z?.one&&YP?.loadVideoById){Object.assign(z,x,{rep:false});if(YP?.loadVideoById)ylPlay(0);else ylDraw()}else{if(z)ylEnd();ylOpen({...x,one:true})}
+  document.querySelector('.song.now')?.scrollIntoView({block:'nearest'})}
+async function ylOpen(x){metStop();loopStop();stop();const z=YL={i:0,n:0,st:'load',left:0,rep:false,bad:[],done:0,...x};
+  document.body.classList.add('vpon');$('vp').hidden=false;$('vp').querySelector('.ylv').innerHTML='<div id="ytbox"></div>';ylDraw();
   try{await ylApi()}catch(e){if(YL===z)ylFail('YouTubeにつながりませんでした。通信の状態や、広告を止める拡張機能を確かめてください。');return}
   if(YL!==z||!$('ytbox'))return;
   YP=new YT.Player('ytbox',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{if(YL===z)ylPlay(0)},onStateChange:e=>{if(YL===z)ylState(e.data)},onError:e=>{if(YL===z)ylError(e.data)},onAutoplayBlocked:()=>{if(YL===z&&z.st!=='end'){z.st='block';ylDraw()}}}})}
@@ -1994,14 +2017,16 @@ function ylState(s){const z=YL;if(z.st==='end'||z.st==='err')return;
   else if(s===0&&(z.st==='play'||z.st==='pause')){z.done++;if(z.rep)ylGap(z.i);else ylNext()}}
 function ylError(c){const z=YL;if(z.st==='end'||z.st==='err'||z.st==='skip')return;
   if(c===153){ylFail('YouTubeが、このページからの再生を断りました。公開したページ（https://…）で開き、参照元を隠す拡張機能があれば止めてください。');return}
+  if(z.one){const o=z.l[0];ylFail(`「${esc(o.title)}」は、ページの中では流せない動画です。${ylA(o.yt,'YouTubeで開く')}`);return}
   ylClear();if(!z.bad.includes(z.l[z.i]))z.bad.push(z.l[z.i]);z.rep=false;z.st='skip';ylDraw();z.tm=setTimeout(()=>{if(YL===z)ylNext()},2500)}
-function ylEnd(){ylClear();YL=null;try{YP?.destroy()}catch(e){}YP=null}
+function ylPP(){const z=YL;if(!YP?.loadVideoById)return;if(z.st==='pause'||z.st==='block')YP.playVideo();else if(z.st==='play')YP.pauseVideo()}
+function ylEnd(){ylClear();YL=null;try{YP?.destroy()}catch(e){}YP=null;$('vp').hidden=true;$('vp').querySelector('.ylv').innerHTML='';$('ylside').innerHTML='';document.body.classList.remove('vpon');oneMark()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yl]');if(!b)return;const a=b.dataset.yl,v=b.dataset.v,z=YL;
   if(['p','o','g'].includes(a)){st.yl={...YSET(),[a]:a==='g'?+v:v};save();drawMainKeep();document.querySelector(`[data-yl="${a}"][data-v="${v}"]`)?.focus({preventScroll:true});return}
-  if(a==='go'){ylStart();return}if(!z)return;
-  if(a==='quit'){ylEnd();drawMain();scrollTo(0,0);return}if(a==='again'){ylEnd();ylStart();return}
+  if(a==='go'){ylStart();return}if(a==='one'){ylOne(+v);return}if(!z)return;
+  if(a==='quit'){const k=z.one&&document.querySelector('.song.now [data-yl=one]');ylEnd();if(z.one)k?.focus({preventScroll:true});else{drawMain();scrollTo(0,0)}return}if(a==='again'){if(z.one)ylPlay(0);else{ylEnd();ylStart()}return}
   if(!YP?.loadVideoById)return; // 準備が済むまでは、やめる以外は受け付けない
-  if(a==='pp'){if(z.st==='pause')YP.playVideo();else if(z.st==='play')YP.pauseVideo();else if(z.st==='block')YP.playVideo()}
+  if(a==='pp')ylPP()
   else if(a==='now')ylPlay(z.i);else if(a==='prev'){if(z.i)ylPlay(z.i-1)}
   else if(a==='next'){if(z.l[z.i+1])ylPlay(z.i+1);else ylOver()}
   else if(a==='to')ylPlay(+v);else if(a==='rep'){z.rep=!z.rep;ylDraw()}});
@@ -2046,9 +2071,7 @@ function drawNav(){
   $('pick').innerHTML=gs.map(g=>`<optgroup label="${g}">${of(g).map(p=>`<option value="${p.id}" ${p.id===st.p?'selected':''}>${p.n?p.n+'　':''}${p.t}${st.done[p.id]?'（済）':''}</option>`).join('')}</optgroup>`).join('');
   $('key').innerHTML=['major','minor'].map(m=>`<optgroup label="${m==='major'?'メジャー':'マイナー'}">${(m==='major'?[...MAJ.slice(0,7),'G♭',...MAJ.slice(7)]:[...MIN.slice(0,7),'E♭',...MIN.slice(7)]).map(k=>`<option value="${k+(m==='minor'?'m':'')}" ${k===st.k&&m===st.m?'selected':''}>${k}${m==='minor'?'m（マイナー）':'（メジャー）'}</option>`).join('')}</optgroup>`).join('');
 }
-function drawMain(){if(YL&&YP&&st.p==='yplay'&&document.querySelector('.ylv iframe'))return; // 動画を流している間は、描き直しで止めない
-  
-  if(LES&&SX){spDraw();return}
+function drawMain(){if(LES&&SX){spDraw();return}
   if(LES){$('main').innerHTML=lesHTML();coachDraw();if(st.p==='pro'&&isPg())live(0);tick();pmTick();return}
   const p=page(),i=PAGES.indexOf(p),a=PAGES[i-1],b=PAGES[i+1];
   $('main').innerHTML=`<div class="head"><h2>${p.t}</h2><p class="con">${tx(p.con)}</p>${HELP[p.id]?`<p class="im"><b>たとえるなら</b>${tx(HELP[p.id][0])}</p>`:''}${p.maj&&st.m==='minor'?`<p class="note">この項目はメジャーキーで説明するため、${st.k}mの平行調 ${nm(relMaj())}メジャーで表示しています。</p>`:p.min&&st.m==='major'?`<p class="note">この項目はマイナーキーで説明するため、${st.k}メジャーの平行調 ${nm(relMin())}m で表示しています。</p>`:''}</div><div class="w">${p.w()}</div>${HELP[p.id]?`<p class="see"><b>図の見どころ</b>${tx(HELP[p.id][1])}</p>`:''}${(w=>['練習','作曲'].includes(p.g)?fold('why-'+p.id,'使い方と考え方',w):w)(`<div class="why">${p.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>`)}${(p.subs||[]).map(q=>`<section class="sub"><h2>${q.t}</h2><p class="con">${tx(q.con)}</p>${q.h?`<p class="im"><b>たとえるなら</b>${tx(q.h[0])}</p>`:''}<div class="w">${q.w()}</div>${q.h?`<p class="see"><b>図の見どころ</b>${tx(q.h[1])}</p>`:''}<div class="why">${q.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div></section>`).join('')}<div class="ft">${a?`<button data-go="${a.id}">前へ：${a.t}</button>`:''}${p.n?`<button data-done aria-pressed="${!!st.done[p.id]}">${st.done[p.id]?'覚えた（済）':'覚えたら押す'}</button><button data-qzc="${CH.indexOf(p.g)}">この章のクイズ</button>`:''}${b?`<button ${p.n?'class="pbtn"':''} data-go="${b.id}">次へ：${b.t}</button>`:'<span></span>'}</div>`;
