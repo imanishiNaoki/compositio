@@ -5,22 +5,26 @@
 <title>度数で読む音楽理論</title>
 <meta name="description" content="五度圏・ギター指板・鍵盤・音が連動する、ギター弾きのための音楽理論と練習の道具">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffd84a">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="度数理論">
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Music&display=swap">
 <style>
-:root{--bg:#fff;--ink:#1a1d23;--sub:#555c68;--line:#d9dce1;--soft:#f4f5f6;--hi:#ffd84a;--maple:#f3dcb0;--maple2:#e3c48c;
+:root{--bg:#fff;--ink:#1a1d23;--sub:#555c68;--line:#d9dce1;--soft:#f4f5f6;--hi:#ffd84a;--tip:#f6f3ea;--chip:#eceef2;--chiph:#dfe3e9;--edge:#c6ccd5;--field:#7f8795;--maple:#f3dcb0;--maple2:#e3c48c;
 --r1:#d3223a;--r3:#1b66cc;--r5:#23794a;--r7:#7438b8;--rt:#b25700}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
 body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-button,select{min-height:44px;border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:4px 14px}
-button:hover{background:#fff6d2}
+/* 部品の見た目は役割で決まる。黄＝いま選んでいる・鳴っている、黒＝その画面で一番したい操作。ほかの用途に使わない */
+button,select{min-height:44px;background:#fff;border-radius:8px;padding:4px 14px}
+button{border:1px solid var(--edge)}
+button:hover{background:var(--soft);border-color:var(--field)}
+select,input:not([type=range]):not([type=file]),textarea{border:1px solid var(--field)!important;border-radius:6px!important}
+select{appearance:none;padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23555c68' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center/12px}
 :focus-visible{outline:3px solid var(--r3);outline-offset:2px}
 [aria-pressed=true]{background:var(--hi)!important}
 h1,h2,h3,p{margin:0}
@@ -37,19 +41,19 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--hi);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px max(16px,2vw)}
-header h1{font-size:20px;font-weight:900;line-height:1.2;margin-right:auto}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px max(16px,2vw)}
+header h1{font-size:20px;font-weight:900;line-height:1.2;margin-right:auto;border-left:10px solid var(--hi);padding:4px 0 4px 12px}
 header label{display:flex;align-items:center;gap:8px;font-weight:700}
-#tabs{display:flex;gap:4px;margin-right:auto}#tabs button{background:transparent;border-color:transparent;font-weight:700;padding:4px 16px}#tabs button:hover{background:#ffe88f}#tabs [aria-current=true]{background:var(--ink)!important;color:#fff}
-#met{position:relative;display:flex}#mgo{border-radius:8px 0 0 8px;font-weight:900;min-width:48px;padding:4px 10px}#mgo[aria-pressed=true]{background:var(--ink)!important;color:#fff}#mgo.hit{box-shadow:inset 0 0 0 4px var(--r3)}#mopen{border-radius:0 8px 8px 0;margin-left:-1.5px;font-weight:700;font-variant-numeric:tabular-nums;padding:4px 12px}
+#tabs{display:flex;gap:4px;margin-right:auto}#tabs button{background:transparent;border-color:transparent;font-weight:700;padding:4px 16px}#tabs button:hover{background:var(--soft)}#tabs [aria-current=true]{background:var(--hi)!important;font-weight:900}
+#met{position:relative;display:flex}#mgo{border-radius:8px 0 0 8px;font-weight:900;min-width:48px;padding:4px 10px}#mgo.hit{box-shadow:inset 0 0 0 4px var(--r3)}#mopen{border-radius:0 8px 8px 0;margin-left:-1px;font-weight:700;font-variant-numeric:tabular-nums;padding:4px 12px}
 #mopen span{font-size:14px;font-weight:500;margin-right:4px}@media(max-width:1180px){#mopen span{display:none}}
-#mpop{position:absolute;top:52px;right:0;width:min(350px,calc(100vw - 24px));background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px;z-index:8;display:grid;gap:10px}#mpop[hidden]{display:none}
+#mpop{position:absolute;top:52px;right:0;width:min(350px,calc(100vw - 24px));background:#fff;border:1px solid var(--edge);box-shadow:0 8px 28px rgba(26,29,35,.18);border-radius:12px;padding:14px;z-index:8;display:grid;gap:10px}#mpop[hidden]{display:none}
 #mpop .row{display:flex;gap:6px;align-items:center;justify-content:space-between}#mpop output{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;min-width:2.2em;text-align:center}#mpop button{padding:4px 10px}#mpop .tap{flex:1;min-height:56px;font-weight:700}#mpop label{font-size:14px;gap:6px}
 nav details{border-bottom:1px solid var(--line);padding:4px 0}nav details summary b{color:var(--ink)}
 .fold{border-top:1px solid var(--line);margin-top:18px}.fold>summary{cursor:pointer;font-weight:700;padding:12px 0}.fold .why{border-top:0;margin-top:0;padding-top:4px}
 body[data-s=p] aside,body[data-s=c] aside{display:none}
 @media(min-width:861px){body[data-s=p] .wrap,body[data-s=c] .wrap{grid-template-columns:250px minmax(0,1fr)}}
-.parts{display:flex;flex-wrap:wrap;gap:6px}.parts button{display:inline-flex;align-items:center;gap:8px;border-radius:22px;padding:4px 14px 4px 8px;border-color:#aab1bc;color:var(--sub);font-size:15px}
+.parts{display:flex;flex-wrap:wrap;gap:6px}.parts button{display:inline-flex;align-items:center;gap:8px;border-radius:22px;padding:4px 14px 4px 8px;border-color:#aab1bc;color:var(--sub);font-size:16px}
 .parts button::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 10px,#fff 7px,transparent 7.6px) #b9bfc9}
 .parts [aria-checked=true]{border-color:var(--r5);background:#e4f3ea;color:#14522f;font-weight:700}.parts [aria-checked=true]::before{background:radial-gradient(circle at 24px 10px,#fff 7px,transparent 7.6px) var(--r5)}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;margin:16px 0}.use h3{font-size:16px;font-weight:900}.use p{line-height:1.75}
@@ -61,16 +65,16 @@ nav{border-right:1px solid var(--line);padding:18px 14px 20px 0;font-size:15px;p
 nav h2{font-size:14px;font-weight:700;color:var(--sub);margin:16px 0 4px}
 nav h2:first-child{margin-top:0}
 nav a{display:flex;gap:10px;padding:5px 10px;border-radius:6px;color:inherit;text-decoration:none;line-height:1.5}
-nav a:hover{background:var(--soft)}nav a[aria-current]{background:var(--ink);color:#fff}
+nav a:hover{background:var(--soft)}nav a[aria-current]{background:var(--hi);font-weight:700}
 nav a span{flex:none;width:1.5em;font-variant-numeric:tabular-nums;opacity:.65}
-nav a.ok::after{content:"済";margin-left:auto;font-size:13px}
+nav a.ok::after{content:"済";margin-left:auto;font-size:14px}
 nav summary{padding:6px 0;font-weight:700;color:var(--sub);cursor:pointer}
 nav ol{margin:0;padding-left:2.4em;color:var(--sub);font-size:14px}
 main{padding:22px 0 40px}
 aside{padding:18px 0 40px}
 aside>div{position:sticky;top:78px}
 @media(max-width:1180px){.wrap{grid-template-columns:220px minmax(0,1fr)}aside{grid-column:2}aside>div{max-width:440px;margin:auto}}
-@media(max-width:860px){.wrap{display:block}nav{display:none}#pickwrap{display:block;width:100%;order:3}#pick{width:100%}header h1{font-size:17px}header{gap:6px 10px}main{padding-bottom:20px}#keylbl span{display:none}#keylbl select{max-width:104px;padding:4px 6px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#pickwrap{order:0;width:auto;flex:1 1 84px}#tabs{order:4;width:100%;margin:0}#tabs button{flex:1;padding:2px 4px;min-height:38px}#met{order:2}#keylbl{order:3}#mopen{padding:4px 8px}#mpop{right:-108px}}
+@media(max-width:860px){.wrap{display:block}nav{display:none}#pickwrap{display:block;width:100%;order:3}#pick{width:100%}header h1{font-size:18px}header{gap:6px 10px}main{padding-bottom:20px}#keylbl span{display:none}#keylbl select{max-width:104px;padding:4px 6px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#pickwrap{order:0;width:auto;flex:1 1 84px}#tabs{order:4;width:100%;margin:0}#tabs button{flex:1;padding:2px 4px;min-height:38px}#met{order:2}#keylbl{order:3}#mopen{padding:4px 8px}#mpop{right:-108px}}
 </style>
 <header>
 <h1>度数で読む音楽理論</h1>
@@ -87,86 +91,103 @@ aside>div{position:sticky;top:78px}
 <nav id="nav" aria-label="項目"></nav>
 <style>
 .head h2{font-size:clamp(26px,3vw,38px);font-weight:900;line-height:1.2}
-.head p.con{font-size:18px;font-weight:700;margin:10px 0 0;max-width:38em;line-height:1.7}
-.note{background:var(--soft);border-radius:8px;padding:8px 14px;margin-top:12px;font-size:15px}
+.head p.con{font-size:18px;font-weight:500;color:var(--sub);margin:10px 0 0;max-width:38em;line-height:1.7}
+.note{background:var(--soft);border-radius:8px;padding:8px 14px;margin-top:12px;font-size:16px}
 .w{margin:20px 0}
 .im{margin-top:12px;max-width:42em}.im b,.see b{display:block;font-size:14px;font-weight:900}
-.see{background:#fff6d2;border-radius:8px;padding:10px 16px;max-width:none}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 30px;border-top:2px solid var(--ink);padding-top:16px;margin-top:24px}
+.see{background:var(--tip);border-radius:8px;padding:10px 16px;max-width:none}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 36px;border-top:1px solid var(--line);padding-top:24px;margin-top:32px}
 .why h3{font-size:16px;font-weight:900}.why p{font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips button{line-height:1.35;text-align:left}
-.chips small{display:block;font-size:13px;color:var(--sub)}
+.chips small{display:block;font-size:14px;color:var(--sub)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:8px}
 .cards button{padding:8px 4px;display:block;text-align:center;line-height:1.4}
-.cards b{display:block;font-size:19px;font-weight:900;white-space:nowrap}
-.cards i{font-style:normal;display:block;font-size:15px;font-weight:700;white-space:nowrap}
-.cards small{font-size:13px;color:var(--sub);display:block}
-.cards em{font-style:normal;font-size:13px;font-weight:700;display:inline-block;border:1.5px solid var(--ink);border-radius:20px;padding:0 9px;margin-top:4px}
+.cards b{display:block;font-size:18px;font-weight:900;white-space:nowrap}
+.cards i{font-style:normal;display:block;font-size:16px;font-weight:700;white-space:nowrap}
+.cards small{font-size:14px;color:var(--sub);display:block}
+.cards em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;border:1px solid var(--field);background:#fff;border-radius:20px;padding:0 9px;margin-top:4px}
 .cards em.D{background:var(--ink);color:#fff}.cards em.SD{background:#d5d9e0}
 main select{max-width:100%}
 #pback{background:#fff}
 .load button{text-align:left;padding:10px 14px}.load b{white-space:normal}.load small{line-height:1.5}
 .sel2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:14px}.sel2 select{width:100%;display:block}
-.pan{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin:16px 0}
+.pan{border:1px solid var(--edge);border-radius:12px;padding:16px 18px;margin:16px 0}
 .pan h3{font-size:22px;font-weight:900;line-height:1.3}.pan>p{margin-top:6px}
 .ptop{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.ptop>div{flex:1 1 220px}
 #ptime{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}#ptime.over{color:var(--r5)}
-.pbtn{background:var(--ink);color:#fff;font-weight:700}.pbtn:hover{background:#3a404c}
+.pbtn{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}.pbtn:hover{background:#3a404c}
 .lp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.lp output{font-weight:900;font-size:20px;min-width:5.2em;text-align:center}
 .dgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-top:12px;max-width:640px}
-.dgs div{background:var(--soft);border-radius:10px;text-align:center;padding:8px 4px;font-weight:900;font-size:18px;line-height:1.3}.dgs .now{background:var(--hi)}
+.dgs div{border-bottom:2px solid var(--line);border-radius:0;text-align:center;padding:8px 4px;font-weight:900;font-size:18px;line-height:1.3}.dgs .now{background:var(--hi);border-color:var(--hi)}
 .dgs.lite{grid-template-columns:repeat(4,minmax(0,1fr))}
-.dgs small{display:block;font-size:13px;font-weight:500}.dgs svg{width:100%;max-width:118px}
+.dgs small{display:block;font-size:14px;font-weight:500}.dgs svg{width:100%;max-width:118px}
 .steps{list-style:none;margin:0;padding:0}.steps button{width:100%;display:flex;gap:12px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;align-items:center}
 .steps span:last-child{margin-left:auto;color:var(--sub)}
 #dock.hide #board [data-m]{visibility:hidden}
-.sform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 14px;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin:16px 0}
-.sform label{font-weight:700;font-size:15px}.sform input{display:block;width:100%;min-height:44px;border:1.5px solid var(--ink);border-radius:8px;padding:4px 12px;background:#fff;font-weight:500;font-size:16px}
+.sform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 16px;background:var(--soft);border-radius:12px;padding:18px 20px;margin:16px 0}
+.sform label{font-weight:700;font-size:16px}.sform input{display:block;width:100%;min-height:44px;padding:4px 12px;background:#fff;font-weight:500;font-size:16px}
 .sform .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:18px}.sbar b{margin-right:auto;font-size:18px}
-.sbar input{min-height:44px;border:1.5px solid var(--ink);border-radius:8px;padding:4px 12px;font-size:16px;width:220px;max-width:100%}
+.sbar input{min-height:44px;padding:4px 12px;font-size:16px;width:220px;max-width:100%}
 .song .parts{margin-top:8px}
 .song{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
-.song b{font-size:18px;line-height:1.4;overflow-wrap:anywhere}.song p{font-size:15px;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
+.song b{font-size:18px;line-height:1.4;overflow-wrap:anywhere}.song p{font-size:16px;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
 .song div:last-child{display:flex;flex-wrap:wrap;gap:6px}
-.song a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
-.store{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:22px}.store.ask{background:#fff6d2;border:2px solid var(--ink)}
+.song a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:var(--ink);text-underline-offset:4px;font-weight:700}
+.store{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:22px}.store.ask{background:var(--tip);border:1px solid var(--field)}
 #smsg{font-weight:700;min-height:1.8em;margin-top:8px}
 @media(max-width:620px){.song{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:861px){body[data-p=songs] .wrap{grid-template-columns:250px minmax(0,1fr)}}
-body[data-p=songs] #dock,body[data-p=songs] aside{display:none}
-.psel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 12px;margin-top:12px}.psel label{font-weight:700;font-size:15px}.psel select{display:block;width:100%}
-.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:14px;max-width:none}.pcs div{padding:8px 6px}.pcs em{font-style:normal;display:block;font-size:13px;font-weight:700;color:var(--rt)}
-.pmenu{background:#fff6d2;border-radius:10px;padding:10px 14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.pmenu b{margin-right:auto}#pmt{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+body[data-p=songs] #dock,body[data-p=songs] aside,body[data-p=yplay] #dock,body[data-p=yplay] aside{display:none}
+.psel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 12px;margin-top:12px}.psel label{font-weight:700;font-size:16px}.psel select{display:block;width:100%}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:14px;max-width:none}.pcs div{padding:8px 6px}.pcs em{font-style:normal;display:block;font-size:14px;font-weight:700;color:var(--rt)}
+.pmenu{background:var(--tip);border-radius:10px;padding:10px 14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.pmenu b{margin-right:auto}#pmt{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+main a{color:inherit;text-underline-offset:4px}
+/* 選ぶ：枠なしの面。選ぶと黄 */
+.chips button,.cards button,.seg2 button,.pickm button,.qch button,.tr>button,.rtl button,.bars button,#dock .seg button{background:var(--chip);border-color:transparent}
+.chips button:hover,.cards button:hover,.seg2 button:hover,.pickm button:hover,.qch button:hover,.tr>button:hover{background:var(--chiph)}
+.chips small,.cards small,.qch small{color:#4b5260}
+/* 鳴らす：丸い形と三角の印 */
+[data-pr],[data-mel],[data-qz=play],[data-fig]:not([aria-pressed]),#play{border-radius:24px;border-color:transparent;background:var(--chip);font-weight:700;padding:4px 20px 4px 16px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+[data-pr]:hover,[data-mel]:hover,[data-qz=play]:hover,[data-fig]:not([aria-pressed]):hover{background:var(--chiph)}
+[data-pr]::before,[data-mel]::before,[data-qz=play]::before,[data-fig]:not([aria-pressed])::before,#play::before{content:"";flex:none;width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[data-qz=play].pbtn{background:var(--ink)}
+button.ylb[data-go]{border-radius:24px;border-color:transparent;background:var(--chip);font-weight:700;text-decoration:none;padding:4px 20px 4px 16px;display:inline-flex;align-items:center;gap:9px}button.ylb[data-go]:hover{background:var(--chiph)}button.ylb::before{content:"";width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+/* 移動する：下線の文字 */
+[data-go]:not(.pbtn),[data-mkgo],[data-jpmk],[data-load],[data-qz=top]{border-color:transparent;background:transparent;text-decoration:underline;text-decoration-color:var(--field);text-underline-offset:5px;padding-inline:8px}
+[data-go]:not(.pbtn):hover,[data-mkgo]:hover,[data-jpmk]:hover,[data-load]:hover{background:var(--soft);border-color:transparent;text-decoration-color:currentColor}
+/* 指板の上の操作は、木の色になじませる */
+#dock button,#dock select{border-color:transparent!important;background-color:rgba(255,255,255,.72)}#dock button:hover{background:#fff}#dock button[aria-pressed=true]{background:var(--hi)}
+@media(max-width:860px){#keylbl select{max-width:118px;padding:4px 26px 4px 8px;background-position:right 8px center}#pick{padding:4px 28px 4px 10px;background-position:right 9px center;text-overflow:ellipsis}#play{order:1}#fold{order:2}#dock .opt{order:3}} /* スマホでは、たたむを必ず見える所に置く */
 /* レッスン画面（全画面） */
 body.lesson{overflow:hidden}
 body.lesson #main{position:fixed;inset:0 0 var(--dock,0px) 0;z-index:6;background:#fff;overflow-y:auto;padding:0}
 body.lesson #dock{position:fixed;left:0;right:0;bottom:0;z-index:7}
 .lh{position:sticky;top:0;z-index:1;background:#fff;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px max(16px,2vw)}
-.lh h2{font-size:clamp(18px,2vw,24px);font-weight:900;line-height:1.25;margin-right:auto}.lh h2 small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.lh h2{font-size:clamp(18px,2vw,24px);font-weight:900;line-height:1.25;margin-right:auto}.lh h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
 .lh #ptime,.lh #pmt{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
 .lb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;min-height:calc(100% - 62px)}
 .co{background:var(--hi);padding:18px max(16px,2vw)}.lv{padding:16px max(16px,2vw)}
-.co h3{font-size:15px;font-weight:700}
+.co h3{font-size:16px;font-weight:700}
 #cfocus{font-size:clamp(24px,2.9vw,40px);font-weight:900;line-height:1.35;margin:4px 0 14px;min-height:2.7em;text-wrap:balance}
 .co ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .co li{display:flex;gap:6px;align-items:stretch}
 .co li>button:first-child{flex:1;text-align:left;background:#fff;font-weight:700;line-height:1.45;border-color:transparent}
 .co li>button:first-child[aria-pressed=true]{background:var(--ink)!important;color:#fff}
-.co li>button:last-child:not(:first-child){font-size:13px;padding:4px 10px;background:transparent}
+.co li>button:last-child:not(:first-child){font-size:14px;padding:4px 10px;background:transparent}
 .co .ng{margin-top:12px;font-size:16px;line-height:1.6}.co .ng b{display:inline-block;background:var(--r1);color:#fff;border-radius:5px;padding:0 8px;margin-right:8px;font-size:14px}
 .co label{display:block;margin-top:12px;font-size:14px;font-weight:700}.co input{display:block;width:100%;min-height:44px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;padding:4px 12px;font-size:16px}
 .nn{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}.nn>div{background:var(--soft);border-radius:12px;padding:10px 14px;line-height:1.4}.nn #lnow{background:var(--ink);color:#fff}
-.nn span{font-size:13px;font-weight:700}.nn b{display:block;font-size:clamp(26px,3vw,40px);font-weight:900;line-height:1.15}.nn i{font-style:normal;font-weight:700;display:block;font-size:16px}
-#lway{font-size:17px;font-weight:700;margin-top:10px;min-height:1.75em}
-.lv .how{font-size:15px;color:var(--sub);line-height:1.65;margin-top:12px}
+.nn span{font-size:14px;font-weight:700}.nn b{display:block;font-size:clamp(26px,3vw,40px);font-weight:900;line-height:1.15}.nn i{font-style:normal;font-weight:700;display:block;font-size:16px}
+#lway{font-size:18px;font-weight:700;margin-top:10px;min-height:1.75em}
+.lv .how{font-size:16px;color:var(--sub);line-height:1.65;margin-top:12px}
 .co summary{cursor:pointer;font-size:14px;font-weight:700;padding:8px 0}
 @media(min-width:861px){.co summary{display:none}}
-@media(max-width:860px){.co li>button{min-height:40px;padding-block:2px}.co details{margin-top:4px}.nn b{font-size:24px}.nn>div{padding:8px 12px}#lway{margin-top:6px;font-size:15px}.lb{grid-template-columns:minmax(0,1fr)}.co{padding-block:12px}#cfocus{min-height:0;margin-bottom:8px;font-size:22px}.co li>button:first-child{font-size:15px}.lh{gap:6px 8px;padding-block:6px}.lh button{padding:4px 10px}}
-.tport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}.tport output{font-weight:900;font-size:22px;min-width:5.2em;text-align:center}#bkgo{min-width:6.5em;min-height:52px;font-size:19px}
-@media(max-width:860px){#bkgo{min-width:5em}.tport output{min-width:4.6em;font-size:19px}.tport{gap:6px}}
-.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 20px;margin-top:14px}.mix label{font-weight:700;font-size:15px}.mix input{height:36px}
+@media(max-width:860px){.co li>button{min-height:40px;padding-block:2px}.co details{margin-top:4px}.nn b{font-size:24px}.nn>div{padding:8px 12px}#lway{margin-top:6px;font-size:16px}.lb{grid-template-columns:minmax(0,1fr)}.co{padding-block:12px}#cfocus{min-height:0;margin-bottom:8px;font-size:22px}.co li>button:first-child{font-size:16px}.lh{gap:6px 8px;padding-block:6px}.lh button{padding:4px 10px}}
+.tport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}.tport output{font-weight:900;font-size:22px;min-width:5.2em;text-align:center}#bkgo{min-width:6.5em;min-height:52px;font-size:18px}
+@media(max-width:860px){#bkgo{min-width:5em}.tport output{min-width:4.6em;font-size:18px}.tport{gap:6px}}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 20px;margin-top:14px}.mix label{font-weight:700;font-size:16px}.mix input{height:36px}
 .dm{overflow-x:auto;margin-top:10px;padding-bottom:6px}.dm>div{display:grid;grid-template-columns:5.4em repeat(16,minmax(30px,1fr));gap:4px;min-width:640px;margin-bottom:4px;align-items:center}
 .dm span{font-size:14px;font-weight:700;position:sticky;left:0;background:#fff;z-index:1;height:100%;display:flex;align-items:center}
 .dm button{min-height:34px;padding:0;border:0;border-radius:5px;background:#e6e9ee}.dm button.b{background:#d2d7df}.dm button.v1{background:linear-gradient(0deg,var(--r3) 50%,#d6e4f7 50%)}.dm button.v2{background:var(--r3)}.dm button.ph{box-shadow:inset 0 0 0 3px var(--hi),0 0 0 1px var(--ink)}
@@ -175,17 +196,22 @@ body[data-p=route] aside{display:none}
 @media(min-width:861px){body[data-p=route] .wrap{grid-template-columns:250px minmax(0,1fr)}}
 .seg2{display:flex}.seg2 button{border-radius:0;min-width:88px;font-weight:900}.seg2 button:first-child{border-radius:8px 0 0 8px}.seg2 button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}.seg2 button[aria-pressed=true]{background:var(--hi);color:var(--ink)}.lp[hidden]{display:none}
 .mk ol{padding-left:1.5em;margin:8px 0}.mk li{margin:8px 0;line-height:1.75}.mk h3{font-size:18px;font-weight:900;margin:22px 0 4px}.mk .bad{border-left:5px solid var(--r1);padding:4px 0 4px 14px;margin:20px 0}.tb{border-collapse:collapse;width:100%;margin:8px 0}.tb th,.tb td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}.tb th{white-space:nowrap}.tb thead th{white-space:normal}@media(max-width:700px){.tb th{white-space:normal}}
-.fig{margin:18px 0 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px}.fig svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}.fig svg text{font-weight:700;fill:var(--ink)}.fig svg .q{fill:var(--sub);font-weight:500}.fig figcaption{font-size:15px;line-height:1.7;margin-top:8px}.fig .lp{margin:0 0 10px}
+.fig{margin:18px 0 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px}.fig svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}.fig svg text{font-weight:700;fill:var(--ink)}.fig svg .q{fill:var(--sub);font-weight:500}.fig figcaption{font-size:16px;line-height:1.7;margin-top:8px}.fig .lp{margin:0 0 10px}
 .stp{padding-left:1.5em}.stp li{margin:8px 0;line-height:1.75}.ans{border-top:1px solid var(--line)}.ans summary{padding:10px 4px;font-weight:900;font-size:18px;cursor:pointer}.ans p{padding:0 4px 12px 22px;line-height:1.75}
-.tech{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:14px 0 4px;max-width:860px}.tech li{margin:6px 0}.tech .tag{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:5px;padding:2px 8px;margin-right:10px;vertical-align:2px}
-.hintbox{background:#fff6d2;border-radius:12px;padding:16px 20px;margin:24px 0}.hintbox h3{margin:0 0 6px;font-size:20px}.hintbox small{display:block;font-size:14px;color:var(--sub);font-weight:700}.hintbox p{line-height:1.8}.hintbox .ex{border-top:1px solid #d9c46a;margin-top:12px;padding-top:12px}
+.tech{border:1px solid var(--edge);border-radius:12px;padding:14px 18px;margin:14px 0 4px;max-width:860px}.tech li{margin:6px 0}.tech .tag{display:inline-block;background:var(--chip);color:var(--sub);font-size:14px;font-weight:700;border-radius:5px;padding:2px 8px;margin-right:10px;vertical-align:2px}
+.hintbox{background:var(--tip);border-radius:12px;padding:16px 20px;margin:24px 0}.hintbox h3{margin:0 0 6px;font-size:20px}.hintbox small{display:block;font-size:14px;color:var(--sub);font-weight:700}.hintbox p{line-height:1.8}.hintbox .ex{border-top:1px solid #d9c46a;margin-top:12px;padding-top:12px}
 @media(min-width:1100px){.mk2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 32px;align-items:start}}
-.qst{display:flex;gap:10px;flex-wrap:wrap}.qst button{font-size:18px;padding:14px 22px}.qch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:10px}.qch button{text-align:left;padding:14px 16px}.qch b{display:block;font-size:17px}.qch small{color:var(--sub);font-size:14px}
-.qhd{display:flex;gap:20px;align-items:center;font-weight:900;font-size:17px}.qhd button{margin-left:auto}.qbar{height:8px;background:var(--soft);border-radius:4px;margin:10px 0 24px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--hi)}.qq{font-size:clamp(22px,2.4vw,32px);font-weight:900;line-height:1.5;margin-bottom:18px;max-width:900px}
+.qst{display:flex;gap:10px;flex-wrap:wrap}.qst button{font-size:18px;padding:14px 22px}.qch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:10px}.qch button{text-align:left;padding:14px 16px}.qch b{display:block;font-size:18px}.qch small{color:var(--sub);font-size:14px}
+.qhd{display:flex;gap:20px;align-items:center;font-weight:900;font-size:18px}.qhd button{margin-left:auto}.qbar{height:8px;background:var(--soft);border-radius:4px;margin:10px 0 24px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--hi)}.qq{font-size:clamp(22px,2.4vw,32px);font-weight:900;line-height:1.5;margin-bottom:18px;max-width:900px}
 .qop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;max-width:900px}.qop button{display:flex;align-items:center;gap:14px;text-align:left;font-size:20px;font-weight:700;padding:16px 18px;min-height:64px}.qop small{color:var(--sub)}.qop em{margin-left:auto;font-style:normal;font-size:14px}.qop button:disabled{opacity:1;color:var(--ink)}.qop .ok{border:3px solid var(--r5);background:#e3f3e8}.qop .ng{border:3px solid var(--r1);background:#fdeaec}
-.qex{margin-top:20px;border-left:5px solid var(--ink);padding:4px 0 4px 18px;max-width:900px;font-size:17px}.qex p{line-height:1.75;margin:6px 0 12px}.qres{font-size:72px;font-weight:900;line-height:1.1}.qres small{font-size:24px}.qms{border-top:1px solid var(--line);padding:12px 0}.qms p{line-height:1.7}
+.qex{margin-top:20px;border-left:5px solid var(--ink);padding:4px 0 4px 18px;max-width:900px;font-size:18px}.qex p{line-height:1.75;margin:6px 0 12px}.qres{font-size:72px;font-weight:900;line-height:1.1}.qres small{font-size:24px}.qms{border-top:1px solid var(--line);padding:12px 0}.qms p{line-height:1.7}
 body[data-p=quiz] #dock,body[data-p=quiz] aside{display:none}@media(min-width:861px){body[data-p=quiz] .wrap{grid-template-columns:250px minmax(0,1fr)}}
-.sub{border-top:3px solid var(--ink);margin-top:44px;padding-top:22px}.sub>h2{font-size:clamp(24px,2.4vw,32px);font-weight:900;line-height:1.3}
+.sub{border-top:1px solid var(--edge);margin-top:56px;padding-top:32px}.sub>h2{font-size:clamp(24px,2.4vw,32px);font-weight:900;line-height:1.3}
+.yl{display:grid;gap:18px 32px}@media(min-width:1000px){.yl{grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);align-items:start}}
+.ylv{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;min-height:200px}@media(max-width:400px){.ylv{aspect-ratio:auto;height:200px}}.ylv iframe{display:block;width:100%;height:100%;border:0}
+.yls{font-size:16px;font-weight:700;color:var(--sub)}.ylt{font-size:clamp(24px,2.6vw,34px);font-weight:900;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.ylc{font-size:96px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.yln{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-weight:700;overflow-wrap:anywhere}.yltab{margin-top:16px;font-weight:700}
+.yll{margin:24px 0 0;padding:0 0 0 2em;max-width:900px}.yll li{border-bottom:1px solid var(--line);padding:8px 4px;overflow-wrap:anywhere}.yll b{margin-right:12px}.yll span{color:var(--sub);margin-right:12px}.yll small{font-size:14px;color:var(--sub)}.yll li.now{background:var(--hi)}.yll li.now span,.yll li.now small{color:var(--ink)}.yll button{border:0;background:transparent;width:100%;text-align:left}.yll li:has(button){padding:0}
+button:disabled{opacity:.45;cursor:default}
 .rtg{display:grid;gap:14px 30px}.rtg>*{min-width:0}
 @media(min-width:1100px){.rtg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;grid-template-rows:auto auto 1fr}#rtm{grid-column:1;grid-row:1/4}#rth,#rti,.rts{grid-column:2}}
 .rtk{font-size:14px;color:var(--sub);line-height:1.6;margin-top:6px}
@@ -193,11 +219,11 @@ body[data-p=quiz] #dock,body[data-p=quiz] aside{display:none}@media(min-width:86
 .rt g.main .bx{stroke-width:4}.rt g.can .bx{fill:var(--hi)}.rt g.cur .bx{fill:var(--ink)}.rt .cur text{fill:#fff}.rt g[data-rs]:hover .bx{stroke:var(--r3);stroke-width:4}
 .rt .sm{font-size:12px;font-weight:700;fill:var(--sub)}.rt .cur .sm{fill:#fff}
 .rtl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:66px;align-items:stretch}
-.rtl button{line-height:1.25;padding:6px 10px;text-align:center;font-weight:900;font-size:18px;border-color:var(--line);background:var(--soft)}.rtl button small{display:block;font-size:13px;font-weight:500}
+.rtl button{line-height:1.25;padding:6px 10px;text-align:center;font-weight:900;font-size:18px;border-color:var(--line);background:var(--soft)}.rtl button small{display:block;font-size:14px;font-weight:500}
 .rtl button[aria-pressed=true]{border-color:var(--ink)}.rtl .now{background:var(--ink)!important;color:#fff}.rtl .bar{align-self:center;width:2px;height:40px;background:var(--ink)}
-.rtx{background:#fff6d2;border-radius:10px;padding:10px 16px;margin-top:12px}
+.rtx{background:var(--tip);border-radius:10px;padding:10px 16px;margin-top:12px}
 .spa{background:var(--hi);border-radius:14px;padding:22px clamp(18px,3vw,34px);margin:18px 0}
-.spa h3{font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.25}.spa p{margin-top:8px;max-width:40em}.spa ol{margin:12px 0 0;padding-left:1.4em;font-size:15px;line-height:1.75}
+.spa h3{font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.25}.spa p{margin-top:8px;max-width:40em}.spa ol{margin:12px 0 0;padding-left:1.4em;font-size:16px;line-height:1.75}
 .spa .go{background:var(--ink);color:#fff;font-weight:900;font-size:24px;min-height:64px;padding:8px 36px;margin-top:18px;border:0}.spa .go:hover{background:#3a404c}
 .free>summary{cursor:pointer;font-weight:700;padding:12px 0;border-top:1px solid var(--line)}
 body.sparta #dock .opt,body.sparta #play,body.sparta #fold,body.sparta #leg{display:none}
@@ -210,12 +236,12 @@ body.sparta #dock .opt,body.sparta #play,body.sparta #fold,body.sparta #leg{disp
 .spr{width:100%;max-width:680px;text-align:left}.spr li{padding:6px 0;border-bottom:1px solid var(--line)}.spr{list-style:none;padding:0;margin:0}.spr b{display:inline-block;min-width:4.2em}
 .cards.wide{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}
 .tr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
-.tr>button{line-height:1.3;padding:5px}.tr>button b{display:block;font-size:17px;white-space:nowrap}.tr small{font-size:13px}
+.tr>button{line-height:1.3;padding:5px}.tr>button b{display:block;font-size:18px;white-space:nowrap}.tr small{font-size:14px}
 .tr .chips{margin:0}.tr .chips button{line-height:1.25;text-align:center;border-color:var(--rt);color:var(--rt);font-weight:700}.tr .chips small{color:inherit}
 .tr .chips .av{border:1.5px dashed #7b828d;color:#5f6672;text-decoration:line-through}.tr .chips .av small{display:inline-block;width:100%}.tr .chips .ca{border-style:dashed}
 .strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin:4px 0 14px}
-.strip div{height:52px;background:var(--soft);border-radius:5px;text-align:center;font-size:15px;font-weight:700;line-height:1.25;padding-top:7px;overflow:hidden}
-.strip small{display:block;font-size:13px;font-weight:500}
+.strip div{height:52px;background:var(--soft);border-radius:5px;text-align:center;font-size:16px;font-weight:700;line-height:1.25;padding-top:7px;overflow:hidden}
+.strip small{display:block;font-size:14px;font-weight:500}
 .strip .on{color:#fff}.strip .chg{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px #fff}
 .sl{font-weight:700}
 .R1{background:var(--r1)!important}.R3{background:var(--r3)!important}.R5{background:var(--r5)!important}.R7{background:var(--r7)!important}.RT{background:var(--rt)!important}
@@ -228,22 +254,22 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 .staff{width:100%;max-width:620px;display:block}
 .pg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
 .pg>div{flex:1 1 300px}.pg h3{font-size:16px;font-weight:700}
-.pg p{font-size:15px;color:var(--sub);line-height:1.6}
-.seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.seq span{background:var(--soft);border-radius:6px;padding:3px 10px;font-weight:700;line-height:1.35;text-align:center}
-.seq small{display:block;font-size:13px;font-weight:500}.seq .now{background:var(--hi)}
-.ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.ft :last-child{margin-left:auto}
+.pg p{font-size:16px;color:var(--sub);line-height:1.6}
+.seq{display:flex;flex-wrap:wrap;gap:6px 10px;margin-left:-8px;margin-top:4px}
+.seq span{border-radius:6px;padding:3px 8px;font-weight:700;line-height:1.35;text-align:center}
+.seq small{display:block;font-size:14px;font-weight:500}.seq .now{background:var(--hi)}
+.ft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}.ft :last-child{margin-left:auto}
 #cof{width:100%;display:block}#cof g[data-k]{cursor:pointer}
-#cof g[data-k]:hover path{fill:#fff6d2}
+#cof g[data-k]:hover path{fill:var(--tip)}
 #cofcap{font-size:14px;color:var(--sub);line-height:1.6;margin-top:6px}
 </style>
 <main id="main" tabindex="-1"></main>
 <aside><div><svg id="cof" viewBox="-200 -200 400 400" role="group" aria-label="五度圏"></svg><p id="cofcap"></p></div></aside>
 </div>
 <style>
-#dock{position:sticky;bottom:0;z-index:4;background:var(--maple);border-top:3px solid var(--ink);padding:8px max(16px,2vw) 8px}
+#dock{position:sticky;bottom:0;z-index:4;background:var(--maple);border-top:1px solid var(--maple2);padding:8px max(16px,2vw) 8px}
 .ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;max-width:1500px;margin:auto}
-.ctl button,.ctl select{min-height:40px;font-size:15px;padding:2px 12px}
+.ctl button,.ctl select{min-height:40px;font-size:16px;padding:2px 12px}
 #what{font-size:18px;font-weight:900;margin-right:auto;line-height:1.3}
 #what small{font-size:14px;font-weight:500;margin-left:8px}
 .seg{display:flex}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1.5px}
@@ -251,7 +277,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 #board svg{display:block;width:100%}
 #board .fb{min-width:1120px}#board .kb{min-width:640px;max-width:1000px;margin:auto}
 #board [data-m]{cursor:pointer}
-#leg{display:flex;flex-wrap:wrap;gap:2px 16px;max-width:1500px;margin:4px auto 0;font-size:13px;line-height:1.5}
+#leg{display:flex;flex-wrap:wrap;gap:2px 16px;max-width:1500px;margin:4px auto 0;font-size:14px;line-height:1.5}
 #leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 #dock.min #board,#dock.min #leg,#dock.min .opt{display:none}
 @media(max-width:860px){.ctl{gap:6px}.ctl button,.ctl select{font-size:14px;padding:2px 8px}#what{flex:1 1 100%;font-size:16px}#pos{max-width:9.5em;font-size:16px!important}.ctl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.ctl>*{flex:none;white-space:nowrap}#what{flex:none;margin-right:4px}#leg{display:none!important}}
@@ -499,7 +525,7 @@ const PAGES=[
  <p class="big" style="font-size:24px;margin:14px 0">${SC[ds][2]}</p>${strip('メジャースケール',SC.major[1],base())}${ds==='major'?'':strip(SC[ds][0],SC[ds][1],base(),SC.major[1])}<p>黒枠が、メジャーから動いた音。聞こえ方：${SC[ds][3]}。</p>`,
  why:[['なぜメジャー起点か','ルートを固定して比べると、動いた音がそのままスケールの個性になる。「開始音を変えただけ」と考えると、この個性が見えない。'],['弾き分け','同じルートのメジャーと交互に鳴らし、動いた音で少し長く止まる。その1音が響きの色を決めている。']]},
 {g:'道具',id:'dict',t:'コード辞典',con:'コード名は、ルートから見た度数の組み合わせを短く書いたもの。',i:()=>`dict|${dq}`,
- w:()=>`<div class="cards">${S('M m m(♭5) aug sus4 sus2 6 m6 add9 madd9 M7 7 m7 m7(♭5) mM7 dim7 7sus4').map(k=>[k,Q[k]]).map(([k,v])=>`<button data-a="dict|${k}"><b style="font-size:17px">${chordName(tonic(),k)}</b><small>${v[1]}</small></button>`).join('')}</div><p class="sl" style="margin:18px 0 8px">テンション付き</p><div class="cards wide">${TQ.map(k=>`<button data-a="dict|${k}"><b style="font-size:17px">${chordName(tonic(),k)}</b><small>${degsOf(k).join(' ')}</small></button>`).join('')}</div>`,
+ w:()=>`<div class="cards">${S('M m m(♭5) aug sus4 sus2 6 m6 add9 madd9 M7 7 m7 m7(♭5) mM7 dim7 7sus4').map(k=>[k,Q[k]]).map(([k,v])=>`<button data-a="dict|${k}"><b style="font-size:18px">${chordName(tonic(),k)}</b><small>${v[1]}</small></button>`).join('')}</div><p class="sl" style="margin:18px 0 8px">テンション付き</p><div class="cards wide">${TQ.map(k=>`<button data-a="dict|${k}"><b style="font-size:18px">${chordName(tonic(),k)}</b><small>${degsOf(k).join(' ')}</small></button>`).join('')}</div>`,
  why:[['書き方の違い','C9 と C7(9)、CM9 と CM7(9) は同じ意味。ここでは中身が見える後者で統一している。'],['引き方','ルートは上のキー欄で変える。指板のCAGEDを選ぶと、同じコードを5か所の形で見られる。']]},
 {g:'道具',id:'caged',t:'CAGEDと3ノート',con:'CAGEDは「コードトーンの住所」、3ノートは「スケールを走る道」。役割を分けて使う。',i:()=>'chord|1|M',maj:1,
  w:()=>`<p class="sl">1. {K}のコードを5つの形で見る</p>`.replace('{K}',nm(base()))+`<div class="chips">${[...'CAGED'].map(c=>`<button data-a="chord|1|M" data-pos="c${c}">${c}型</button>`).join('')}</div><p class="sl">2. 同じ場所にスケールを重ねる</p><div class="chips">${[...'CAGED'].map(c=>`<button data-a="scale|major" data-pos="c${c}">${c}型</button>`).join('')}</div><p class="sl">3. 3ノートで縦に走る（2弦だけ2音、1弦は6弦と同じ形）</p><div class="chips">${S(SC.major[1]).map((d,i)=>`<button data-a="scale|major" data-pos="n${i+1}">${d}度から</button>`).join('')}</div>`,
@@ -536,7 +562,7 @@ const PAGES=[
  w:()=>strip(chordName(base(),'M7'),'1 3 5 7',base())+strip(chordName(base(),'7'),'1 3 5 ♭7',base(),'1 3 5 7')+chips([['{K}M7','chord|1|M7','ルートのすぐ下で溶ける'],['{K}7','chord|1|7','落ち着かず、動きたがる']])+prog('セブンスの行き先','5:7 1:M','{c5:7}の3度と♭7度が、{c1:M}の1度と3度へ半音で動く。'),
  why:[['理由','7（ドミナント）の中では、3度と♭7度がトライトーンの距離でぶつかる。この緊張が次へ進む力になる。M7にはそれがない。'],['読み間違いに注意','数字だけの「7」は♭7のこと。M7の M は3度ではなく、7度が長7度という意味。'],['聴感','M7は透明で切なく、7はブルージーで前へ押す。'],['曲作り','漂わせたいならM7、進ませたいなら7。']]},
 {n:17,t:'コード名の読み方',con:'「ルート＋3度の種類＋7度の種類＋（変化や追加）」の順に読む。',i:()=>'chord|1|m7(♭5)',
- w:()=>`<p class="big" style="font-size:30px;margin-bottom:8px">${nm(base())} ＋ m ＋ 7 ＋ (♭5)</p><p>ルートが${nm(base())}、3度は♭3、7度は♭7、最後に5度を半音下げる。書いていない音は「3度は長3度、5度は完全5度」とみなす。</p><div class="cards" style="margin-top:14px">${S('M m 7 M7 m7 mM7 6 sus4 add9 aug m7(♭5)').map(q=>`<button data-a="chord|1|${q}"><b style="font-size:17px">${chordName(base(),q)}</b><small>${Q[q][1]}</small></button>`).join('')}</div>`,
+ w:()=>`<p class="big" style="font-size:30px;margin-bottom:8px">${nm(base())} ＋ m ＋ 7 ＋ (♭5)</p><p>ルートが${nm(base())}、3度は♭3、7度は♭7、最後に5度を半音下げる。書いていない音は「3度は長3度、5度は完全5度」とみなす。</p><div class="cards" style="margin-top:14px">${S('M m 7 M7 m7 mM7 6 sus4 add9 aug m7(♭5)').map(q=>`<button data-a="chord|1|${q}"><b style="font-size:18px">${chordName(base(),q)}</b><small>${Q[q][1]}</small></button>`).join('')}</div>`,
  why:[['迷いやすい所','m は3度、M は7度に付く。mM7 は「♭3と7」。'],['sus4','3度を4度に差し替える。3度がないので明暗が決まらない。'],['add9と9','add9 は三和音に9度を足すだけ。9 と書けば♭7も含む。'],['ギターでは','名前を度数に直してから指板を見ると、押さえ方を丸暗記しなくても自分で形を作れる。']]},
 {n:18,t:'転回形',con:'コードの一番低い音をルート以外にした形。構成音は同じで、重心だけが変わる。',i:()=>'chord|1|M|1',v:'K',maj:1,
  w:()=>chips([['基本形 {n1}','chord|1|M|0','1が一番下'],['第1転回形 {n1}/{n3}','chord|1|M|1','3が一番下'],['第2転回形 {n1}/{n5}','chord|1|M|2','5が一番下']])+chips([['{n5}7 基本形','chord|5|7|0'],['{n5}7 第3転回形','chord|5|7|3','♭7が一番下']])+`<div class="pg"><div><h3>ベースを階段にする</h3><div class="seq" id="invseq"><span>${nm(base())}<small>ⅠM</small></span><span>${nm(up(base(),'5'))}/${nm(up(base(),'7'))}<small>ⅤM 第1転回</small></span><span>${nm(up(base(),'6'))}m<small>Ⅵm</small></span></div><p>ベースが ${nm(base())}→${nm(up(base(),'7'))}→${nm(up(base(),'6'))} となめらかに下りる。</p></div><button data-pr="1:M 5:M:1:-12 6:m:0">鳴らす</button></div>`,
@@ -803,7 +829,7 @@ PAGES.unshift({g:'練習',id:'today',t:'今日の練習',con:'基本は30分。�
  <p class="lp" style="margin-top:8px"><span><b>今日の場所：</b>${gname(todays())}</span>${st.pl<2?'<button data-pr2="move">1つずらす</button>':''}</p>
  ${PR.fin?`<div class="pan"><h3>おつかれさまでした</h3><p>${ld().t}の${ld().m}分を終えました。これまでの練習は通算 <b>${st.cnt}回</b>。${st.pl<2?'次は場所が1つ上へずれます。':''}</p><div class="lp"><button class="pbtn" data-pr2="again">もう一度最初から</button><button data-go="progs">コード進行例集で遊ぶ</button></div></div>`
  :`<div class="pan"><div class="ptop"><div><h3>${PR.i+1}. ${n}</h3></div><span id="ptime"></span><button class="pbtn" data-pr2="go">${PR.on?'一時停止':PR.live?'再開':'始める'}</button>${PR.live?`<button data-pr2="next">${PR.i===a.length-1?'終える':'次へ'}</button>`:''}</div><p>${tx(h())}</p><p id="pmsg" aria-live="polite" style="font-weight:700"></p>${stepView()}</div>`}
- <ol class="steps">${a.map(([x,m],i)=>`<li><button data-step="${i}" ${i===PR.i&&!PR.fin?'aria-current="step" style="background:#fff6d2"':''}><b>${i+1}. ${STEP[x][0]}</b><span>${m}分</span></button></li>`).join('')}</ol>`},
+ <ol class="steps">${a.map(([x,m],i)=>`<li><button data-step="${i}" ${i===PR.i&&!PR.fin?'aria-current="step" style="background:var(--tip)"':''}><b>${i+1}. ${STEP[x][0]}</b><span>${m}分</span></button></li>`).join('')}</ol>`},
  why:[['どちらで覚えるか','迷ったら CAGED から。5か所と少なく、枠の中に必ず Ⅰ のコードの形があるので、コードとスケールを一緒に覚えられる。速く弾きたくなったら3ノートへ。どの弦も同じ運びになり、7か所で指板が埋まる。'],['場所が動く理由','1か所だけだと、キーや場所が変わった途端に弾けなくなる。毎回1つずつずらせば、前回の場所が必ず残るので、復習しながら広げられる。CAGEDなら5回で一巡する。'],['負荷の選び方','迷ったら「標準」の30分。時間がない日は「軽め」で終えてよい。週の目安は、標準を4日、軽めを2日、しっかりを1日。しっかりの翌日は軽めにすると、指が休まる。'],['段階の進め方','日数では進めない。コード替えを3周続けて止まらず弾けたら次へ。負荷を上げるより、同じ段階を落ち着いて弾けることを優先する。'],['速さの決め方','止まらず弾ける速さが、今日の正しい速さ。3回続けて余裕があれば5だけ上げ、崩れたら10下げる。'],['痛みが出たら','指先が少しひりつくのは弦に慣れる途中だが、手首や関節の痛み、しびれは休む合図。続くようなら医療機関に相談する。構え方は、動画や先生で一度見てもらうと早い。']]});
 /* ========== 曲リスト（保存先：CSVファイル優先、無ければブラウザ） ========== */
 const SK='degree-theory-songs',SF=[['title','曲名'],['work','タイトル'],['artist','アーティスト'],['yt','YouTubeリンク'],['tab','TAB譜リンク'],['gl','リード'],['gb','バッキング'],['bs','ベース']];
@@ -898,12 +924,12 @@ function listHTML(){const n=sq.trim().toLowerCase(),c=(a,b)=>a.localeCompare(b,'
 function storeHTML(){const b=(a,t)=>`<button data-so="${a}">${t}</button>`;
   if(CF)return`<div class="store ask" id="store"><b>どちらの内容を残しますか</b><p>CSVは${CF.rows.length}曲、今のリストは${SG.rows.length}曲です。</p><div class="lp">${b('cfmerge','両方を合わせる')}${b('cfcsv','CSVの内容にする')}${b('cfmine','今のリストを残す')}</div></div>`;
   return`<div class="store" id="store"><b>保存先：${FH?`CSVファイル「${esc(FH.name)}」${SG.dirty?'（未保存の変更あり）':''}`:'このブラウザ'}</b>${undo?` ${b('undo','消した曲を戻す')}`:''}
-  <p style="font-size:15px">${FH?'変更は自動でCSVに書き込まれます。ブラウザにも控えを残します。':FW?`前回は「${esc(FW.name)}」につないでいました。ブラウザの決まりで、開くたびに許可が要ります。`:canFS?'CSVにつなぐと、以後の変更がファイルへ自動で書き込まれます。つながなければブラウザに保存されます。':framed?'この画面ではブラウザに保存します。CSVへ直接書き込むには、HTMLファイルをパソコンに置き、ChromeかEdgeで開いてください。':'このブラウザはCSVへの直接書き込みに対応していません（Chrome・Edgeなら可能）。読み込みと書き出しは使えます。'}</p>
+  <p style="font-size:16px">${FH?'変更は自動でCSVに書き込まれます。ブラウザにも控えを残します。':FW?`前回は「${esc(FW.name)}」につないでいました。ブラウザの決まりで、開くたびに許可が要ります。`:canFS?'CSVにつなぐと、以後の変更がファイルへ自動で書き込まれます。つながなければブラウザに保存されます。':framed?'この画面ではブラウザに保存します。CSVへ直接書き込むには、HTMLファイルをパソコンに置き、ChromeかEdgeで開いてください。':'このブラウザはCSVへの直接書き込みに対応していません（Chrome・Edgeなら可能）。読み込みと書き出しは使えます。'}</p>
   <div class="lp">${FH?b('now','今すぐCSVに保存')+b('off','つながりを外す'):(FW?b('re','前回のCSVにつなぎ直す'):'')+(canFS?b('open','CSVを選んでつなぐ')+b('new','新しいCSVを作る'):'')}<button data-so-file>CSVを読み込む</button><input type="file" id="sfile" accept=".csv,text/csv" hidden>${framed?'':b('dl','CSVを書き出す')}${b('copy','CSVをコピー')}</div></div>`}
 PAGES.splice(1,0,{g:'練習',id:'songs',t:'曲リスト',con:'弾ける曲も、これから弾きたい曲も1か所に。弾けるようになったパートをオンにする。',i:()=>'scale|major',maj:1,
  w:()=>`<details class="fold" data-fold="sadd" ${FOLDS.has('sadd')||!SG.rows.length||ed!=null?'open':''}><summary>${ed!=null?'曲を編集する':'曲を加える'}</summary><form class="sform" id="sform" novalidate style="margin-top:0">${[['title','曲名（必須）',''],['artist','アーティスト',''],['work','タイトル（作品名・任意）','アニメやゲームの名前など'],['yt','YouTubeリンク','https://'],['tab','TAB譜リンク','https://']].map(([k,l,h])=>`<label for="sf-${k}">${l}<input id="sf-${k}" ${k==='yt'||k==='tab'?'type="url" inputmode="url"':'type="text"'} value="${esc(draft[k])}" placeholder="${h}" autocomplete="off"></label>`).join('')}<div class="act"><span class="sl">弾けるパート</span>${swBtns(draft,'data-sfp')}<button class="pbtn" type="submit">${ed!=null?'直して保存':'リストに加える'}</button>${ed!=null?'<button type="button" data-so="cancel">やめる</button>':''}</div></form></details>
  <p id="smsg" role="status">${esc(smsg)}</p>
- <div class="sbar"><b id="scount">${scnt()}</b><select id="sfil" aria-label="絞り込み">${[['all','すべて'],['gl','リードが弾ける'],['gb','バッキングが弾ける'],['bs','ベースが弾ける'],['no','まだの曲']].map(([v,t])=>`<option value="${v}" ${v===sf?'selected':''}>${t}</option>`).join('')}</select><input id="ssearch" type="search" placeholder="曲を探す" aria-label="曲を探す" value="${esc(sq)}"><select id="sort" aria-label="並び順">${[['new','新しい順'],['old','古い順'],['title','曲名順'],['artist','アーティスト順']].map(([v,t])=>`<option value="${v}" ${v===so?'selected':''}>${t}</option>`).join('')}</select></div>
+ ${ylPick().l.length?`<div class="lp"><button class="ylb" data-go="yplay">弾ける曲を流す</button></div>`:''}<div class="sbar"><b id="scount">${scnt()}</b><select id="sfil" aria-label="絞り込み">${[['all','すべて'],['gl','リードが弾ける'],['gb','バッキングが弾ける'],['bs','ベースが弾ける'],['no','まだの曲']].map(([v,t])=>`<option value="${v}" ${v===sf?'selected':''}>${t}</option>`).join('')}</select><input id="ssearch" type="search" placeholder="曲を探す" aria-label="曲を探す" value="${esc(sq)}"><select id="sort" aria-label="並び順">${[['new','新しい順'],['old','古い順'],['title','曲名順'],['artist','アーティスト順']].map(([v,t])=>`<option value="${v}" ${v===so?'selected':''}>${t}</option>`).join('')}</select></div>
  <div id="slist" style="margin-top:10px">${listHTML()}</div>${storeHTML()}${fold('move','データの引っ越し（曲・練習記録・作った進行）',moveHTML())}`,
  why:[['CSVとブラウザの違い','CSVはパソコンの中の普通のファイルで、Excelでも開け、控えも取りやすい。ブラウザ保存は手間がないが、閲覧データを消すとリストも消える。'],['ブラウザ保存を使うなら','別のパソコンやスマホとは共有されない。月に一度ほど、CSVに書き出すかコピーして控えを残すと安心。'],['Excelで編集するとき','「リード」「バッキング」「ベース」の列は、弾けるなら ○、まだなら空欄。列の見出しは変えずに編集する。この画面に戻ると、変更が自動で読み込まれる。見出しにない列を足しても、消さずに残す。']]});
 /* 別の端末や別のアドレスへ、保存した内容をまるごと移す */
@@ -1032,7 +1058,7 @@ PAGES.splice(1,0,{g:'練習',id:'pro',t:'上級（スパルタ）',con:'迷う�
  get maj(){return isPg()&&PP[P.pg][1]==='major'},get min(){return isPg()&&PP[P.pg][1]==='minor'},
  w:()=>`${spPanel()}<details class="free" id="free" ${PF||PM?'open':''}><summary>自分で題目を選んで弾く（自由稽古）</summary>${proFree()}</details>`,
  free:()=>{fixP();const D=PD[P.deck],tabs=`<div class="cards wide load">${Object.entries(PD).map(([k,v])=>`<button data-pd="${k}" aria-pressed="${k===P.deck}"><b>${v[0]}</b><small>${k==='me'?MENU.length+'種のメニュー':`合格 <span id="pdk-${k}">${got(k)}/${total[k]()}</span>`}</small></button>`).join('')}</div><div class="chips"><button data-pro="draw">おまかせで1枚引く</button></div>`;
-  if(P.deck==='me')return tabs+`<p>${D[1]}</p>`+MENU.map((m,i)=>`<div class="pg"><div><h3>${m[0]}（${m[2].reduce((a,x)=>a+x[3],0)}分）</h3><p>${m[1]}</p><ol style="margin:6px 0 0;padding-left:1.6em;font-size:15px">${m[2].map(c=>`<li>${cname(c)}　${c[3]}分</li>`).join('')}</ol></div><button class="pbtn" data-pm="${i}">始める</button></div>`).join('');
+  if(P.deck==='me')return tabs+`<p>${D[1]}</p>`+MENU.map((m,i)=>`<div class="pg"><div><h3>${m[0]}（${m[2].reduce((a,x)=>a+x[3],0)}分）</h3><p>${m[1]}</p><ol style="margin:6px 0 0;padding-left:1.6em;font-size:16px">${m[2].map(c=>`<li>${cname(c)}　${c[3]}分</li>`).join('')}</ol></div><button class="pbtn" data-pm="${i}">始める</button></div>`).join('');
   const bar=PM?`<div class="pmenu"><b>${MENU[PM.m][0]}　${PM.i+1}/${MENU[PM.m][2].length}</b><span id="pmt"></span><button data-pro="mend">やめる</button></div>`:'';
   const sel=isSc()?psel('sc','スケール',P.sc,(P.deck==='n3'?sevens():Object.keys(SC)).map(k=>[k,SC[k][0]]))+foSel():psel('pg','進行',P.pg,PP.map((x,i)=>[i,x[0]]))+(P.deck==='ps'?'':psel(P.deck,'使ってよい音',P[P.deck],PL[P.deck].map(([t,k])=>[k,t])))+psel('sys','場所の分け方',P.sys,[['c','CAGED（5か所）'],['b','バークリー式（7か所）'],['n','3ノートパー（7か所）'],['all','指板全体']]);
   return tabs+bar+`<div class="pan"><h3 id="ptt">${ctitle()}</h3><p>${D[2]}</p><div class="lp"><button class="pbtn" data-les="on">${PM?'レッスンに戻る':'レッスンを始める'}</button><span style="font-size:14px;color:var(--sub)">全画面になり、気をつけることを出し続ける</span></div>${isSc()?`<p><b>覚え方：</b>${SC[P.sc][2]}</p>${P.deck==='bk'&&S(SC[P.sc][1]).length!==7?'<p style="font-size:14px;color:var(--sub)">7音でないスケールは3音ずつに割れないため、5か所の枠で表示する。</p>':''}`:`<p><b>要点：</b>${PP[P.pg][3]}</p>${P.deck!=='ps'&&/[69]/.test(P[P.deck])?'<p style="font-size:14px;color:var(--sub)">6度や9度が濁るコードでは、自動で5度に置き換えている。</p>':''}`}
@@ -1223,7 +1249,7 @@ PAGES.splice(2,0,{g:'練習',id:'back',t:'バッキングとドラム',con:'進�
  <div class="psel">${bsel('gs','ギターの弾き方','',opt(Object.entries(GS).map(([k,v])=>[k,v[0]]),B.gs))}${bsel('tone','ギターの音','',opt([['c','クリーン'],['d','歪み（パワーコード）']],B.tone))}${bsel('bs','ベースの動き','',opt(Object.entries(BS),B.bs))}${bsel('len','コードの長さ','',opt([[32,'2小節'],[16,'1小節'],[8,'半小節']],B.len))}${bsel('sw','はね','',opt([[.5,'なし'],[.58,'少し'],[.66,'シャッフル']],B.sw))}</div>
  <div class="lp"><button data-bk="fill" aria-pressed="${B.fill}">4小節ごとにフィル</button><button data-bk="alt" aria-pressed="${B.alt}">2周ごとに弾き方を変える</button></div>`)}
  ${fold('bk2','ドラムマシン（型を選ぶ・自分で打ち込む）',`
- <p style="font-size:15px;color:var(--sub)">マスを押すたびに 強 → 弱 → なし と変わる。鳴らしながら直せる。</p>
+ <p style="font-size:16px;color:var(--sub)">マスを押すたびに 強 → 弱 → なし と変わる。鳴らしながら直せる。</p>
  <div class="lp">${`<label class="sl">型 <select id="bk-dr">${B.dr===''?'<option value="" selected>編集中</option>':''}<optgroup label="用意した型">${opt(Object.entries(DP).map(([k,v])=>[k,v[0]]),B.dr)}</optgroup>${B.mine.length?`<optgroup label="自分の型">${opt(B.mine.map((m,i)=>['m'+i,m.n]),B.dr)}</optgroup>`:''}</select></label>`}<button data-bk="keep">この型を保存</button>${B.dr[0]==='m'&&B.mine[B.dr.slice(1)]?'<button data-bk="drop">この型を消す</button>':''}<button data-bk="clear">全部消す</button></div>
  <div class="dm" id="dm">${gridHTML()}</div>`)}`,
  why:[['まず鳴らす順番','進行を選ぶ → 雰囲気を選ぶ → 再生。音作りより先に、1周だけ聴いて鼻歌を歌う。弾くのはその後の方が、フレーズが歌になる。'],['練習に使うなら','ギターを切にすると、ベースとドラムだけになる。コードの響きを自分の音で作る練習になり、録音して聴くと狙いの甘い所が分かる。'],['指板の見方','色の丸がいまのコードの音、白丸がその上で弾ける残りの音。点線の白丸は長く伸ばさない。'],['自分の進行で','「28 ディグリーネーム」で組んだ進行は、「自分の進行」から鳴らせる。作りかけの曲の雰囲気を確かめるのに向く。'],['音について','どの楽器も、録音ではなく計算で作った音。軽く弾く相手としては十分だが、曲の仕上げには専用の音源を使う方がよい。']]});
@@ -1321,7 +1347,7 @@ function rtMap(){const l=rtSec(),cur=!REd&&RHear?RHear:(RSel!=null?l[RSel]:l[l.l
   <rect x="70" y="80" width="320" height="410" rx="34" fill="none" stroke="var(--r3)" stroke-width="16"/><path d="M70 440 V130" stroke="var(--rt)" stroke-width="16"/>
   <g fill="#fff"><path d="M190 73 l11 7 -11 7z M383 196 h14 l-7 11z M232 483 v14 l-11 -7z M63 372 h14 l-7 -11z"/></g>
   ${Object.keys(RS).map(st1).join('')}</svg>`}
-const rtMode=()=>`<div class="lp" style="margin:0 0 12px"><div class="seg2" role="group" aria-label="駅を押した時の動き"><button data-rt="ear" aria-pressed="${!REd}">聴く</button><button data-rt="edit" aria-pressed="${REd}">編集</button></div><span style="font-size:15px">${REd?'押した駅が、下の場面に並ぶ。':'押しても鳴るだけ。並びは変わらない。'}</span></div>`;
+const rtMode=()=>`<div class="lp" style="margin:0 0 12px"><div class="seg2" role="group" aria-label="駅を押した時の動き"><button data-rt="ear" aria-pressed="${!REd}">聴く</button><button data-rt="edit" aria-pressed="${REd}">編集</button></div><span style="font-size:16px">${REd?'押した駅が、下の場面に並ぶ。':'押しても鳴るだけ。並びは変わらない。'}</span></div>`;
 function rtBody(){const g=rtSong(),l=rtSec(),sel=REd&&RSel!=null&&l[RSel]?l[RSel]:null;let p=0;
   return rtMode()+`<div class="chips" role="group" aria-label="場面">${SN.map((n,i)=>`<button data-rt="s${i}" aria-pressed="${i===st.rt.sec}">${n}${g.sec[i].length?`<small>${g.sec[i].reduce((a,x)=>a+x.l,0)/16}小節</small>`:'<small>空</small>'}</button>`).join('')}</div>
   <div class="rtl">${l.map((x,i)=>{const h=`${p&&p%16===0?'<span class="bar"></span>':''}<button data-ri="${i}" aria-pressed="${REd&&i===RSel}">${rtN(x.t)}<small>${rtR(x.t)}・${LN.find(y=>y[0]===x.l)[1]}</small></button>`;p+=x.l;return h}).join('')||'<p style="align-self:center">'+(REd?'路線図の駅を押すと、ここに並びます。':'まだ空です。「編集」にして駅を押すと、ここに並びます。')+'</p>'}</div>
@@ -1339,7 +1365,7 @@ const rtText=()=>{const g=rtSong();return`${g.n}（キー ${nm(base())}、BPM ${
 PAGES.splice(4,0,{g:'作曲',id:'route',t:'コードの路線図',con:'「聴く」で響きを確かめ、「編集」で並べて進行を作る。',i:()=>'scale|major',maj:1,
  w:()=>{const g=rtSong();return`${RSRC}<div class="rtg"><div id="rth">${rtBody()}</div><div id="rtm">${rtMap()+RKEY}</div><div id="rti">${rtInfo()}</div>
  <div class="rts"><div class="lp" style="margin-top:0" ${REd?'':'hidden'}><b>おまかせで1周（この場面を入れ替え）：</b><button data-rt="g1">${nm(base())} から（明るく）</button><button data-rt="g6">${nm(up(base(),'6'))}m から（影から光へ）</button><button data-rt="g4">${nm(up(base(),'4'))} から（切なく）</button></div>
- <div class="psel" style="border-top:1px solid var(--line);padding-top:12px"><label>曲<select id="rt-song">${st.rt.songs.map((x,i)=>`<option value="${i}" ${i===st.rt.cur?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>曲名<input id="rt-name" type="text" maxlength="40" value="${esc(g.n)}" autocomplete="off" style="display:block;width:100%;min-height:44px;border:1.5px solid var(--ink);border-radius:8px;padding:4px 12px;font-size:16px;font-family:inherit"></label><label>雰囲気<select id="rt-mood">${opt(MOOD.map((m,i)=>[i,m[0]]),g.mood)}</select></label></div>
+ <div class="psel" style="border-top:1px solid var(--line);padding-top:12px"><label>曲<select id="rt-song">${st.rt.songs.map((x,i)=>`<option value="${i}" ${i===st.rt.cur?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>曲名<input id="rt-name" type="text" maxlength="40" value="${esc(g.n)}" autocomplete="off" style="display:block;width:100%;min-height:44px;padding:4px 12px;font-size:16px;font-family:inherit"></label><label>雰囲気<select id="rt-mood">${opt(MOOD.map((m,i)=>[i,m[0]]),g.mood)}</select></label></div>
  <div class="lp"><button data-rt="b-5" aria-label="5遅く">−5</button><output id="rtbpm" style="font-size:18px">BPM ${g.bpm}</output><button data-rt="b5" aria-label="5速く">＋5</button><button data-rt="new">新しい曲</button><button data-rt="kill">${RDel?'本当に消す':'この曲を消す'}</button><button data-rt="copy">コード譜をコピー</button></div></div></div>`},
  why:[['まず4駅で歌う','主要駅だけの1周を鳴らしながら鼻歌を歌う。メロディが出てから途中駅を足す方が、歌が主役のまま残る。'],['停まりすぎない','途中駅は1周に1つか2つ。全部に停まると、流れが細切れになって印象に残らない。'],['場面の作り分け','同じ路線でも、乗る駅を変えれば別の場面になる。Aメロは家から、サビは {n4} から、のように変えると差が出る。'],['つなぎ目','場面の最後を {n5} で止めると、次の場面の頭が解決になり、気持ちが前へ運ばれる。'],['地図は法則ではない','ここに無い動きも間違いではない。迷ったときの道案内として使い、耳が良いと言えば飛び越えてよい。']]});
 async function rtAct(a){const R=st.rt,l=rtSec(),re=()=>{drawMainKeep();rtDock()};
@@ -1421,7 +1447,7 @@ function spAct(a){const x=SX;
     q.last=Date.now();x.res.push({i:e.i,key:st.k+(st.m==='minor'?'m':''),bpm:b,ok:e.ok,kept:a==='kept'});x.r++;save();x.r<NR?spRound():spEnd(false)}}
 const spPanel=()=>{const h=st.sp.hw[0];return`<div class="spa"><h3>スパルタ15分</h3><p>押すのは「始める」だけ。題目もキーも速さも、こちらで決める。選び直しも延長もない。</p><button class="go" data-sp="start">始める</button>
  <ol><li>弾く前に、指板の場所を問う。</li><li>最初の1分は指板を見せる。そのあとは隠す。</li><li>3分で強制交代。全部で5本。</li><li>「だめ」なら遅くして、後半に必ずもう一度出す。</li></ol>
- <p style="font-size:15px">${h!=null&&SPC[h]?`今日の宿題：${spName(h)}　`:''}通算 ${st.sp.n}本　習得 ${nMast()}/${SPC.length}題目　今週のキー ${weekKeys().join('・')}</p></div>`};
+ <p style="font-size:16px">${h!=null&&SPC[h]?`今日の宿題：${spName(h)}　`:''}通算 ${st.sp.n}本　習得 ${nMast()}/${SPC.length}題目　今週のキー ${weekKeys().join('・')}</p></div>`};
 document.addEventListener('toggle',e=>{if(e.target.id==='free')PF=e.target.open},true);
 /* モードの使いどき：[合図, 使える理由, 弾き方, 使わない場面] */
 const MU={
@@ -1572,7 +1598,7 @@ const MK=[
  s:['全部のフェーダーを下げ、歌、ドラム、ベース、残りの順に上げる。','左右に振る。歌・キック・スネア・ベースは真ん中、ギターや鍵盤は左右へ。','ぶつかる所だけEQで譲り合う。','歌の大小を場面ごとに手で書き込み（オートメーション）、言葉が全部聞き取れるようにする。','小さい音、イヤホン、スマホで聴いて直す。'],
  u:[['聞こえない時は','その音を上げる前に、隠している音を下げる。上げ合うと全体が飽和する。'],['低い音は2人まで','キックとベース以外の低い所は削る。どちらを下に置くかも決めておくと、低音が締まる。'],['小さい音で聴く','小音量で歌とスネアがはっきり聞こえれば、釣り合いはほぼ取れている。'],['手本と比べる','好きな曲を横に置き、同じ大きさに下げてから比べる。大きい方が良く聞こえてしまうので、音量合わせは必須。'],['音量の余裕','合計が0dBを超えないようにする。一番大きい所で−6dBほどに収めておくと、次の工程で困らない。']],
  n:'1つの楽器だけを単独で鳴らし、良い音に作り込む。大事なのは、全部で鳴った時の居場所。',
- x:()=>`<h3>高さごとの目安</h3>`+mkTb(['高さ','何がいるか','困った時'],[['60Hz前後','キックやベースの体で感じる低さ','多いとスマホで割れる。ほかの楽器は削る'],['200〜400Hz','音の太さ、こもり','全体がもやもやするなら、ここを少し削る'],['1〜4kHz','歌の言葉、ギターの輪郭','歌が埋もれるなら、ギター側を少し削る'],['5〜8kHz','サ行の刺さり、シンバル','痛ければ少し削る。専用の道具がディエッサー'],['10kHz以上','空気感、きらめき','足すなら少しだけ。耳が疲れると足しすぎる']])+'<p style="font-size:15px">数字は出発点で、声や楽器によって動きます。</p>'},
+ x:()=>`<h3>高さごとの目安</h3>`+mkTb(['高さ','何がいるか','困った時'],[['60Hz前後','キックやベースの体で感じる低さ','多いとスマホで割れる。ほかの楽器は削る'],['200〜400Hz','音の太さ、こもり','全体がもやもやするなら、ここを少し削る'],['1〜4kHz','歌の言葉、ギターの輪郭','歌が埋もれるなら、ギター側を少し削る'],['5〜8kHz','サ行の刺さり、シンバル','痛ければ少し削る。専用の道具がディエッサー'],['10kHz以上','空気感、きらめき','足すなら少しだけ。耳が疲れると足しすぎる']])+'<p style="font-size:16px">数字は出発点で、声や楽器によって動きます。</p>'},
 {t:'マスタリング',c:'仕上げの確認。曲を作り直す場所ではない。',
  s:['ミックスから1日空け、耳を休ませる。','手本の曲と、同じ大きさにそろえて聴き比べる。','EQで全体を1〜2dBだけ整える。','リミッターで音量を上げる。天井は−1dBTPに置く。','曲の頭と終わりの無音、終わりの消え方を確かめ、24bitのWAVで書き出す。'],
  u:[['直すならミックスへ戻る','EQを3dB以上動かしたくなったら、原因は特定の楽器にある。全体に効くここで直すと、ほかも道連れになる。'],['どこまで大きくするか','Spotifyは再生時に、標準で−14LUFSに音量をそろえる。上げすぎた曲は下げられ、つぶれた音だけが残る。'],['公式の目安','Spotifyは −14LUFS、天井−1dBTP以下を勧め、それより大きく仕上げるなら天井を−2dBTP以下にと案内している。ただし、ロックなどではあえて大きく仕上げる曲も多い。数字より、手本と並べて自然かどうかで決める。'],['リミッターのかけ方','一番大きい所で2〜3dB抑える程度から。キックやスネアの勢いが消えたら、上げすぎ。']],
@@ -1633,7 +1659,7 @@ const JT=[
 ['転回形でトニックを弱める','全部キーの中のコード。{c1:M} の足場だけを外している。',['落ち着く力は、「{c1:M} が鳴ること」と「ベースが {n1} であること」の2つで決まる。','ベースを {n3} にすると、片方だけが残る。','だから {n1} をベースにした {c1:M} をサビまで使わず、それまでは {n3} をベースにした形か {c4:M7}・{c6:m7} で代用する。'],['l18','転回形']],
 ['半終止','全部キーの中のコード。文を読点で止めている。',['{c1:M} で終わるのは「。」、{c5:7} で終わるのは「、」と見る。','1つ目のフレーズを {c5:7} で止める。','次のフレーズの頭を {c1:M} か {c4:M7} で始めると、そこで初めて受け止められる。'],['l20','ケーデンス']],
 ['モチーフの反復＋リハーモナイズ','全部キーの中のコード。メロディを固定し、下を動かしている。',['メロディの1音は、下のコードによって役割が変わる。','{n3} は {c1:M} では3度、{c4:M7} では7度、{c6:m7} では5度。','だからメロディを変えなくても、下のコードを替えるだけで新しい場面に聞こえる。'],['l12','三和音のダイアトニックコード']]];
-const techBox=(n,o,st1,l)=>`<div class="tech"><p style="margin:0"><span class="tag">技の名前</span><b style="font-size:19px">${n}</b></p><p style="margin:6px 0 0"><b>出どころ：</b>${tx(o)}</p>${st1?`<p style="margin:12px 0 0"><b>こう解釈すると使える</b></p><ol>${st1.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}${l?`<button data-mkgo="${l[0]}">「${lesson(l[0]).t}」のレッスンを見る</button>`:''}</div>`;
+const techBox=(n,o,st1,l)=>`<div class="tech"><p style="margin:0"><span class="tag">技の名前</span><b style="font-size:18px">${n}</b></p><p style="margin:6px 0 0"><b>出どころ：</b>${tx(o)}</p>${st1?`<p style="margin:12px 0 0"><b>こう解釈すると使える</b></p><ol>${st1.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}${l?`<button data-mkgo="${l[0]}">「${lesson(l[0]).t}」のレッスンを見る</button>`:''}</div>`;
 /* 外のコードの見分け方。上から順に当てはめる */
 const techFind=()=>`<h2 class="ndh" style="font-size:26px;margin-top:40px">見慣れないコードの正体を調べる順番</h2><p>${tx('曲の中でキーの外の音を見つけたら、上から順に確かめる。右はキー{K}での例。')}</p>`+mkTb(['確かめること','当てはまれば','例'],[
 ['7thコードで、次のコードの5度上か','セカンダリードミナント','{c3:7} → {c6:m}'],
@@ -1641,14 +1667,14 @@ const techFind=()=>`<h2 class="ndh" style="font-size:26px;margin-top:40px">見�
 ['7thコードで、次のコードの半音上か','裏コード','{c♭2:7} → {c1:M}'],
 ['dim7 で、前後のコードと半音でつながるか','パッシングディミニッシュ','{c1:M} → {c♯1:dim7} → {c2:m7}'],
 ['同主調（{K}マイナー）のコードか','同主調からの借用','{c4:m}、{c♭6:M}、{c♭7:M}'],
-['そのまま新しいコードに落ち着き、戻らないか','転調','{c♭6:M} → {c♭7:M} → {c♭3:M}']])+'<p style="font-size:15px">2つに当てはまることもある。その時は、次のコードへのつながりを一番うまく説明できる方を選ぶ。</p>';
+['そのまま新しいコードに落ち着き、戻らないか','転調','{c♭6:M} → {c♭7:M} → {c♭3:M}']])+'<p style="font-size:16px">2つに当てはまることもある。その時は、次のコードへのつながりを一番うまく説明できる方を選ぶ。</p>';
 let jp=3;
 /* 注目する1音の動き。キーの外の音は橙 */
 function jpLine(l){const n=l.length,W=360,st0=n>5?48:Math.min(86,300/(n-1)),x0=(W-st0*(n-1))/2,R=base(),ks=new Set(S(SC.major[1]).map(d=>pc(up(R,d)))),y=[0];for(let i=1;i<n;i++){let d=mod(semi(l[i][1])-semi(l[i-1][1]),12);if(d>6)d-=12;y.push(y[i-1]+d)}
   const hi=Math.max(...y),lo=Math.min(...y),u=Math.min(15,62/Math.max(1,hi-lo)),Y=v=>62+(hi-v)*u,X=i=>x0+i*st0,h=Y(lo)+30;
   return svg(h,'注目する1音の動き',`<polyline points="${y.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="var(--r1)" stroke-width="4" opacity=".45"/>`+l.map(([c,d],i)=>{const o=tok(c),out=!ks.has(pc(up(R,d))),k=i&&Math.abs(y[i]-y[i-1]);return tt(X(i),16,chordName(up(R,o.d),o.q)+(o.b?'/'+dn(o.b):''),n>5?11:13,'','middle')+(i&&n<6?tt((X(i)+X(i-1))/2,(Y(y[i])+Y(y[i-1]))/2-9,['そのまま','半音','全音'][k]||'',10.5,'q','middle'):'')+`<circle cx="${X(i)}" cy="${Y(y[i])}" r="15" fill="${out?'#ffe3c7':'#fff'}" stroke="${out?'var(--rt)':'var(--ink)'}" stroke-width="2.5"/>`+tt(X(i),Y(y[i])+4.5,dn(d),12.5,'','middle')}).join(''))}
 PAGES.splice(PAGES.findIndex(p=>p.id==='make')+1,0,{g:'作曲',id:'jpop',t:'J-POPでよく出る仕掛け',con:'技の名前と、使える理由を知り、素のままと聴き比べる。',i:()=>'chord|1|M',maj:1,
- w:()=>{const m=JP[jp];return`<div class="mk">${JG.map(([g,d],i)=>`<p style="margin:14px 0 4px"><b>${g}</b>　<span style="font-size:15px">${d}</span></p><div class="chips" role="group" aria-label="${g}">${JP.map((x,j)=>x.g===i?`<button data-jp="${j}" aria-pressed="${j===jp}">${x.t}</button>`:'').join('')}</div>`).join('')}
+ w:()=>{const m=JP[jp];return`<div class="mk">${JG.map(([g,d],i)=>`<p style="margin:14px 0 4px"><b>${g}</b>　<span style="font-size:16px">${d}</span></p><div class="chips" role="group" aria-label="${g}">${JP.map((x,j)=>x.g===i?`<button data-jp="${j}" aria-pressed="${j===jp}">${x.t}</button>`:'').join('')}</div>`).join('')}
  <h2 class="ndh" id="jph" tabindex="-1" style="margin-top:28px">${m.t}</h2><p style="font-size:18px;font-weight:700">${tx(m.c)}</p>
  ${techBox(...JT[jp])}${m.a?prog('素のまま',m.a):''}${prog(m.a?'仕掛け入り':'鳴らしてみる',m.b,'',1)}
  ${m.ln?`<figure class="fig" style="max-width:640px"><h3 style="margin:0 0 6px">効いている1音の動き</h3>${jpLine(m.ln)}<figcaption>${m.ln.some(([,d])=>/[♯♭]/.test(d))?'橙の丸は、キーの外の音。':'全部キーの中の音。動き方だけで効いている。'}</figcaption></figure>`:''}${m.x?m.x():''}
@@ -1660,7 +1686,7 @@ PAGES.splice(PAGES.findIndex(p=>p.id==='make')+1,0,{g:'作曲',id:'jpop',t:'J-PO
  <p style="font-size:14px;color:var(--sub);margin-top:22px">90〜2000年代を中心に、J-POP 40曲ほどのコード譜（有志による採譜）を読み比べ、繰り返し出てきた手を集めたものです。統計を取ったものではなく、採譜や解釈によって読み方が変わることもあります。</p></div>`},
  why:[['1つの場面に1つ','仕掛けは、周りが普通だから目立つ。続けて使うと、耳が慣れて効かなくなる。'],['まず土台を鳴らす','土台の進行だけでメロディを作り、物足りない1か所にだけ仕掛けを入れる。先に仕掛けから考えると、歌が置き去りになりやすい。']]});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jp],[data-jpmk]');if(!b)return;if(b.dataset.jpmk){mk=+b.dataset.jpmk;go('make');return}
-  jp=+b.dataset.jp;drawMainKeep();document.querySelector(`[data-jp="${jp}"]`).focus({preventScroll:true})});
+  jp=+b.dataset.jp;drawMainKeep();document.querySelector(`[data-jp="${jp}"]`).focus({preventScroll:true});if($('jph').getBoundingClientRect().top>innerHeight*.45)$('jph').scrollIntoView({block:'start'})});
 /* ---------- ノンダイアトニックコード ---------- */
 /* g=使える理由の種類 k=調 c=コード sc=その上のスケール（コードの根音から） p=進行 */
 const NG=[['a','行き先の5度上に置く','行きたいコードを仮の主役と見て、その「Ⅴ7」を手前に置く。だからキーの外の音が入っても、行き先が受け止めてくれる。'],
@@ -1914,8 +1940,8 @@ function qStart(c){QC=c;const wk=qWeak(),pool=QG.filter(g=>c===-1?g[0]<6:c===-2?
   QZ={l,i:0,ok:0,miss:[],pick:null};if(st.p!=='quiz')go('quiz',1);else drawMain();scrollTo(0,0);if(l[0]?.ear)qPlay()}
 function qPlay(){const p=QZ?.l[QZ.i]?.p;if(!p)return;metStop();loopStop();const t=begin();p.forEach(([R,q,b],i)=>{const c=mkChord('1',q,0,R),m=c.midis;pluck(36+mod(pc(b||R),12),t+i*.95,.7);m.forEach((x,j)=>pluck(x+(m[0]<48?12:0),t+i*.95+.025*(j+1),.5))})}
 function qPick(i){const z=QZ,q=z.l[z.i];if(z.pick!=null)return;z.pick=i;const ok=q.opt[i]===q.a,r0=st.qz[q.l]||[0,0];r0[ok?0:1]++;if(r0[0]+r0[1]>20)st.qz[q.l]=r0.map(x=>Math.round(x/2));else st.qz[q.l]=r0;if(ok)z.ok++;else z.miss.push(q);save();drawMain();$('qnext').focus({preventScroll:true});if(q.p&&!q.ear)qPlay()}
-function qHTML(){const z=QZ;if(!z||!z.l.length){const wk=qWeak();return`<div class="qst"><button class="pbtn" data-qzc="-1">全部の範囲から10問</button>${wk.length?`<button data-qzc="-2">苦手だけ10問</button>`:''}</div><h3 style="margin-top:26px;font-size:19px">範囲を選ぶ</h3><div class="qch">${QCH.map((c,i)=>{const ids=[...new Set(QG.filter(g=>g[0]===i).map(g=>lid(g[1])))],t=ids.reduce((s,k)=>{const v=st.qz[k]||[0,0];return[s[0]+v[0],s[1]+v[1]]},[0,0]),n=t[0]+t[1];return`<button data-qzc="${i}"><b>${c}</b><small>${i===6?'音を聴いて答える':n?`正解率 ${Math.round(t[0]/n*100)}%`:'まだ解いていない'}</small></button>`}).join('')}</div>${wk.length?`<h3 style="margin-top:26px;font-size:19px">間違いが多いレッスン</h3><div class="lp">${wk.slice(0,6).map(id=>`<button data-go="${id}">${lesson(id).t}</button>`).join('')}</div>`:''}`}
-  if(z.i>=z.l.length){const n=z.l.length,m=[...new Set(z.miss.map(q=>q.l))];return`<p class="qres">${z.ok}<small> / ${n}問 正解</small></p><p style="font-size:18px;font-weight:700">${z.ok===n?'全問正解。別の章か、耳の問題へ。':z.ok>=n*.7?'よく身に付いている。間違えた所だけ見直せばよい。':'まず下のレッスンを読み直し、もう一度解くのが近道。'}</p>${m.length?`<h3 style="margin-top:20px;font-size:19px">見直すレッスン</h3><div class="lp">${m.map(id=>`<button data-go="${id}">${lesson(id).t}</button>`).join('')}</div><h3 style="margin-top:20px;font-size:19px">間違えた問題</h3>${z.miss.map(q=>`<div class="qms"><b>${q.q}</b><p>答え：${q.a}。${q.x}</p></div>`).join('')}`:''}<div class="lp" style="margin-top:20px"><button class="pbtn" data-qzc="${QC}">同じ範囲でもう一度</button><button data-qz="top">範囲を選び直す</button></div>`}
+function qHTML(){const z=QZ;if(!z||!z.l.length){const wk=qWeak();return`<div class="qst"><button class="pbtn" data-qzc="-1">全部の範囲から10問</button>${wk.length?`<button data-qzc="-2">苦手だけ10問</button>`:''}</div><h3 style="margin-top:26px;font-size:18px">範囲を選ぶ</h3><div class="qch">${QCH.map((c,i)=>{const ids=[...new Set(QG.filter(g=>g[0]===i).map(g=>lid(g[1])))],t=ids.reduce((s,k)=>{const v=st.qz[k]||[0,0];return[s[0]+v[0],s[1]+v[1]]},[0,0]),n=t[0]+t[1];return`<button data-qzc="${i}"><b>${c}</b><small>${i===6?'音を聴いて答える':n?`正解率 ${Math.round(t[0]/n*100)}%`:'まだ解いていない'}</small></button>`}).join('')}</div>${wk.length?`<h3 style="margin-top:26px;font-size:18px">間違いが多いレッスン</h3><div class="lp">${wk.slice(0,6).map(id=>`<button data-go="${id}">${lesson(id).t}</button>`).join('')}</div>`:''}`}
+  if(z.i>=z.l.length){const n=z.l.length,m=[...new Set(z.miss.map(q=>q.l))];return`<p class="qres">${z.ok}<small> / ${n}問 正解</small></p><p style="font-size:18px;font-weight:700">${z.ok===n?'全問正解。別の章か、耳の問題へ。':z.ok>=n*.7?'よく身に付いている。間違えた所だけ見直せばよい。':'まず下のレッスンを読み直し、もう一度解くのが近道。'}</p>${m.length?`<h3 style="margin-top:20px;font-size:18px">見直すレッスン</h3><div class="lp">${m.map(id=>`<button data-go="${id}">${lesson(id).t}</button>`).join('')}</div><h3 style="margin-top:20px;font-size:18px">間違えた問題</h3>${z.miss.map(q=>`<div class="qms"><b>${q.q}</b><p>答え：${q.a}。${q.x}</p></div>`).join('')}`:''}<div class="lp" style="margin-top:20px"><button class="pbtn" data-qzc="${QC}">同じ範囲でもう一度</button><button data-qz="top">範囲を選び直す</button></div>`}
   const q=z.l[z.i],dn1=z.pick!=null;return`<div class="qhd"><span>${z.i+1} / ${z.l.length}</span><span>正解 ${z.ok}</span><button data-qz="top">やめる</button></div><div class="qbar"><i style="width:${(z.i+(dn1?1:0))/z.l.length*100}%"></i></div>
   <p class="qq" id="qq">${q.q}</p>${q.ear&&!dn1?'<div class="lp"><button class="pbtn" data-qz="play">もう一度聴く</button></div>':''}
   <div class="qop">${q.opt.map((o,i)=>`<button data-qzo="${i}" ${dn1?'disabled':''} class="${dn1?(o===q.a?'ok':i===z.pick?'ng':''):''}"><small>${i+1}</small>${o}${dn1&&o===q.a?'<em>正解</em>':dn1&&i===z.pick?'<em>選んだ答え</em>':''}</button>`).join('')}</div>
@@ -1925,6 +1951,62 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qz],[data-
   else if(d.qz==='play')qPlay();else if(d.qz==='top'){stop();QZ=null;drawMain();scrollTo(0,0)}
   else if(d.qz==='next'){stop();QZ.i++;QZ.pick=null;drawMain();scrollTo(0,0);if(QZ.l[QZ.i]?.ear)qPlay()}});
 document.addEventListener('keydown',e=>{if(st.p!=='quiz'||!QZ||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const n=+e.key;if(QZ.pick==null&&n>=1&&n<=(QZ.l[QZ.i]?.opt.length||0)){e.preventDefault();qPick(n-1)}});
+/* ========== 弾ける曲を流す（YouTubeの公式プレーヤーで順に再生） ========== */
+/* YL=流している間の状態 {l:曲の並び, i:今の番号, n:通し番号, st:load|play|pause|gap|block|end|err, left:残り秒, rep:繰り返し, bad:流せなかった曲, done:終えた曲数} */
+let YL=null,YP=null,YAPI=null; // YP=プレーヤー本体 YAPI=部品の読み込み
+const YSET=()=>({p:'any',o:'list',g:5,...st.yl}),YOK=!framed&&location.protocol.startsWith('http');
+function ytId(u){try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,''),q=x.pathname.split('/');const id=h==='youtu.be'?q[1]:h==='youtube.com'||h==='youtube-nocookie.com'?(x.searchParams.get('v')||(/^(shorts|live|embed)$/.test(q[1])?q[2]:'')):'';if(!/^[\w-]{11}$/.test(id||''))return null;
+  const t=x.searchParams.get('t')||x.searchParams.get('start')||'',m=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);return{id,s:m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0}}catch(e){return null}}
+function ylPick(){const g=YSET(),a=SG.rows.filter(o=>g.p==='any'?PK.some(k=>o[k]):o[g.p]);return{l:a.map(o=>({...o,v:ytId(o.yt)})).filter(o=>o.v),no:a.filter(o=>!ytId(o.yt))}}
+const ylUrl=l=>'https://www.youtube.com/watch_videos?video_ids='+l.slice(0,50).map(o=>o.v.id).join(',');
+const ylParts=o=>PARTS.filter(([k])=>o[k]).map(x=>x[1]).join('・');
+const ylA=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
+function ylHTML(){if(YL)return`<div class="yl"><div class="ylv"><div id="ytbox"></div></div><div id="ylside" aria-live="polite">${ylSide()}</div></div><ol class="yll" id="yllist">${ylList()}</ol>`;
+  const g=YSET(),{l,no}=ylPick(),ch=(k,o)=>`<div class="chips" role="group">${o.map(([v,t])=>`<button data-yl="${k}" data-v="${v}" aria-pressed="${String(g[k])===String(v)}">${t}</button>`).join('')}</div>`;
+  return`<h3>どのパートで弾く？</h3>${ch('p',[['any','どれか弾ける'],...PARTS])}<h3>順番</h3>${ch('o',[['list','曲リストの順'],['mix','シャッフル']])}<h3>曲の間の準備時間</h3>${ch('g',[[0,'なし'],[5,'5秒'],[10,'10秒'],[20,'20秒']])}
+  ${l.length?`<div class="tport"><button class="pbtn" id="ylgo" data-yl="go" ${YOK?'':'disabled'}>${l.length}曲を流す</button><span>${ylA(ylUrl(l),`YouTubeで続けて聴く${l.length>50?'（先頭の50曲）':''}`)}</span></div>${YOK?'':`<p class="note">${framed?'この画面の中では動画を流せません。GitHubなどに公開したページで使ってください。':'ファイルを直接開いた状態では、YouTubeが再生を断ります。公開したページ（https://…）で使ってください。'}</p>`}<ol class="yll">${l.map(o=>`<li><b>${esc(o.title)}</b><span>${esc(o.artist)}</span><small>${ylParts(o)}</small></li>`).join('')}</ol>`:`<p class="note">流せる曲がまだありません。曲リストで、弾けるパートをオンにし、YouTubeリンクを入れてください。</p>`}
+  ${no.length?`<p style="font-size:14px;color:var(--sub);margin-top:14px">動画リンクが無い、または読み取れない曲：${no.map(o=>esc(o.title)).join('、')}</p>`:''}<div class="lp"><button data-go="songs">曲リストへ</button></div>`}
+function ylList(){return YL.l.map((o,i)=>`<li class="${i===YL.i&&YL.st!=='end'?'now':''}"><button data-yl="to" data-v="${i}" ${i===YL.i&&YL.st!=='end'?'aria-current="true"':''}><b>${esc(o.title)}</b><span>${esc(o.artist)}</span><small>${YL.bad.includes(o)?'流せない動画':ylParts(o)}</small></button></li>`).join('')}
+function ylSide(){const z=YL,o=z.l[z.i],nx=z.rep?o:z.l[z.i+1];
+  if(z.st==='err')return`<p class="yls">再生できません</p><p>${z.msg}</p><div class="lp"><button class="pbtn" data-yl="quit">戻る</button></div>`;
+  if(z.st==='end')return`<p class="yls">おしまい</p><p class="ylt">${z.done}曲を流しました</p>${z.bad.length?`<p style="margin-top:12px">ページの中で流せなかった曲：</p><ul>${z.bad.map(x=>`<li>${ylA(x.yt,esc(x.title)+' をYouTubeで開く')}</li>`).join('')}</ul>`:''}<div class="lp"><button class="pbtn" data-yl="again">もう一周</button><button data-yl="quit">終わる</button></div>`;
+  const gap=z.st==='gap';return`<p class="yls">${gap?'次の曲まで':z.st==='skip'?'この動画は、ページの中では流せません。次へ進みます':z.st==='load'?'読み込み中':z.st==='block'?'動画の再生ボタンを押してください':`${z.i+1} / ${z.l.length}曲目`}</p>${gap?`<p class="ylc" id="ylc">${z.left}</p>`:''}<p class="ylt">${esc(o.title)}</p><p>${esc(o.artist)}</p>
+  <div class="lp">${gap?'<button class="pbtn" data-yl="now">すぐ始める</button>':`<button class="pbtn" data-yl="pp">${z.st==='pause'?'再開':z.st==='block'?'再生':'一時停止'}</button>`}<button data-yl="prev" ${z.i?'':'disabled'}>前の曲</button><button data-yl="next">${z.l[z.i+1]?'次の曲':'ここで終える'}</button></div>
+  <div class="lp"><button data-yl="rep" aria-pressed="${z.rep}">この曲を繰り返す</button><button data-yl="quit">やめる</button></div>
+  <p class="yltab">${url(o.tab)?ylA(o.tab,'TAB譜を別の画面で開く'):'TAB譜のリンクは未登録'}</p>${nx?`<p class="yln">次：${esc(nx.title)}${z.rep?'（繰り返し）':''}</p>`:''}`}
+function ylDraw(f){if(!YL||!$('ylside'))return;const a=document.activeElement?.dataset?.yl;$('ylside').innerHTML=ylSide();$('yllist').innerHTML=ylList();if(f||(a&&a!=='to'))($('ylside').querySelector(`[data-yl="${f||a}"]:not(:disabled)`)||$('ylside').querySelector('.pbtn'))?.focus({preventScroll:true})}
+/* 部品は、最初に流す時だけYouTubeから読み込む */
+function ylApi(){if(window.YT?.Player)return Promise.resolve();if(!YAPI)YAPI=new Promise((ok,ng)=>{window.onYouTubeIframeAPIReady=ok;const e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=()=>{e.remove();ng()};document.head.append(e);setTimeout(ng,12000)}).catch(()=>{YAPI=null;throw 0});return YAPI}
+const ylClear=()=>{clearInterval(YL?.iv);clearTimeout(YL?.tm)};
+function ylFail(m){if(!YL)return;ylClear();YL.st='err';YL.msg=m;ylDraw()}
+async function ylStart(){const{l}=ylPick();if(!l.length||!YOK)return;metStop();loopStop();stop();const g=YSET(),z=YL={l:g.o==='mix'?shuf(l):l,i:0,n:0,st:'load',left:0,rep:false,bad:[],done:0};drawMain();scrollTo(0,0);
+  try{await ylApi()}catch(e){if(YL===z)ylFail('YouTubeにつながりませんでした。通信の状態や、広告を止める拡張機能を確かめてください。');return}
+  if(YL!==z||!$('ytbox'))return;
+  YP=new YT.Player('ytbox',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{if(YL===z)ylPlay(0)},onStateChange:e=>{if(YL===z)ylState(e.data)},onError:e=>{if(YL===z)ylError(e.data)},onAutoplayBlocked:()=>{if(YL===z&&z.st!=='end'){z.st='block';ylDraw()}}}})}
+function ylPlay(i){const z=YL;ylClear();z.i=i;z.n++;z.st='load';const v=z.l[i].v;YP.loadVideoById({videoId:v.id,startSeconds:v.s});ylDraw()}
+/* 次の動画を出したまま数える。0秒ならすぐ流す */
+function ylGap(i){const z=YL,g=YSET().g;ylClear();if(!g){ylPlay(i);return}z.i=i;z.n++;z.st='gap';z.left=g;const v=z.l[i].v;YP.cueVideoById({videoId:v.id,startSeconds:v.s});ylDraw('now');z.iv=setInterval(()=>{z.left--;if(z.left<=0){ylPlay(z.i)}else if($('ylc'))$('ylc').textContent=z.left},1000)}
+function ylNext(){const z=YL;if(z.i+1>=z.l.length)ylOver();else ylGap(z.i+1)}
+function ylOver(){const z=YL;ylClear();z.st='end';YP?.stopVideo?.();ylDraw('again')}
+function ylState(s){const z=YL;if(z.st==='end'||z.st==='err')return;
+  if(s===1){if(z.st==='gap')ylClear();if(z.st!=='play'){z.st='play';ylDraw()}}
+  else if(s===2&&z.st==='play'){z.st='pause';ylDraw()}
+  else if(s===0&&(z.st==='play'||z.st==='pause')){z.done++;if(z.rep)ylGap(z.i);else ylNext()}}
+function ylError(c){const z=YL;if(z.st==='end'||z.st==='err'||z.st==='skip')return;
+  if(c===153){ylFail('YouTubeが、このページからの再生を断りました。公開したページ（https://…）で開き、参照元を隠す拡張機能があれば止めてください。');return}
+  ylClear();if(!z.bad.includes(z.l[z.i]))z.bad.push(z.l[z.i]);z.rep=false;z.st='skip';ylDraw();z.tm=setTimeout(()=>{if(YL===z)ylNext()},2500)}
+function ylEnd(){ylClear();YL=null;try{YP?.destroy()}catch(e){}YP=null}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yl]');if(!b)return;const a=b.dataset.yl,v=b.dataset.v,z=YL;
+  if(['p','o','g'].includes(a)){st.yl={...YSET(),[a]:a==='g'?+v:v};save();drawMainKeep();document.querySelector(`[data-yl="${a}"][data-v="${v}"]`)?.focus({preventScroll:true});return}
+  if(a==='go'){ylStart();return}if(!z)return;
+  if(a==='quit'){ylEnd();drawMain();scrollTo(0,0);return}if(a==='again'){ylEnd();ylStart();return}
+  if(!YP?.loadVideoById)return; // 準備が済むまでは、やめる以外は受け付けない
+  if(a==='pp'){if(z.st==='pause')YP.playVideo();else if(z.st==='play')YP.pauseVideo();else if(z.st==='block')YP.playVideo()}
+  else if(a==='now')ylPlay(z.i);else if(a==='prev'){if(z.i)ylPlay(z.i-1)}
+  else if(a==='next'){if(z.l[z.i+1])ylPlay(z.i+1);else ylOver()}
+  else if(a==='to')ylPlay(+v);else if(a==='rep'){z.rep=!z.rep;ylDraw()}});
+PAGES.splice(PAGES.findIndex(p=>p.id==='songs')+1,0,{g:'練習',id:'yplay',t:'弾ける曲を流す',con:'弾ける曲を順に流して、通しで弾く。選ぶ手間をなくし、腕が落ちた曲に気付くための時間。',i:()=>'scale|major',maj:1,w:()=>ylHTML(),
+ why:[['使い方','止めずに最後まで通す。間違えても戻らない。引っかかった曲だけ、後で曲リストのスイッチを切って練習に回す。'],['準備時間','持ち替えやチューニングの時間。エフェクターの音色を替えるなら10秒以上が楽。'],['流せない動画','投稿した人が、ほかのページでの再生を止めている場合がある。自動で次へ進み、最後にYouTubeで開くリンクを出す。']]});
 buildLessons();
 PAGES.push({g:'クイズ',id:'quiz',t:'音楽理論クイズ',con:'10問ずつ。キーが毎回変わるので、丸暗記では解けない。',i:()=>'chord|1|M',w:()=>qHTML(),why:[['使い方','レッスンを読む前に解いてもよい。間違えた所だけ読めば、読む量が減る。'],['続け方','1日10問、苦手だけを解く。同じ範囲で7割を超えたら次の章へ進む。'],['記録','正解率は、このブラウザに保存される。最近の結果ほど重く数える。']]});
 if(LGO[st.p])st.p=LGO[st.p];Object.keys(LGO).forEach(k=>{delete st.done[k]}); // 前の章立てで付けた印は、残ったレッスンの分だけ引き継ぐ
@@ -1964,16 +2046,17 @@ function drawNav(){
   $('pick').innerHTML=gs.map(g=>`<optgroup label="${g}">${of(g).map(p=>`<option value="${p.id}" ${p.id===st.p?'selected':''}>${p.n?p.n+'　':''}${p.t}${st.done[p.id]?'（済）':''}</option>`).join('')}</optgroup>`).join('');
   $('key').innerHTML=['major','minor'].map(m=>`<optgroup label="${m==='major'?'メジャー':'マイナー'}">${(m==='major'?[...MAJ.slice(0,7),'G♭',...MAJ.slice(7)]:[...MIN.slice(0,7),'E♭',...MIN.slice(7)]).map(k=>`<option value="${k+(m==='minor'?'m':'')}" ${k===st.k&&m===st.m?'selected':''}>${k}${m==='minor'?'m（マイナー）':'（メジャー）'}</option>`).join('')}</optgroup>`).join('');
 }
-function drawMain(){
+function drawMain(){if(YL&&YP&&st.p==='yplay'&&document.querySelector('.ylv iframe'))return; // 動画を流している間は、描き直しで止めない
+  
   if(LES&&SX){spDraw();return}
   if(LES){$('main').innerHTML=lesHTML();coachDraw();if(st.p==='pro'&&isPg())live(0);tick();pmTick();return}
   const p=page(),i=PAGES.indexOf(p),a=PAGES[i-1],b=PAGES[i+1];
-  $('main').innerHTML=`<div class="head"><h2>${p.t}</h2><p class="con">${tx(p.con)}</p>${HELP[p.id]?`<p class="im"><b>たとえるなら</b>${tx(HELP[p.id][0])}</p>`:''}${p.maj&&st.m==='minor'?`<p class="note">この項目はメジャーキーで説明するため、${st.k}mの平行調 ${nm(relMaj())}メジャーで表示しています。</p>`:p.min&&st.m==='major'?`<p class="note">この項目はマイナーキーで説明するため、${st.k}メジャーの平行調 ${nm(relMin())}m で表示しています。</p>`:''}</div><div class="w">${p.w()}</div>${HELP[p.id]?`<p class="see"><b>図の見どころ</b>${tx(HELP[p.id][1])}</p>`:''}${(w=>['練習','作曲'].includes(p.g)?fold('why-'+p.id,'使い方と考え方',w):w)(`<div class="why">${p.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>`)}${(p.subs||[]).map(q=>`<section class="sub"><h2>${q.t}</h2><p class="con">${tx(q.con)}</p>${q.h?`<p class="im"><b>たとえるなら</b>${tx(q.h[0])}</p>`:''}<div class="w">${q.w()}</div>${q.h?`<p class="see"><b>図の見どころ</b>${tx(q.h[1])}</p>`:''}<div class="why">${q.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div></section>`).join('')}<div class="ft">${a?`<button data-go="${a.id}">前へ：${a.t}</button>`:''}${p.n?`<button data-done aria-pressed="${!!st.done[p.id]}">${st.done[p.id]?'覚えた（済）':'覚えたら押す'}</button><button data-qzc="${CH.indexOf(p.g)}">この章のクイズ</button>`:''}${b?`<button data-go="${b.id}">次へ：${b.t}</button>`:'<span></span>'}</div>`;
+  $('main').innerHTML=`<div class="head"><h2>${p.t}</h2><p class="con">${tx(p.con)}</p>${HELP[p.id]?`<p class="im"><b>たとえるなら</b>${tx(HELP[p.id][0])}</p>`:''}${p.maj&&st.m==='minor'?`<p class="note">この項目はメジャーキーで説明するため、${st.k}mの平行調 ${nm(relMaj())}メジャーで表示しています。</p>`:p.min&&st.m==='major'?`<p class="note">この項目はマイナーキーで説明するため、${st.k}メジャーの平行調 ${nm(relMin())}m で表示しています。</p>`:''}</div><div class="w">${p.w()}</div>${HELP[p.id]?`<p class="see"><b>図の見どころ</b>${tx(HELP[p.id][1])}</p>`:''}${(w=>['練習','作曲'].includes(p.g)?fold('why-'+p.id,'使い方と考え方',w):w)(`<div class="why">${p.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div>`)}${(p.subs||[]).map(q=>`<section class="sub"><h2>${q.t}</h2><p class="con">${tx(q.con)}</p>${q.h?`<p class="im"><b>たとえるなら</b>${tx(q.h[0])}</p>`:''}<div class="w">${q.w()}</div>${q.h?`<p class="see"><b>図の見どころ</b>${tx(q.h[1])}</p>`:''}<div class="why">${q.why.map(([h,t])=>`<div><h3>${h}</h3><p>${tx(t)}</p></div>`).join('')}</div></section>`).join('')}<div class="ft">${a?`<button data-go="${a.id}">前へ：${a.t}</button>`:''}${p.n?`<button data-done aria-pressed="${!!st.done[p.id]}">${st.done[p.id]?'覚えた（済）':'覚えたら押す'}</button><button data-qzc="${CH.indexOf(p.g)}">この章のクイズ</button>`:''}${b?`<button ${p.n?'class="pbtn"':''} data-go="${b.id}">次へ：${b.t}</button>`:'<span></span>'}</div>`;
   mark();
 }
 let last='';
 const mark=()=>document.querySelectorAll('main [data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===last&&(b.dataset.pos||pos)===pos));
-function go(id,push){id=lid(id);if(!PAGES.some(p=>p.id===id))id='today';stop();loopStop();if(SX){SX=null;document.body.classList.remove('sparta')}st.p=id;if(id==='route')rtOpen();document.body.dataset.p=id;setLes(id==='today'&&PR.on);if(id==='today'){todayKey();drawC()}save();$('dock').classList.remove('hide');const p=page();pos='all';last=p.i();if(!LES)applyDock();drawNav();drawMain();setShow(act(last));stepDock();tick();scrollTo(0,0);if(push&&location.hash!=='#'+id)location.hash=id}
+function go(id,push){id=lid(id);if(!PAGES.some(p=>p.id===id))id='today';stop();loopStop();if(SX){SX=null;document.body.classList.remove('sparta')}if(YL)ylEnd();st.p=id;if(id==='route')rtOpen();document.body.dataset.p=id;setLes(id==='today'&&PR.on);if(id==='today'){todayKey();drawC()}save();$('dock').classList.remove('hide');const p=page();pos='all';last=p.i();if(!LES)applyDock();drawNav();drawMain();setShow(act(last));stepDock();tick();scrollTo(0,0);if(push&&location.hash!=='#'+id)location.hash=id}
 function setKey(k){stop();if(st.p!=='back'&&st.p!=='route')loopStop();st.m=k.endsWith('m')?'minor':'major';st.k=k.replace('m','');if(st.p==='route')rtSong().k=k;save();const p=page();if(!last.startsWith('dict')&&(p.id==='map'||p.id==='l12'||p.id==='l15'))last=p.i();drawNav();drawC();drawMain();setShow(act(last));stepDock()}
 function playProg(btn){const cs=btn.dataset.pr.split(' '),sp=[...btn.parentNode.querySelectorAll('.seq span')],t=begin();
   cs.forEach((c,i)=>{const{d,q,inv,sh,b}=tok(c),s=mkChord(d,q,+inv||0,null,b),at=t+i*1.1;const bass=s.midis[0]-(inv!=null?0:12);
@@ -2045,7 +2128,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==st.p
 const dockRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--dock',$('dock').offsetHeight+'px'));dockRO.observe($('dock'));
 metDraw();$('met-beat').value=st.met.beat;$('met-div').value=st.met.div;
 drawC();go(location.hash.slice(1)||st.p);
-window.theoryTest={QG,qMake,QZ:()=>QZ,qStart,CUR,LGO,lesson,JT,NT,JP,MK,MKS,up,note,nm,pc,semi,cagedWin,nps3,Q,SC,DIA,MAJ,MIN,OPEN,CG,mod,mkChord,PAGES,setKey,go,shape,chordName,STG,LOAD,PR,lp:()=>LOOP,todays,places,relMaj,st,csvParse,csvText,sg:()=>SG,merge,ND,ndOut,setNd:i=>{nd=i;last='nd'},MU,MET:()=>MET,SPC,SX:()=>SX,srec,spPlan,weekKeys,spTick,RS,nextOf,rtSong,rtSec,rtTL,rtText,rtN,rtGen,rtBass,rtCfg,BKx:()=>BK,drumArr,B,MOOD,DP,GS,BS,bkSeq,bkShow,toGrid,bkList,render:async(bars,f)=>{const a0=ac;for(const k in bufs)delete bufs[k];ac=new OfflineAudioContext(2,Math.ceil(44100*(bars*240/B.bpm+1.5)),44100);BK={bus:bkBus(ac.destination),sq:bkSeq(),ci:-1};BK.bus.set();let b0=.1;for(let n=0;n<bars*16;n++){const beat=60/B.bpm;bkStep(n,b0,b0+at16(n%4,B.sw)*beat);if(n%4===3)b0+=beat}const o=await ac.startRendering();ac=a0;for(const k in bufs)delete bufs[k];BK=null;return[Array.from(o.getChannelData(0)),Array.from(o.getChannelData(1))]},
+window.theoryTest={ytId,YL:()=>YL,QG,qMake,QZ:()=>QZ,qStart,CUR,LGO,lesson,JT,NT,JP,MK,MKS,up,note,nm,pc,semi,cagedWin,nps3,Q,SC,DIA,MAJ,MIN,OPEN,CG,mod,mkChord,PAGES,setKey,go,shape,chordName,STG,LOAD,PR,lp:()=>LOOP,todays,places,relMaj,st,csvParse,csvText,sg:()=>SG,merge,ND,ndOut,setNd:i=>{nd=i;last='nd'},MU,MET:()=>MET,SPC,SX:()=>SX,srec,spPlan,weekKeys,spTick,RS,nextOf,rtSong,rtSec,rtTL,rtText,rtN,rtGen,rtBass,rtCfg,BKx:()=>BK,drumArr,B,MOOD,DP,GS,BS,bkSeq,bkShow,toGrid,bkList,render:async(bars,f)=>{const a0=ac;for(const k in bufs)delete bufs[k];ac=new OfflineAudioContext(2,Math.ceil(44100*(bars*240/B.bpm+1.5)),44100);BK={bus:bkBus(ac.destination),sq:bkSeq(),ci:-1};BK.bus.set();let b0=.1;for(let n=0;n<bars*16;n++){const beat=60/B.bpm;bkStep(n,b0,b0+at16(n%4,B.sw)*beat);if(n%4===3)b0+=beat}const o=await ac.startRendering();ac=a0;for(const k in bufs)delete bufs[k];BK=null;return[Array.from(o.getChannelData(0)),Array.from(o.getChannelData(1))]},
 CO,coach,way,STEPN:()=>steps(),P,PP,PL,MENU,pplaces,pick,pshow,pseq,moved,cname,base,isPg,proAct,sevens};
 }
 </script>
